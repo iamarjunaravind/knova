@@ -152,12 +152,13 @@
   <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:14px; margin-bottom:20px;">
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
       <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Automated Backup Schedule</div>
-      <div style="font-size:15px; font-weight:800; color:#10b981; display:flex; align-items:center; gap:6px;">
-        <i data-feather="clock" style="width:16px; height:16px;"></i> Every 5 Min (Active)
+      <div style="font-size:15px; font-weight:800; color:{% if config.backup_enabled %}#10b981{% else %}#d97706{% endif %}; display:flex; align-items:center; gap:6px;">
+        <i data-feather="clock" style="width:16px; height:16px;"></i>
+        <span id="top_backup_schedule_text">{% if config.backup_frequency_minutes == 1440 %}Daily{% elif config.backup_frequency_minutes == 60 %}Every 1 Hour{% elif config.backup_frequency_minutes == 120 %}Every 2 Hours{% else %}Every {{ config.backup_frequency_minutes|default:5 }} Min{% endif %} ({% if config.backup_enabled %}Active{% else %}Paused{% endif %})</span>
       </div>
     </div>
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-      <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Sender Gmail Account</div>
+      <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Sender Email Account</div>
       <div style="font-size:13.5px; font-weight:800; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:flex; align-items:center; gap:6px;" title="{{ smtp_cfg.user|default:'Not Configured' }}">
         <i data-feather="send" style="width:16px; height:16px; color:#1768ff; flex-shrink:0;"></i> {{ smtp_cfg.user|default:"Not Configured" }}
       </div>
@@ -578,7 +579,7 @@
           badge.style.borderColor = '#a7f3d0';
         }
         if (dot) dot.style.background = '#059669';
-        if (text) text.innerText = 'Active Daemon (Every 5 Min)';
+        if (text) text.innerText = data.label ? ('Active Daemon (' + data.label.replace(/^Active \(|\)$/g, '') + ')') : 'Active Daemon';
       } else {
         if (toggleBox) toggleBox.style.borderColor = '#fed7aa';
         if (toggleLabel) {
