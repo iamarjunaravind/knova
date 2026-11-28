@@ -131,28 +131,104 @@ def dashboard_export_generic(request, model_name):
     if export_format == 'excel':
         try:
             import openpyxl
+            from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+            from openpyxl.utils import get_column_letter
+            from django.utils import timezone
         except ImportError:
             from django.contrib import messages
             from django.shortcuts import redirect
             messages.error(request, "openpyxl is not installed.")
 
             return redirect('dashboard_index')
+
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = model_name
-        fields = [f.name for f in model._meta.fields]
-        ws.append(fields)
-        for obj in queryset:
-            ws.append([str(getattr(obj, field, '')) for field in fields])
+        title_label = str(getattr(model._meta, 'verbose_name_plural', model_name)).title()
+        ws.title = title_label[:31]
+
+        fields = list(model._meta.fields)
+        col_headers = [str(getattr(f, 'verbose_name', f.name)).replace('_', ' ').title() for f in fields]
+        num_cols = max(1, len(fields))
+        last_col = get_column_letter(num_cols)
+
+        # Styles
+        navy_fill = PatternFill(start_color='0F172A', end_color='0F172A', fill_type='solid')
+        sub_fill = PatternFill(start_color='F1F5F9', end_color='F1F5F9', fill_type='solid')
+        header_fill = PatternFill(start_color='1768FF', end_color='1768FF', fill_type='solid')
+        zebra_fill = PatternFill(start_color='F8FAFC', end_color='F8FAFC', fill_type='solid')
+        white_fill = PatternFill(start_color='FFFFFF', end_color='FFFFFF', fill_type='solid')
+
+        thin_side = Side(border_style='thin', color='CBD5E1')
+        cell_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
+
+        # Row 1: Title Banner
+        ws.merge_cells(f'A1:{last_col}1')
+        ws['A1'] = f"KNOVA EXPO 2027 — {title_label} Export"
+        ws['A1'].font = Font(name='Calibri', size=14, bold=True, color='FFFFFF')
+        ws['A1'].fill = navy_fill
+        ws['A1'].alignment = Alignment(horizontal='left', vertical='center', indent=1)
+        ws.row_dimensions[1].height = 32
+
+        # Row 2: Subtitle / Metadata
+        rows_list = list(queryset)
+        ws.merge_cells(f'A2:{last_col}2')
+        ws['A2'] = f"Generated: {timezone.now().strftime('%d %b %Y, %H:%M UTC')}   |   Total Records: {len(rows_list)}"
+        ws['A2'].font = Font(name='Calibri', size=10, italic=True, color='475569')
+        ws['A2'].fill = sub_fill
+        ws['A2'].alignment = Alignment(horizontal='left', vertical='center', indent=1)
+        ws.row_dimensions[2].height = 20
+        ws.row_dimensions[3].height = 8
+
+        # Row 4: Column Headers
+        header_row_idx = 4
+        ws.row_dimensions[header_row_idx].height = 26
+        col_widths = [max(len(h) + 4, 12) for h in col_headers]
+        for col_idx, header_text in enumerate(col_headers, start=1):
+            cell = ws.cell(row=header_row_idx, column=col_idx, value=header_text)
+            cell.font = Font(name='Calibri', size=11, bold=True, color='FFFFFF')
+            cell.fill = header_fill
+            cell.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+            cell.border = cell_border
+
+        # Data Rows (Row 5+)
+        for idx, obj in enumerate(rows_list):
+            row_idx = header_row_idx + 1 + idx
+            row_fill = zebra_fill if idx % 2 == 1 else white_fill
+            max_lines = 1
+            for col_idx, f in enumerate(fields, start=1):
+                val = getattr(obj, f.name, '')
+                if val is None:
+                    text_val = ''
+                elif hasattr(val, 'strftime'):
+                    text_val = val.strftime('%Y-%m-%d %H:%M') if hasattr(val, 'hour') and hasattr(val, 'year') else val.strftime('%Y-%m-%d') if hasattr(val, 'year') else val.strftime('%H:%M')
+                else:
+                    text_val = str(val)
+
+                cell = ws.cell(row=row_idx, column=col_idx, value=text_val)
+                cell.font = Font(name='Calibri', size=10.5, color='0F172A')
+                cell.fill = row_fill
+                cell.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+                cell.border = cell_border
+
+                # Track width & line count for clean auto-sizing
+                longest_line = max((len(line) for line in text_val.splitlines()), default=0)
+                col_widths[col_idx - 1] = min(max(col_widths[col_idx - 1], longest_line + 4), 48)
+                est_lines = max(1, (len(text_val) // 42) + 1)
+                if est_lines > max_lines:
+                    max_lines = est_lines
+
+            ws.row_dimensions[row_idx].height = max(22, min(max_lines * 16 + 6, 96))
+
+        for col_idx, width in enumerate(col_widths, start=1):
+            ws.column_dimensions[get_column_letter(col_idx)].width = width
+
+        ws.freeze_panes = f'A{header_row_idx + 1}'
+        if rows_list:
+            ws.auto_filter.ref = f'A{header_row_idx}:{last_col}{header_row_idx + len(rows_list)}'
+
         response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
         response['Content-Disposition'] = f'attachment; filename="{model_name}_export.xlsx"'
         wb.save(response)
-        try:
-            import os
-            downloads_path = os.path.join(os.path.expanduser('~'), 'Downloads', f'{model_name}_export.xlsx')
-            wb.save(downloads_path)
-        except Exception:
-            pass
 
         return response
     else:
