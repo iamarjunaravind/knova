@@ -378,13 +378,17 @@ Future Begins Here
 """
 
     try:
+        port = int(smtp_cfg.get('port', 587))
+        use_ssl = (port == 465)
+        use_tls = False if use_ssl else bool(smtp_cfg.get('use_tls', True))
         backend_conn = get_connection(
             backend='django.core.mail.backends.smtp.EmailBackend',
             host=smtp_cfg.get('host', 'smtp.gmail.com'),
-            port=smtp_cfg.get('port', 587),
+            port=port,
             username=smtp_cfg.get('user'),
             password=smtp_cfg.get('password'),
-            use_tls=smtp_cfg.get('use_tls', True),
+            use_tls=use_tls,
+            use_ssl=use_ssl,
             timeout=25
         )
 

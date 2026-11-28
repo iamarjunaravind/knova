@@ -4108,18 +4108,23 @@ def dashboard_save_backup_settings(request):
         if smtp_user:
             cfg.smtp_user = smtp_user
 
-        new_password = request.POST.get('smtp_password', '').strip().replace(' ', '')
+        cfg.smtp_host = request.POST.get('smtp_host', 'smtp.gmail.com').strip() or 'smtp.gmail.com'
+        new_password = request.POST.get('smtp_password', '').strip()
+        if 'gmail' in cfg.smtp_host.lower():
+            new_password = new_password.replace(' ', '')
         if new_password:
             cfg.smtp_password = new_password
 
-        cfg.smtp_host = request.POST.get('smtp_host', 'smtp.gmail.com').strip() or 'smtp.gmail.com'
         try:
             cfg.smtp_port = int(request.POST.get('smtp_port', 587))
         except (TypeError, ValueError):
             cfg.smtp_port = 587
-        cfg.smtp_use_tls = request.POST.get('smtp_use_tls') == 'on' or 'smtp_use_tls' in request.POST
-        if cfg.smtp_port == 587 or 'gmail' in cfg.smtp_host.lower():
-            cfg.smtp_use_tls = True
+        if cfg.smtp_port == 465:
+            cfg.smtp_use_tls = False
+        else:
+            cfg.smtp_use_tls = request.POST.get('smtp_use_tls') == 'on' or 'smtp_use_tls' in request.POST
+            if cfg.smtp_port == 587 or 'gmail' in cfg.smtp_host.lower():
+                cfg.smtp_use_tls = True
 
         # Admin-Configurable Notification & Reply-To Email IDs
         reg_email = request.POST.get('registration_sender_email', '').strip()

@@ -130,13 +130,17 @@ def send_knova_email(subject, html_message, to_emails, category='general', bcc_e
             conn = None
             from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@knovaexpo.com')
             if config and config.smtp_user and config.smtp_password:
+                port = int(config.smtp_port or 587)
+                use_ssl = (port == 465)
+                use_tls = False if use_ssl else bool(config.smtp_use_tls)
                 conn = get_connection(
                     backend='django.core.mail.backends.smtp.EmailBackend',
                     host=config.smtp_host or 'smtp.gmail.com',
-                    port=config.smtp_port or 587,
+                    port=port,
                     username=config.smtp_user,
                     password=config.smtp_password,
-                    use_tls=config.smtp_use_tls,
+                    use_tls=use_tls,
+                    use_ssl=use_ssl,
                     timeout=20,
                 )
                 from_email = config.smtp_user
