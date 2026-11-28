@@ -26,7 +26,7 @@
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
     </a>
     {% if request.user.is_superuser or request.user.is_staff %}
-    <a href="{% url 'programme_create' %}" style="background:#7c3aed; border:1px solid #6d28d9; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
+    <a href="{% url 'seminar_create' %}" style="background:#7c3aed; border:1px solid #6d28d9; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> + Add Seminar
     </a>
     {% endif %}
@@ -222,11 +222,11 @@
           <!-- Column 5: Actions -->
           <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
-              <a href="{% url 'programme_update' session.pk %}" title="Edit Seminar" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
+              <a href="{% url 'seminar_update' session.pk %}" title="Edit Seminar" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
               </a>
               {% if request.user.is_superuser or request.user.is_staff %}
-              <a href="{% url 'programme_delete' session.pk %}" title="Delete Seminar" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
+              <a href="{% url 'seminar_delete' session.pk %}" title="Delete Seminar" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
               </a>
               {% endif %}

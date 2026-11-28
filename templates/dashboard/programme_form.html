@@ -1,7 +1,7 @@
 {% extends base_template|default:'dashboard/base.html' %}
 
 {% block title %}{{ action }} Seminar | KNOVA{% endblock %}
-{% block nav_events %}active{% endblock %}
+{% block nav_seminars %}active{% endblock %}
 {% block page_title %}{{ action }} Seminar{% endblock %}
 
 {% block content %}
@@ -48,6 +48,17 @@
     <div style="display:flex; flex-direction:column; gap:8px;">
       <label style="font-size:13px; font-weight:600; color:#475569;">Session Description</label>
       {{ form.description }}
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px; background:#f8fafc; padding:16px; border-radius:10px; border:1px solid #e2e8f0;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label style="font-size:13px; font-weight:700; color:#334155;">Seminar Staff Username (Optional)</label>
+        <input type="text" name="staff_username" value="{% if staff and staff.user %}{{ staff.user.username }}{% endif %}" placeholder="Auto-generated if left blank">
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <label style="font-size:13px; font-weight:700; color:#334155;">Seminar Staff Password</label>
+        <input type="text" name="staff_password" value="{% if staff %}{{ staff.raw_password }}{% else %}seminar123{% endif %}" placeholder="e.g. seminar123">
+      </div>
     </div>
 
     <div style="display:flex; justify-content:flex-end; gap:16px; margin-top:20px; border-top:1px solid var(--card-border); padding-top:20px;">

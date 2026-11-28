@@ -145,7 +145,7 @@ class SpeakerForm(forms.ModelForm):
 
         model = Speaker
 
-        fields = '__all__'
+        fields = ['name', 'title', 'organization', 'profile', 'photo']
 
 
 class ProgrammeSessionForm(forms.ModelForm):

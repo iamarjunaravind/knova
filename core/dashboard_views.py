@@ -1885,16 +1885,73 @@ def speaker_create(request):
         from django.core.exceptions import PermissionDenied
         raise PermissionDenied("Admin access required")
     from .forms import SpeakerForm
+    from .models import EducationExpert
+    from django.contrib.auth.models import User
+    from django.contrib import messages
+    import re
+
+    default_type = request.GET.get('type', 'speaker').lower()
+    if default_type not in ('speaker', 'expert'):
+        default_type = 'speaker'
+
     if request.method == 'POST':
+        personnel_type = request.POST.get('personnel_type', 'speaker').lower()
+        if personnel_type == 'expert':
+            name = request.POST.get('name', '').strip()
+            username = request.POST.get('username', '').strip()
+            password = request.POST.get('password', '').strip()
+            title = request.POST.get('title', '').strip()
+            desk_name = request.POST.get('desk_name', '').strip() or request.POST.get('organization', '').strip()
+            specialization = request.POST.get('specialization', '').strip() or request.POST.get('profile', '').strip()
+            mobile = request.POST.get('mobile', '').strip()
+            if not name:
+                messages.error(request, "Full Name is required for the Education Expert.")
+                form = SpeakerForm(request.POST, request.FILES)
+                return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': 'expert'})
+            if not username:
+                clean_name = re.sub(r'[^a-zA-Z0-9]', '', name.lower().replace('dr.', '').replace('dr', ''))[:12]
+                base_username = f"expert_{clean_name}" if clean_name else "expert"
+                username = base_username
+                suffix = 1
+                while User.objects.filter(username=username).exists():
+                    username = f"{base_username}_{suffix}"
+                    suffix += 1
+            if User.objects.filter(username=username).exists():
+                messages.error(request, f"Username '{username}' already exists. Please choose a different username.")
+                form = SpeakerForm(request.POST, request.FILES)
+                return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': 'expert'})
+            if not password:
+                password = 'expert' + str(EducationExpert.objects.count() + 101)
+            user = User.objects.create_user(
+                username=username,
+                password=password,
+                first_name=name.split()[0] if name else '',
+                last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else ''
+            )
+            desk = desk_name or f"Academic Counselling Hub — Desk {EducationExpert.objects.count() + 1}"
+            EducationExpert.objects.create(
+                user=user,
+                name=name,
+                title=title or 'Senior Academic Counsellor',
+                desk_name=desk,
+                specialization=specialization or 'Global Admissions Advisory, Career Counseling & Full Scholarships',
+                mobile=mobile or '+971 50 123 4567',
+                raw_password=password
+            )
+            messages.success(request, f"Education Expert '{name}' created! User: {username} | Pass: {password}")
+            return redirect('/dashboard/speakers/?type=expert')
+
         form = SpeakerForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
-
+            speaker = form.save(commit=False)
+            speaker.is_verified = True
+            speaker.save()
+            messages.success(request, f"Speaker '{speaker.name}' created and verified.")
             return redirect('dashboard_speakers')
     else:
         form = SpeakerForm()
 
-    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create'})
+    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': default_type})
 
 
 @login_required(login_url='/portal/login/')
@@ -2002,10 +2059,24 @@ def programme_create(request):
         from django.core.exceptions import PermissionDenied
         raise PermissionDenied("Admin access required")
     from .forms import ProgrammeSessionForm
+    from django.contrib.auth.models import User
+    from django.contrib import messages
     if request.method == 'POST':
         form = ProgrammeSessionForm(request.POST)
         if form.is_valid():
-            form.save()
+            session = form.save()
+            staff_username = request.POST.get('staff_username', '').strip()
+            staff_password = request.POST.get('staff_password', '').strip()
+            staff = session.coordinator_staff
+            if staff and staff.user:
+                if staff_username and staff_username != staff.user.username and not User.objects.filter(username=staff_username).exists():
+                    staff.user.username = staff_username
+                if staff_password:
+                    staff.user.set_password(staff_password)
+                    staff.raw_password = staff_password
+                staff.user.save()
+                staff.save()
+            messages.success(request, f"Seminar '{session.title}' created successfully.")
             return redirect('dashboard_seminars')
     else:
         form = ProgrammeSessionForm()
@@ -2020,17 +2091,32 @@ def programme_update(request, pk):
         raise PermissionDenied("Admin access required")
     from .forms import ProgrammeSessionForm
     from .models import ProgrammeSession
+    from django.contrib.auth.models import User
+    from django.contrib import messages
     from django.shortcuts import get_object_or_404
     session = get_object_or_404(ProgrammeSession, pk=pk)
+    staff = session.coordinator_staff
     if request.method == 'POST':
         form = ProgrammeSessionForm(request.POST, instance=session)
         if form.is_valid():
-            form.save()
+            session = form.save()
+            staff_username = request.POST.get('staff_username', '').strip()
+            staff_password = request.POST.get('staff_password', '').strip()
+            staff = session.coordinator_staff
+            if staff and staff.user:
+                if staff_username and staff_username != staff.user.username and not User.objects.filter(username=staff_username).exists():
+                    staff.user.username = staff_username
+                if staff_password:
+                    staff.user.set_password(staff_password)
+                    staff.raw_password = staff_password
+                staff.user.save()
+                staff.save()
+            messages.success(request, f"Seminar '{session.title}' updated successfully.")
             return redirect('dashboard_seminars')
     else:
         form = ProgrammeSessionForm(instance=session)
 
-    return render(request, 'dashboard/programme_form.html', {'form': form, 'action': 'Update'})
+    return render(request, 'dashboard/programme_form.html', {'form': form, 'action': 'Update', 'staff': staff})
 
 
 @login_required(login_url='/portal/login/')
@@ -7104,7 +7190,12 @@ def dashboard_education_experts(request):
 def education_expert_create(request):
     """Admin endpoint to create a new Education Expert user & station."""
     if request.method != 'POST':
-        return redirect('/dashboard/speakers/?type=expert')
+        from .forms import SpeakerForm
+        return render(request, 'dashboard/speaker_form.html', {
+            'form': SpeakerForm(),
+            'action': 'Create',
+            'default_type': 'expert',
+        })
     from .models import EducationExpert
     from django.contrib.auth.models import User
     from django.contrib import messages
