@@ -181,21 +181,14 @@ def dashboard_export_generic(request, model_name):
 
         # Row 4: Column Headers
         header_row_idx = 4
-        ws.row_dimensions[header_row_idx].height = 26
-        col_widths = [max(len(h) + 4, 12) for h in col_headers]
-        for col_idx, header_text in enumerate(col_headers, start=1):
-            cell = ws.cell(row=header_row_idx, column=col_idx, value=header_text)
-            cell.font = Font(name='Calibri', size=11, bold=True, color='FFFFFF')
-            cell.fill = header_fill
-            cell.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
-            cell.border = cell_border
+        ws.row_dimensions[header_row_idx].height = 28
+        col_widths = [max(int(len(h) * 1.15) + 6, 8 if fields[i].name == 'id' else 14) for i, h in enumerate(col_headers)]
+        cell_texts = []
 
-        # Data Rows (Row 5+)
-        for idx, obj in enumerate(rows_list):
-            row_idx = header_row_idx + 1 + idx
-            row_fill = zebra_fill if idx % 2 == 1 else white_fill
-            max_lines = 1
-            for col_idx, f in enumerate(fields, start=1):
+        # Prepare formatted cell values and compute accurate column widths first
+        for obj in rows_list:
+            row_vals = []
+            for col_idx, f in enumerate(fields):
                 val = getattr(obj, f.name, '')
                 if val is None:
                     text_val = ''
@@ -203,21 +196,39 @@ def dashboard_export_generic(request, model_name):
                     text_val = val.strftime('%Y-%m-%d %H:%M') if hasattr(val, 'hour') and hasattr(val, 'year') else val.strftime('%Y-%m-%d') if hasattr(val, 'year') else val.strftime('%H:%M')
                 else:
                     text_val = str(val)
+                row_vals.append(text_val)
+                longest_line = max((len(line) for line in text_val.splitlines()), default=0)
+                col_widths[col_idx] = min(max(col_widths[col_idx], int(longest_line * 1.15) + 5), 54)
+            cell_texts.append(row_vals)
 
+        for col_idx, header_text in enumerate(col_headers, start=1):
+            cell = ws.cell(row=header_row_idx, column=col_idx, value=header_text)
+            cell.font = Font(name='Calibri', size=11, bold=True, color='FFFFFF')
+            cell.fill = header_fill
+            is_centered = fields[col_idx - 1].name in ('id', 'date', 'start_time', 'end_time')
+            cell.alignment = Alignment(horizontal='center' if is_centered else 'left', vertical='center', wrap_text=True)
+            cell.border = cell_border
+
+        # Data Rows (Row 5+)
+        import math
+        for idx, row_vals in enumerate(cell_texts):
+            row_idx = header_row_idx + 1 + idx
+            row_fill = zebra_fill if idx % 2 == 1 else white_fill
+            max_lines = 1
+            for col_idx, text_val in enumerate(row_vals, start=1):
                 cell = ws.cell(row=row_idx, column=col_idx, value=text_val)
                 cell.font = Font(name='Calibri', size=10.5, color='0F172A')
                 cell.fill = row_fill
-                cell.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+                is_centered = fields[col_idx - 1].name in ('id', 'date', 'start_time', 'end_time')
+                cell.alignment = Alignment(horizontal='center' if is_centered else 'left', vertical='center', wrap_text=True)
                 cell.border = cell_border
 
-                # Track width & line count for clean auto-sizing
-                longest_line = max((len(line) for line in text_val.splitlines()), default=0)
-                col_widths[col_idx - 1] = min(max(col_widths[col_idx - 1], longest_line + 4), 48)
-                est_lines = max(1, (len(text_val) // 42) + 1)
+                usable_w = max(col_widths[col_idx - 1] - 3, 10)
+                est_lines = sum(max(1, math.ceil(len(line) / usable_w)) for line in (text_val.splitlines() or ['']))
                 if est_lines > max_lines:
                     max_lines = est_lines
 
-            ws.row_dimensions[row_idx].height = max(22, min(max_lines * 16 + 6, 96))
+            ws.row_dimensions[row_idx].height = max(22, min(max_lines * 15 + 8, 90))
 
         for col_idx, width in enumerate(col_widths, start=1):
             ws.column_dimensions[get_column_letter(col_idx)].width = width
