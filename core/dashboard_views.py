@@ -1758,40 +1758,20 @@ def sponsor_delete(request, pk):
 
 
 @login_required(login_url='/portal/login/')
+@login_required(login_url='/portal/login/')
 def dashboard_speakers(request):
-    """Unified Admin view to manage Speakers and Education Experts with toggle filtering."""
-    from .models import Speaker, EducationExpert, ExpertConsultationAttendance, ProgrammeSession
+    """Admin view to manage Education Experts."""
+    from .models import EducationExpert, ExpertConsultationAttendance
     from django.db.models import Count, Q
     from django.urls import reverse
-    filter_type = request.GET.get('type', 'all').lower()
     query = request.GET.get('q', '').strip()
     sort_by = request.GET.get('sort_by', 'name')
-    is_verified = request.GET.get('is_verified')
 
-    # Total counts
-    total_speakers_count = Speaker.objects.count()
     total_experts_count = EducationExpert.objects.count()
-    total_all_count = total_speakers_count + total_experts_count
     active_desks = EducationExpert.objects.values('desk_name').distinct().count()
     total_punched = ExpertConsultationAttendance.objects.count()
-    verified_speakers_count = Speaker.objects.filter(is_verified=True).count()
     items = []
 
-    # Query Speakers
-    speakers_qs = Speaker.objects.all().prefetch_related('programmesession_set')
-    if query:
-        speakers_qs = speakers_qs.filter(
-            Q(name__icontains=query) |
-            Q(title__icontains=query) |
-            Q(organization__icontains=query) |
-            Q(profile__icontains=query)
-        )
-    if is_verified == '1':
-        speakers_qs = speakers_qs.filter(is_verified=True)
-    elif is_verified == '0':
-        speakers_qs = speakers_qs.filter(is_verified=False)
-
-    # Query Education Experts
     experts_qs = EducationExpert.objects.select_related('user').annotate(
         total_punched=Count('consultations')
     )
@@ -1804,76 +1784,47 @@ def dashboard_speakers(request):
             Q(user__username__icontains=query)
         )
 
-    # If filter is 'all' or 'speaker', include speakers
-    if filter_type in ['all', 'speaker', 'speakers']:
-        for sp in speakers_qs:
-            sessions = list(sp.programmesession_set.all())
-            items.append({
-                'id': sp.id,
-                'item_type': 'Speaker',
-                'type_key': 'speaker',
-                'name': sp.name,
-                'title': sp.title or 'Keynote Speaker',
-                'organization': sp.organization or 'Independent Academic',
-                'photo': sp.photo.url if sp.photo else None,
-                'is_verified': sp.is_verified,
-                'sessions': sessions,
-                'sessions_count': len(sessions),
-                'user': sp.user,
-                'edit_url': reverse('speaker_update', args=[sp.id]),
-                'delete_url': reverse('speaker_delete', args=[sp.id]),
-                'sort_name': sp.name.lower(),
-            })
+    for exp in experts_qs:
+        items.append({
+            'id': exp.id,
+            'item_type': 'Education Expert',
+            'type_key': 'expert',
+            'name': exp.name,
+            'title': exp.title or 'Senior Academic Counsellor',
+            'organization': exp.desk_name or 'Academic Counselling Hub',
+            'desk_name': exp.desk_name or 'Academic Counselling Hub',
+            'specialization': exp.specialization or 'Global Admissions Advisory & Scholarships',
+            'mobile': exp.mobile or '',
+            'photo': None,
+            'is_verified': True,
+            'sessions': [],
+            'sessions_count': 0,
+            'user': exp.user,
+            'raw_password': exp.raw_password,
+            'total_punched': exp.total_punched,
+            'scanner_url': reverse('expert_attendance_scanner'),
+            'sort_name': exp.name.lower(),
+            'raw_expert': exp,
+        })
 
-    # If filter is 'all' or 'expert', include education experts
-    if filter_type in ['all', 'expert', 'experts']:
-        for exp in experts_qs:
-            items.append({
-                'id': exp.id,
-                'item_type': 'Education Expert',
-                'type_key': 'expert',
-                'name': exp.name,
-                'title': exp.title or 'Senior Academic Counsellor',
-                'organization': exp.desk_name or 'Academic Counselling Hub',
-                'desk_name': exp.desk_name or 'Academic Counselling Hub',
-                'specialization': exp.specialization or 'Global Admissions Advisory & Scholarships',
-                'mobile': exp.mobile or '',
-                'photo': None,
-                'is_verified': True,
-                'sessions': [],
-                'sessions_count': 0,
-                'user': exp.user,
-                'raw_password': exp.raw_password,
-                'total_punched': exp.total_punched,
-                'scanner_url': reverse('expert_attendance_scanner'),
-                'sort_name': exp.name.lower(),
-                'raw_expert': exp,
-            })
-
-    # Sorting
-    if sort_by in ['name', 'title']:
-        items.sort(key=lambda x: x['sort_name'])
-    elif sort_by in ['-name', '-title']:
+    if sort_by in ['-name', '-title']:
         items.sort(key=lambda x: x['sort_name'], reverse=True)
-    elif sort_by == 'type':
-        items.sort(key=lambda x: (x['type_key'], x['sort_name']))
     else:
         items.sort(key=lambda x: x['sort_name'])
+
     context = {
         'items': items,
-        'speakers': speakers_qs,
         'experts': experts_qs,
-        'total_all_count': total_all_count,
-        'total_speakers_count': total_speakers_count,
+        'total_all_count': total_experts_count,
+        'total_speakers_count': 0,
         'total_experts_count': total_experts_count,
         'active_desks': active_desks,
         'total_punched': total_punched,
-        'verified_speakers_count': verified_speakers_count,
-        'filter_type': filter_type,
+        'verified_speakers_count': 0,
+        'filter_type': 'expert',
         'query': query,
         'sort_by': sort_by,
-        'is_verified': is_verified,
-        'page_title': 'Speakers & Education Experts',
+        'page_title': 'Education Experts',
     }
 
     return render(request, 'dashboard/speakers.html', context)
@@ -1885,73 +1836,21 @@ def speaker_create(request):
         from django.core.exceptions import PermissionDenied
         raise PermissionDenied("Admin access required")
     from .forms import SpeakerForm
-    from .models import EducationExpert
-    from django.contrib.auth.models import User
     from django.contrib import messages
-    import re
-
-    default_type = request.GET.get('type', 'speaker').lower()
-    if default_type not in ('speaker', 'expert'):
-        default_type = 'speaker'
+    from django.urls import reverse
 
     if request.method == 'POST':
-        personnel_type = request.POST.get('personnel_type', 'speaker').lower()
-        if personnel_type == 'expert':
-            name = request.POST.get('name', '').strip()
-            username = request.POST.get('username', '').strip()
-            password = request.POST.get('password', '').strip()
-            title = request.POST.get('title', '').strip()
-            desk_name = request.POST.get('desk_name', '').strip() or request.POST.get('organization', '').strip()
-            specialization = request.POST.get('specialization', '').strip() or request.POST.get('profile', '').strip()
-            mobile = request.POST.get('mobile', '').strip()
-            if not name:
-                messages.error(request, "Full Name is required for the Education Expert.")
-                form = SpeakerForm(request.POST, request.FILES)
-                return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': 'expert'})
-            if not username:
-                clean_name = re.sub(r'[^a-zA-Z0-9]', '', name.lower().replace('dr.', '').replace('dr', ''))[:12]
-                base_username = f"expert_{clean_name}" if clean_name else "expert"
-                username = base_username
-                suffix = 1
-                while User.objects.filter(username=username).exists():
-                    username = f"{base_username}_{suffix}"
-                    suffix += 1
-            if User.objects.filter(username=username).exists():
-                messages.error(request, f"Username '{username}' already exists. Please choose a different username.")
-                form = SpeakerForm(request.POST, request.FILES)
-                return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': 'expert'})
-            if not password:
-                password = 'expert' + str(EducationExpert.objects.count() + 101)
-            user = User.objects.create_user(
-                username=username,
-                password=password,
-                first_name=name.split()[0] if name else '',
-                last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else ''
-            )
-            desk = desk_name or f"Academic Counselling Hub — Desk {EducationExpert.objects.count() + 1}"
-            EducationExpert.objects.create(
-                user=user,
-                name=name,
-                title=title or 'Senior Academic Counsellor',
-                desk_name=desk,
-                specialization=specialization or 'Global Admissions Advisory, Career Counseling & Full Scholarships',
-                mobile=mobile or '+971 50 123 4567',
-                raw_password=password
-            )
-            messages.success(request, f"Education Expert '{name}' created! User: {username} | Pass: {password}")
-            return redirect('/dashboard/speakers/?type=expert')
-
         form = SpeakerForm(request.POST, request.FILES)
         if form.is_valid():
             speaker = form.save(commit=False)
             speaker.is_verified = True
             speaker.save()
-            messages.success(request, f"Speaker '{speaker.name}' created and verified.")
-            return redirect('dashboard_speakers')
+            messages.success(request, f"Keynote Speaker '{speaker.name}' created and verified.")
+            return redirect(f"{reverse('dashboard_seminars')}?tab=speakers")
     else:
         form = SpeakerForm()
 
-    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': default_type})
+    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Create', 'default_type': 'speaker'})
 
 
 @login_required(login_url='/portal/login/')
@@ -1959,6 +1858,7 @@ def speaker_update(request, pk):
     from .forms import SpeakerForm
     from .models import Speaker
     from django.shortcuts import get_object_or_404
+    from django.urls import reverse
     speaker = get_object_or_404(Speaker, pk=pk)
 
     # Object Level Security
@@ -1971,17 +1871,18 @@ def speaker_update(request, pk):
         if form.is_valid():
             form.save()
 
-            return redirect('dashboard_speakers')
+            return redirect(f"{reverse('dashboard_seminars')}?tab=speakers")
     else:
         form = SpeakerForm(instance=speaker)
 
-    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Update'})
+    return render(request, 'dashboard/speaker_form.html', {'form': form, 'action': 'Update', 'default_type': 'speaker'})
 
 
 @login_required(login_url='/portal/login/')
 def speaker_delete(request, pk):
     from .models import Speaker
     from django.shortcuts import get_object_or_404
+    from django.urls import reverse
     speaker = get_object_or_404(Speaker, pk=pk)
 
     # Object Level Security
@@ -1992,7 +1893,7 @@ def speaker_delete(request, pk):
     if request.method == 'POST':
         speaker.delete()
 
-        return redirect('dashboard_speakers')
+        return redirect(f"{reverse('dashboard_seminars')}?tab=speakers")
 
     return render(request, 'dashboard/speaker_confirm_delete.html', {'speaker': speaker})
 
@@ -2031,11 +1932,23 @@ def dashboard_seminars(request):
         sessions_qs = sessions_qs.order_by('date', 'start_time')
 
     total_sessions_count = ProgrammeSession.objects.count()
+    speakers_list = Speaker.objects.all().prefetch_related('programmesession_set').order_by('name')
+    if query:
+        speakers_list = speakers_list.filter(
+            Q(name__icontains=query) |
+            Q(title__icontains=query) |
+            Q(organization__icontains=query)
+        )
     speakers_count = Speaker.objects.count()
     stages_count = ProgrammeSession.objects.exclude(hall_name='').values('hall_name').distinct().count()
+    active_tab = request.GET.get('tab', 'sessions').lower()
+    if active_tab not in ('sessions', 'speakers'):
+        active_tab = 'sessions'
 
     context = {
         'sessions': sessions_qs,
+        'speakers_list': speakers_list,
+        'active_tab': active_tab,
         'total_sessions_count': total_sessions_count,
         'speakers_count': speakers_count,
         'stages_count': stages_count,

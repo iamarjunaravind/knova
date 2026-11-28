@@ -26,6 +26,9 @@
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
     </a>
     {% if request.user.is_superuser or request.user.is_staff %}
+    <a href="{% url 'speaker_create' %}" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(23,104,255,0.25);">
+      <i data-feather="user-plus" style="width:14px; height:14px;"></i> + Add Keynote Speaker
+    </a>
     <a href="{% url 'seminar_create' %}" style="background:#7c3aed; border:1px solid #6d28d9; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> + Add Seminar
     </a>
@@ -115,17 +118,76 @@
 <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); overflow: hidden;">
   <!-- Table Header Bar -->
   <div style="padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #ffffff;">
-    <div>
-      <h3 style="margin: 0; font-size: 16px; font-weight: 850; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-        <i data-feather="mic" style="width: 18px; height: 18px; color: #7c3aed;"></i> Keynote Seminars &amp; Masterclasses
-      </h3>
-      <p style="margin: 3px 0 0; font-size: 12px; color: #64748b;">Schedule of masterclasses, panel discussions, and keynotes</p>
+    <div style="display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #e2e8f0;">
+      <a href="{% url 'dashboard_seminars' %}?tab=sessions{% if query %}&q={{ query|urlencode }}{% endif %}"
+         style="padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 750; text-decoration: none; {% if active_tab != 'speakers' %}background: #7c3aed; color: #ffffff;{% else %}color: #64748b;{% endif %}">
+        Seminars ({{ sessions|length }})
+      </a>
+      <a href="{% url 'dashboard_seminars' %}?tab=speakers{% if query %}&q={{ query|urlencode }}{% endif %}"
+         style="padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 750; text-decoration: none; {% if active_tab == 'speakers' %}background: #1768ff; color: #ffffff;{% else %}color: #64748b;{% endif %}">
+        Keynote Speakers ({{ speakers_list|length }})
+      </a>
     </div>
     <div style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 750; color: #475569;">
-      <span style="width: 7px; height: 7px; border-radius: 50%; background: #7c3aed;"></span>
-      {{ sessions|length }} Scheduled Session{{ sessions|length|pluralize }}
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: {% if active_tab == 'speakers' %}#1768ff{% else %}#7c3aed{% endif %};"></span>
+      {% if active_tab == 'speakers' %}{{ speakers_list|length }} Keynote Speaker{{ speakers_list|length|pluralize }}{% else %}{{ sessions|length }} Scheduled Session{{ sessions|length|pluralize }}{% endif %}
     </div>
   </div>
+
+  {% if active_tab == 'speakers' %}
+  <div style="overflow-x: auto; width: 100%;">
+    <table style="width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; min-width: 820px;">
+      <thead>
+        <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+          <th style="padding: 13px 18px; color: #475569; font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 2px solid #e2e8f0;">Speaker</th>
+          <th style="padding: 13px 16px; color: #475569; font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 2px solid #e2e8f0;">Organization &amp; Sessions</th>
+          <th style="padding: 13px 16px; color: #475569; font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 2px solid #e2e8f0;">Status</th>
+          <th style="padding: 13px 20px; color: #475569; font-size: 11.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 2px solid #e2e8f0; text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sp in speakers_list %}
+        <tr style="border-bottom: 1px solid #f1f5f9;">
+          <td style="padding: 14px 18px; vertical-align: middle; border-bottom: 1px solid #f1f5f9;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              {% if sp.photo %}
+              <img src="{{ sp.photo.url }}" alt="{{ sp.name }}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0;">
+              {% else %}
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #eff6ff; color: #1768ff; display: flex; align-items: center; justify-content: center; font-weight: 800;">{{ sp.name|slice:":1"|upper }}</div>
+              {% endif %}
+              <div>
+                <div style="font-weight: 800; color: #0f172a; font-size: 13.5px;">{{ sp.name }}</div>
+                <div style="font-size: 11.5px; color: #64748b;">{{ sp.title|default:"Keynote Speaker" }}</div>
+              </div>
+            </div>
+          </td>
+          <td style="padding: 14px 16px; vertical-align: middle; border-bottom: 1px solid #f1f5f9;">
+            <div style="font-weight: 700; color: #334155; font-size: 12.5px;">{{ sp.organization|default:"Independent Academic" }}</div>
+            {% for s in sp.programmesession_set.all|slice:":2" %}
+            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">{{ s.title|truncatechars:45 }} ({{ s.date|date:"M d" }})</div>
+            {% endfor %}
+          </td>
+          <td style="padding: 14px 16px; vertical-align: middle; border-bottom: 1px solid #f1f5f9;">
+            <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
+              Verified
+            </span>
+          </td>
+          <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
+            <div style="display: inline-flex; gap: 6px; align-items: center;">
+              <a href="{% url 'speaker_update' sp.pk %}" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none;">Edit</a>
+              <a href="{% url 'speaker_delete' sp.pk %}" style="background: #ffffff; border: 1px solid #fecaca; color: #ef4444; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none;">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" style="padding: 36px 20px; text-align: center; color: #64748b;">No Keynote Speakers added yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
 
   <!-- Table Responsive Container -->
   <div style="overflow-x: auto; width: 100%;">
@@ -250,11 +312,16 @@
       </tbody>
     </table>
   </div>
+  {% endif %}
 
   <!-- Table Footer Strip -->
   <div style="padding: 12px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; font-weight: 600;">
     <div>
+      {% if active_tab == 'speakers' %}
+      Showing <strong>{{ speakers_list|length }}</strong> of <strong>{{ speakers_count|default:speakers_list|length }}</strong> keynote speakers
+      {% else %}
       Showing <strong>{{ sessions|length }}</strong> of <strong>{{ total_sessions_count|default:sessions.count|default:"0" }}</strong> total seminars
+      {% endif %}
     </div>
     <div style="font-size: 11.5px; color: #94a3b8;">
       KNOVA Global Higher Education Expo 2027
