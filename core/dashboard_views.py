@@ -4048,6 +4048,19 @@ def dashboard_trigger_backup_email(request):
     return redirect('/dashboard/settings/?tab=backup')
 
 
+def _format_backup_interval(minutes):
+    try:
+        m = int(minutes or 5)
+    except (TypeError, ValueError):
+        m = 5
+    if m == 1440:
+        return "Daily"
+    if m % 60 == 0 and m >= 60:
+        hrs = m // 60
+        return f"Every {hrs} Hour" if hrs == 1 else f"Every {hrs} Hours"
+    return f"Every {m} Min"
+
+
 @login_required(login_url='/portal/login/')
 def dashboard_toggle_backup_status(request):
     if not request.user.is_superuser and not request.user.is_staff and not request.user.groups.filter(name__in=['admin', 'manager']).exists():
@@ -4066,7 +4079,8 @@ def dashboard_toggle_backup_status(request):
             cfg.backup_enabled = not cfg.backup_enabled
         cfg.save()
 
-    label = "Active (Every 5 min)" if cfg.backup_enabled else "Paused"
+    interval_label = _format_backup_interval(cfg.backup_frequency_minutes)
+    label = f"Active ({interval_label})" if cfg.backup_enabled else "Paused"
     is_ajax = request.headers.get('x-requested-with') == 'XMLHttpRequest' or request.POST.get('is_ajax')
 
     if is_ajax:
@@ -4074,7 +4088,7 @@ def dashboard_toggle_backup_status(request):
             'status': 'success',
             'backup_enabled': cfg.backup_enabled,
             'label': label,
-            'message': f"Automated 5-minute backup email delivery is now {label}."
+            'message': f"Automated backup email delivery is now {label}."
         })
 
     messages.success(request, f"Automated backup delivery status updated: {label}.")
@@ -4125,6 +4139,20 @@ def dashboard_save_backup_settings(request):
             if cfg.smtp_port == 587 or 'gmail' in cfg.smtp_host.lower():
                 cfg.smtp_use_tls = True
 
+        # Backup Frequency / Timing
+        freq_preset = request.POST.get('backup_frequency_preset', '').strip()
+        freq_custom = request.POST.get('backup_frequency_custom', '').strip()
+        try:
+            if freq_preset == 'custom':
+                freq_val = int(freq_custom or cfg.backup_frequency_minutes or 5)
+            elif freq_preset:
+                freq_val = int(freq_preset)
+            else:
+                freq_val = int(request.POST.get('backup_frequency_minutes') or cfg.backup_frequency_minutes or 5)
+            cfg.backup_frequency_minutes = max(1, min(freq_val, 43200))
+        except (TypeError, ValueError):
+            pass
+
         # Admin-Configurable Notification & Reply-To Email IDs
         reg_email = request.POST.get('registration_sender_email', '').strip()
         if reg_email:
@@ -4155,7 +4183,8 @@ def dashboard_save_backup_settings(request):
             else:
                 messages.warning(request, f"Settings saved, but test email delivery reported: {msg}")
         else:
-            status_text = "Active (Every 5 min)" if cfg.backup_enabled else "Paused (No emails sent)"
+            interval_label = _format_backup_interval(cfg.backup_frequency_minutes)
+            status_text = f"Active ({interval_label})" if cfg.backup_enabled else "Paused (No emails sent)"
             messages.success(request, f"Backup mail settings updated successfully! Status: {status_text} | Recipients: {cfg.backup_email_recipient}")
 
     return redirect('/dashboard/settings/?tab=backup')

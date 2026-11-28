@@ -57,6 +57,22 @@ class Command(BaseCommand):
             self.stdout.write(self.style.WARNING(f"[{timezone.now()}] Automated backup email delivery is currently PAUSED by administrator in Dashboard settings. Skipping backup sequence."))
             return
 
+        # Respect configured backup_frequency_minutes unless --force is passed
+        if not options.get('force'):
+            import time
+            from core.models import SiteConfiguration
+            cfg = SiteConfiguration.objects.first()
+            freq_minutes = max(1, int(getattr(cfg, 'backup_frequency_minutes', 5) or 5))
+            status_file = os.path.join(get_backup_dir(), 'last_backup_status.json')
+            if os.path.exists(status_file):
+                elapsed = time.time() - os.path.getmtime(status_file)
+                if elapsed < (freq_minutes * 60 - 15):
+                    self.stdout.write(self.style.NOTICE(
+                        f"[{timezone.now()}] Skipping: configured interval is {freq_minutes} min "
+                        f"({int(elapsed // 60)} min elapsed since last backup)."
+                    ))
+                    return
+
         self.stdout.write(self.style.NOTICE(f"[{timezone.now()}] Starting automated KNOVA database backup..."))
 
         # 1. Generate full snapshot

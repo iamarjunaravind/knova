@@ -250,14 +250,14 @@
         </div>
         <div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <h3 style="margin:0; font-size:16.5px; font-weight:800; color:#0f172a;">Automated 5-Minute Database Backup &amp; Email Delivery</h3>
+            <h3 style="margin:0; font-size:16.5px; font-weight:800; color:#0f172a;">Automated Database Backup &amp; Email Delivery</h3>
             <span id="backup-status-badge" style="{% if config.backup_enabled %}background:#ecfdf5; color:#059669; border-color:#a7f3d0;{% else %}background:#fef3c7; color:#b45309; border-color:#fde68a;{% endif %} font-size:11px; font-weight:800; padding:2.5px 9px; border-radius:999px; border:1px solid; display:inline-flex; align-items:center; gap:5px;">
               <span id="backup-status-dot" style="width:7px; height:7px; border-radius:50%; {% if config.backup_enabled %}background:#059669;{% else %}background:#d97706;{% endif %} display:inline-block;"></span>
-              <span id="backup-status-text">{% if config.backup_enabled %}Active Daemon (Every 5 Min){% else %}Delivery Paused{% endif %}</span>
+              <span id="backup-status-text">{% if config.backup_enabled %}Active Daemon ({% if config.backup_frequency_minutes == 1440 %}Daily{% elif config.backup_frequency_minutes == 60 %}Every 1 Hour{% elif config.backup_frequency_minutes == 120 %}Every 2 Hours{% else %}Every {{ config.backup_frequency_minutes|default:5 }} Min{% endif %}){% else %}Delivery Paused{% endif %}</span>
             </span>
           </div>
           <span style="font-size:12.5px; color:#64748b;">
-            Modify sender and recipient email addresses below. Full database snapshots are dispatched every 5 minutes. 100% free with Gmail.
+            Modify sender, recipient email addresses, and dispatch timing below (5 mins, 30 mins, 1 hour, 2 hours, daily, or custom).
           </span>
         </div>
       </div>
@@ -340,8 +340,35 @@
         <!-- In-Form Backup Delivery Active Checkbox -->
         <label style="display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:750; color:#0f172a; cursor:pointer; background:#f8fafc; border:1px solid #e2e8f0; padding:6px 12px; border-radius:8px;">
           <input type="checkbox" name="backup_enabled" id="form_backup_enabled" {% if config.backup_enabled %}checked{% endif %} style="accent-color:#10b981; width:16px; height:16px;">
-          <span>Automated 5-Minute Dispatch Enabled</span>
+          <span>Automated Backup Dispatch Enabled</span>
         </label>
+      </div>
+
+      <!-- Backup Timing / Frequency Selector -->
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; margin-bottom:18px; display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:14px; align-items:end;">
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:5px;">
+            Backup Frequency / Timing
+          </label>
+          <select name="backup_frequency_preset" id="backup_frequency_preset" onchange="toggleCustomBackupFrequency(this.value)"
+                  style="width:100%; height:40px; padding:0 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; font-weight:600; color:#0f172a; background:#ffffff; box-sizing:border-box;">
+            <option value="5" {% if config.backup_frequency_minutes == 5 or not config.backup_frequency_minutes %}selected{% endif %}>Every 5 Minutes</option>
+            <option value="30" {% if config.backup_frequency_minutes == 30 %}selected{% endif %}>Every 30 Minutes</option>
+            <option value="60" {% if config.backup_frequency_minutes == 60 %}selected{% endif %}>Every 1 Hour</option>
+            <option value="120" {% if config.backup_frequency_minutes == 120 %}selected{% endif %}>Every 2 Hours</option>
+            <option value="1440" {% if config.backup_frequency_minutes == 1440 %}selected{% endif %}>Daily (Every 24 Hours)</option>
+            <option value="custom" {% if config.backup_frequency_minutes and config.backup_frequency_minutes != 5 and config.backup_frequency_minutes != 30 and config.backup_frequency_minutes != 60 and config.backup_frequency_minutes != 120 and config.backup_frequency_minutes != 1440 %}selected{% endif %}>Custom (Minutes)</option>
+          </select>
+        </div>
+        <div id="custom_backup_freq_wrap" style="{% if config.backup_frequency_minutes and config.backup_frequency_minutes != 5 and config.backup_frequency_minutes != 30 and config.backup_frequency_minutes != 60 and config.backup_frequency_minutes != 120 and config.backup_frequency_minutes != 1440 %}display:block;{% else %}display:none;{% endif %}">
+          <label style="display:block; font-size:11.5px; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:5px;">
+            Custom Interval (Minutes)
+          </label>
+          <input type="number" min="1" max="43200" name="backup_frequency_custom" id="backup_frequency_custom"
+                 value="{{ config.backup_frequency_minutes|default:5 }}"
+                 placeholder="e.g. 15, 45, 360"
+                 style="width:100%; height:40px; padding:0 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; font-weight:600; color:#0f172a; background:#ffffff; box-sizing:border-box;">
+        </div>
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:18px; margin-bottom:18px;">
@@ -476,6 +503,13 @@
   </div>
 
   <script>
+    function toggleCustomBackupFrequency(val) {
+      var wrap = document.getElementById('custom_backup_freq_wrap');
+      if (wrap) {
+        wrap.style.display = (val === 'custom') ? 'block' : 'none';
+      }
+    }
+
     function togglePasswordVisibility() {
       var pwdInput = document.getElementById('smtp_password_input');
       var toggleIcon = document.getElementById('password_toggle_icon');
