@@ -50,12 +50,12 @@
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px; background:#f8fafc; padding:16px; border-radius:10px; border:1px solid #e2e8f0;">
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:700; color:#334155;">Login Username (Optional)</label>
-        <input type="text" name="username" placeholder="Auto-generated if left blank">
+        <label style="font-size:13px; font-weight:700; color:#334155;">Login Username *</label>
+        <input type="text" name="username" required placeholder="e.g. expert_sarah">
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:700; color:#334155;">Login Password</label>
-        <input type="text" name="password" value="expert123" placeholder="Enter login password">
+        <label style="font-size:13px; font-weight:700; color:#334155;">Login Password *</label>
+        <input type="text" name="password" required value="expert123" placeholder="Enter login password">
       </div>
     </div>
 

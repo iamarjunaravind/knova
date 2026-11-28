@@ -7129,20 +7129,13 @@ def education_expert_create(request):
         messages.error(request, "Full Name is required for the Education Expert.")
 
         return redirect('/dashboard/speakers/?type=expert')
-    if not username:
-        clean_name = re.sub(r'[^a-zA-Z0-9]', '', name.lower().replace('dr.', '').replace('dr', ''))[:12]
-        base_username = f"expert_{clean_name}" if clean_name else "expert"
-        username = base_username
-        suffix = 1
-        while User.objects.filter(username=username).exists():
-            username = f"{base_username}_{suffix}"
-            suffix += 1
+    if not username or not password:
+        messages.error(request, "Both Username and Password are required for Education Expert login.")
+        return redirect('/dashboard/speakers/?type=expert')
     if User.objects.filter(username=username).exists():
         messages.error(request, f"Username '{username}' already exists. Please choose a different username.")
 
         return redirect('/dashboard/speakers/?type=expert')
-    if not password:
-        password = 'expert' + str(EducationExpert.objects.count() + 101)
     try:
         user = User.objects.create_user(
             username=username,
