@@ -2634,3 +2634,19 @@ class ScannerStaff(models.Model):
 
     def __str__(self):
         return f"{self.full_name} ({self.get_role_type_display()})"
+
+
+@receiver(post_delete, sender=Registration)
+def cleanup_user_on_registration_delete(sender, instance, **kwargs):
+    """Remove orphaned non-staff auth.User when their last Registration record is deleted."""
+    email = (instance.email or '').strip()
+    if not email:
+        return
+    if Registration.objects.filter(email__iexact=email).exists():
+        return
+    from django.db.models import Q
+    User.objects.filter(
+        Q(email__iexact=email) | Q(username__iexact=email),
+        is_superuser=False,
+        is_staff=False,
+    ).delete()
