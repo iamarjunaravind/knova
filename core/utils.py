@@ -153,10 +153,12 @@ def send_knova_email(subject, html_message, to_emails, category='general', bcc_e
             reply_to_addr = reply_to_map.get(category) or from_email
             reply_to = [reply_to_addr] if reply_to_addr else None
 
+            display_from = f"KNOVA EXPO 2027 (No-Reply) <{from_email}>" if category == 'registration' else f"KNOVA EXPO 2027 <{from_email}>"
+
             msg = EmailMultiAlternatives(
                 subject=subject,
                 body=plain_message,
-                from_email=from_email,
+                from_email=display_from,
                 to=to_emails,
                 bcc=bcc_emails or None,
                 reply_to=reply_to,
