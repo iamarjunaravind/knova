@@ -18,50 +18,50 @@
   {% endif %}
 
   {% if default_type == 'expert' %}
-  <form method="POST" action="{% url 'education_expert_create' %}" style="display:flex; flex-direction:column; gap:20px;">
+  <form method="POST" action="{% if expert %}{% url 'education_expert_update' expert.pk %}{% else %}{% url 'education_expert_create' %}{% endif %}" style="display:flex; flex-direction:column; gap:20px;">
     {% csrf_token %}
 
     <div style="display:flex; flex-direction:column; gap:8px;">
       <label style="font-size:13px; font-weight:600; color:#475569;">Full Name &amp; Academic Honorific *</label>
-      <input type="text" name="name" required placeholder="e.g. Dr. Marcus Vance, PhD">
+      <input type="text" name="name" required value="{{ expert.name|default:'' }}" placeholder="e.g. Dr. Marcus Vance, PhD">
     </div>
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:600; color:#475569;">Professional Title / Designation</label>
-        <input type="text" name="title" placeholder="e.g. Senior Academic Counsellor">
+        <input type="text" name="title" value="{{ expert.title|default:'' }}" placeholder="e.g. Senior Academic Counsellor">
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:600; color:#475569;">Station / Desk Name</label>
-        <input type="text" name="desk_name" placeholder="e.g. Academic Counselling Hub — Desk 1">
+        <input type="text" name="desk_name" value="{{ expert.desk_name|default:'' }}" placeholder="e.g. Academic Counselling Hub — Desk 1">
       </div>
     </div>
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:600; color:#475569;">Contact Mobile</label>
-        <input type="text" name="mobile" placeholder="+971 50 123 4567">
+        <input type="text" name="mobile" value="{{ expert.mobile|default:'' }}" placeholder="+971 50 123 4567">
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:600; color:#475569;">Specialization Focus</label>
-        <input type="text" name="specialization" placeholder="e.g. Oxbridge, Ivy League, STEM, Scholarships">
+        <input type="text" name="specialization" value="{{ expert.specialization|default:'' }}" placeholder="e.g. Oxbridge, Ivy League, STEM, Scholarships">
       </div>
     </div>
 
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px; background:#f8fafc; padding:16px; border-radius:10px; border:1px solid #e2e8f0;">
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:700; color:#334155;">Login Username *</label>
-        <input type="text" name="username" required placeholder="e.g. expert_sarah">
+        <input type="text" name="username" required value="{% if expert and expert.user %}{{ expert.user.username }}{% endif %}" placeholder="e.g. expert_sarah">
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <label style="font-size:13px; font-weight:700; color:#334155;">Login Password *</label>
-        <input type="text" name="password" required value="expert123" placeholder="Enter login password">
+        <input type="text" name="password" required value="{% if expert %}{{ expert.raw_password }}{% else %}expert123{% endif %}" placeholder="Enter login password">
       </div>
     </div>
 
     <div style="display:flex; justify-content:flex-end; gap:16px; margin-top:20px; border-top:1px solid var(--card-border); padding-top:20px;">
       <a href="{% url 'dashboard_speakers' %}" style="color:#475569; text-decoration:none; padding:10px 20px;">Cancel</a>
-      <button type="submit" class="btn btn-primary" style="background:#7c3aed; border-color:#7c3aed;">Create Education Expert</button>
+      <button type="submit" class="btn btn-primary" style="background:#7c3aed; border-color:#7c3aed;">{% if expert %}Save Changes{% else %}Create Education Expert{% endif %}</button>
     </div>
   </form>
 

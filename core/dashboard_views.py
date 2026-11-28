@@ -7163,18 +7163,23 @@ def education_expert_create(request):
 @login_required(login_url='/portal/login/')
 def education_expert_update(request, pk):
     """Admin endpoint to update Education Expert profile details and credentials."""
-    if request.method != 'POST':
-        return redirect('/dashboard/speakers/?type=expert')
     from .models import EducationExpert
+    from django.contrib.auth.models import User
     from django.shortcuts import get_object_or_404
     from django.contrib import messages
     is_admin = request.user.is_superuser or request.user.is_staff or getattr(request.user, 'role', '') == 'admin'
     if not is_admin:
         messages.error(request, "Access restricted to Administrators.")
-
         return redirect('dashboard_index')
     expert = get_object_or_404(EducationExpert, pk=pk)
+    if request.method != 'POST':
+        return render(request, 'dashboard/speaker_form.html', {
+            'action': 'Update',
+            'default_type': 'expert',
+            'expert': expert,
+        })
     name = request.POST.get('name', '').strip()
+    username = request.POST.get('username', '').strip()
     password = request.POST.get('password', '').strip()
     title = request.POST.get('title', '').strip()
     desk_name = request.POST.get('desk_name', '').strip()
@@ -7190,6 +7195,12 @@ def education_expert_update(request, pk):
         expert.specialization = specialization
     if mobile:
         expert.mobile = mobile
+    if username and expert.user and username != expert.user.username:
+        if User.objects.filter(username=username).exclude(pk=expert.user.pk).exists():
+            messages.error(request, f"Username '{username}' is already taken.")
+            return redirect('education_expert_update', pk=pk)
+        expert.user.username = username
+        expert.user.save()
     if password:
         expert.raw_password = password
         expert.user.set_password(password)
