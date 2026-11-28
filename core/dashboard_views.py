@@ -232,26 +232,32 @@ def dashboard_export_generic(request, model_name):
 
         return response
     else:
+        from django.utils import timezone
+        title_label = str(getattr(model._meta, 'verbose_name_plural', model_name)).title()
+        fields = list(model._meta.fields)
+        col_headers = [str(getattr(f, 'verbose_name', f.name)).replace('_', ' ').title() for f in fields]
+        rows_list = list(queryset)
 
-        # Default to CSV
-        response = HttpResponse(content_type='text/csv')
+        response = HttpResponse(content_type='text/csv; charset=utf-8')
         response['Content-Disposition'] = f'attachment; filename="{model_name}_export.csv"'
+        response.write('\ufeff')
         writer = csv.writer(response)
-        fields = [f.name for f in model._meta.fields]
-        writer.writerow(fields)
-        local_csv_data = [fields]
-        for obj in queryset:
-            row = [str(getattr(obj, field, '')) for field in fields]
+        writer.writerow([f"KNOVA EXPO 2027 — {title_label} Export"])
+        writer.writerow([f"Generated: {timezone.now().strftime('%d %b %Y, %H:%M UTC')}", f"Total Records: {len(rows_list)}"])
+        writer.writerow([])
+        writer.writerow(col_headers)
+
+        for obj in rows_list:
+            row = []
+            for f in fields:
+                val = getattr(obj, f.name, '')
+                if val is None:
+                    row.append('')
+                elif hasattr(val, 'strftime'):
+                    row.append(val.strftime('%Y-%m-%d %H:%M') if hasattr(val, 'hour') and hasattr(val, 'year') else val.strftime('%Y-%m-%d') if hasattr(val, 'year') else val.strftime('%H:%M'))
+                else:
+                    row.append(str(val))
             writer.writerow(row)
-            local_csv_data.append(row)
-        try:
-            import os
-            downloads_path = os.path.join(os.path.expanduser('~'), 'Downloads', f'{model_name}_export.csv')
-            with open(downloads_path, 'w', newline='', encoding='utf-8') as f:
-                local_writer = csv.writer(f)
-                local_writer.writerows(local_csv_data)
-        except Exception:
-            pass
 
         return response
 
