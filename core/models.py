@@ -1207,7 +1207,7 @@ class SiteConfiguration(models.Model):
 
     # Automated Database Backup & Email Configuration
     backup_enabled = models.BooleanField(default=True, help_text="Enable or pause automated 5-minute backup email delivery")
-    backup_email_recipient = models.TextField(default="arjunaravinda@gmail.com", blank=True, help_text="Destination email address(es) to receive automated database backups")
+    backup_email_recipient = models.TextField(default="connect@knovaexpo.com", blank=True, help_text="Destination email address(es) to receive automated database backups")
     backup_frequency_minutes = models.IntegerField(default=5, help_text="Automated backup interval in minutes")
     backup_retention_hours = models.IntegerField(default=24, help_text="Hours to retain backup archives before auto-purging")
     smtp_host = models.CharField(max_length=255, blank=True, default="smtp.gmail.com")
@@ -1219,8 +1219,8 @@ class SiteConfiguration(models.Model):
     # Admin-Configurable Notification & Reply-To Email IDs
     registration_sender_email = models.EmailField(default="connect@knovaexpo.com", blank=True, help_text="Email ID shown/used as Reply-To for Registration & ID Card emails")
     registration_admin_notify_email = models.TextField(default="", blank=True, help_text="Optional admin email(s) to receive a copy/alert on new candidate registrations")
-    forgot_password_sender_email = models.EmailField(default="support@knovaexpo.com", blank=True, help_text="Email ID shown/used as Reply-To for Forgot Password emails")
-    challenge_updates_email = models.EmailField(default="challenge@knovaexpo.com", blank=True, help_text="Email ID shown/used as Reply-To for KNOVA Challenge update emails")
+    forgot_password_sender_email = models.EmailField(default="connect@knovaexpo.com", blank=True, help_text="Email ID shown/used as Reply-To for Forgot Password emails")
+    challenge_updates_email = models.EmailField(default="connect@knovaexpo.com", blank=True, help_text="Email ID shown/used as Reply-To for KNOVA Challenge update emails")
 
     class Meta:
         verbose_name = "Site Configuration"
