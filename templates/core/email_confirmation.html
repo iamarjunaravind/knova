@@ -48,27 +48,12 @@
       </div>
 
       <!-- Digital ID Card -->
-      <div class="id-card">
-        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #1768ff; margin-bottom: 8px;">
-          KNOVA Digital ID Card
+      <div style="margin: 24px 0; text-align: center;">
+        <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: #1768ff; margin-bottom: 12px;">
+          Your KNOVA Digital ID Card
         </div>
-        <table style="width: 100%; border-collapse: collapse;">
-          <tr>
-            <td style="vertical-align: top; padding-right: 14px;">
-              <div style="font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 4px;">{{ registration.full_name }}</div>
-              <div class="detail-row"><strong>Role:</strong> {{ registration.role|default:"Student" }}</div>
-              <div class="detail-row"><strong>ID Number:</strong> <span style="font-family: monospace; font-weight: 700; color: #0f172a;">{{ badge_id }}</span></div>
-              <div class="detail-row"><strong>Email:</strong> {{ registration.email }}</div>
-              {% if registration.phone %}
-              <div class="detail-row"><strong>Phone:</strong> {{ registration.phone }}</div>
-              {% endif %}
-            </td>
-            <td style="width: 115px; text-align: right; vertical-align: middle;">
-              <img src="cid:id_card_qr" alt="ID Card QR" style="width: 105px; height: 105px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; padding: 4px;">
-            </td>
-          </tr>
-        </table>
-        <div style="margin-top: 14px;">
+        <img src="cid:digital_id_card" alt="KNOVA Digital ID Card — {{ badge_id }}" style="width: 100%; max-width: 330px; height: auto; display: block; margin: 0 auto; border-radius: 16px; border: 1px solid #cbd5e1;">
+        <div style="margin-top: 16px;">
           <a href="{{ badge_url }}" class="btn-dark">View &amp; Print Full ID Card &rarr;</a>
         </div>
       </div>
@@ -85,7 +70,7 @@
       {% endif %}
 
       <p style="font-size: 13px; color: #64748b; margin-top: 22px;">
-        Your Digital ID Card QR code is also attached to this email as <strong>KNOVA_ID_Card_{{ badge_id }}.png</strong>. Present it at the Expo Gate and university booths for instant check-in.
+        Your full Digital ID Card is also attached to this email as <strong>KNOVA_ID_Card_{{ badge_id }}.png</strong>. Present it at the Expo Gate and university booths for instant check-in.
       </p>
 
       <p style="font-size: 12.5px; color: #64748b; margin-bottom: 0;">

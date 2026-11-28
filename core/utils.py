@@ -187,10 +187,223 @@ def send_knova_email(subject, html_message, to_emails, category='general', bcc_e
     return True
 
 
+def _load_badge_font(size, bold=False, mono=False):
+    """Load a clean TrueType font for Digital ID Card rendering across Linux and Windows."""
+    import os
+    from PIL import ImageFont
+
+    if mono:
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+            "C:/Windows/Fonts/consolab.ttf" if bold else "C:/Windows/Fonts/consola.ttf",
+        ]
+    else:
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf",
+            "C:/Windows/Fonts/segoeui.ttf",
+        ]
+
+    for path in candidates:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                continue
+    return ImageFont.load_default()
+
+
+def _wrap_text(draw, text, font, max_width):
+    """Wrap text into lines that fit within max_width pixels."""
+    words = (text or "").split()
+    if not words:
+        return []
+    lines = []
+    current = words[0]
+    for w in words[1:]:
+        test = f"{current} {w}"
+        bbox = draw.textbbox((0, 0), test, font=font)
+        if (bbox[2] - bbox[0]) <= max_width:
+            current = test
+        else:
+            lines.append(current)
+            current = w
+    lines.append(current)
+    return lines
+
+
+def _cubic_bezier_points(p0, p1, p2, p3, steps=60):
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1 - t
+        x = (u ** 3) * p0[0] + 3 * (u ** 2) * t * p1[0] + 3 * u * (t ** 2) * p2[0] + (t ** 3) * p3[0]
+        y = (u ** 3) * p0[1] + 3 * (u ** 2) * t * p1[1] + 3 * u * (t ** 2) * p2[1] + (t ** 3) * p3[1]
+        pts.append((x, y))
+    return pts
+
+
+def render_digital_badge_png(registration, badge_id, qr_bytes):
+    """
+    Render the full KNOVA 2027 Digital ID Card as a high-res PNG matching digital_badge.html.
+    Falls back to raw qr_bytes if Pillow rendering fails.
+    """
+    try:
+        import io
+        from PIL import Image, ImageDraw
+
+        W = 660
+        blue = (23, 104, 255)
+        dark = (15, 23, 42)
+        slate_700 = (51, 65, 85)
+        slate_600 = (75, 85, 99)
+        slate_500 = (100, 116, 139)
+        slate_400 = (148, 163, 184)
+        slate_300 = (203, 213, 225)
+        slate_200 = (226, 232, 240)
+        slate_50 = (248, 250, 252)
+
+        f_top = _load_badge_font(26, bold=True)
+        f_brand = _load_badge_font(70, bold=True)
+        f_name = _load_badge_font(42, bold=True)
+        f_sub = _load_badge_font(26, bold=False)
+        f_role = _load_badge_font(36, bold=True)
+        f_id_lbl = _load_badge_font(20, bold=True, mono=True)
+        f_id_val = _load_badge_font(22, bold=True, mono=True)
+
+        # Measure dynamic text lines first
+        tmp_img = Image.new("RGB", (W, 200), (255, 255, 255))
+        tmp_draw = ImageDraw.Draw(tmp_img)
+
+        name_lines = _wrap_text(tmp_draw, registration.full_name or "KNOVA Attendee", f_name, W - 96)
+        subtitle_text = getattr(registration, "current_education", "") or registration.role or "KNOVA Attendee"
+        sub_lines = _wrap_text(tmp_draw, subtitle_text, f_sub, W - 120)
+
+        lanyard_h = 52
+        banner_h = 84
+        wave_h = 128
+        name_block_h = len(name_lines) * 52
+        sub_block_h = len(sub_lines) * 36
+        body_h = 46 + 150 + 34 + name_block_h + 12 + sub_block_h + 34 + 350 + 32 + 44 + 16 + 56 + 24
+        H = lanyard_h + banner_h + body_h + wave_h
+
+        img = Image.new("RGB", (W, H), (255, 255, 255))
+        draw = ImageDraw.Draw(img)
+
+        # 1. Lanyard slot header
+        draw.rectangle([0, 0, W, lanyard_h], fill=slate_50)
+        for x in range(0, W, 16):
+            draw.line([(x, lanyard_h - 1), (min(x + 9, W), lanyard_h - 1)], fill=slate_300, width=2)
+        hole_w, hole_h = 100, 18
+        hx0 = (W - hole_w) // 2
+        hy0 = (lanyard_h - hole_h) // 2
+        draw.rounded_rectangle([hx0, hy0, hx0 + hole_w, hy0 + hole_h], radius=9, fill=slate_200, outline=slate_400, width=2)
+
+        # 2. Top blue banner ("DIGITAL BADGE")
+        y = lanyard_h
+        draw.rectangle([0, y, W, y + banner_h], fill=blue)
+        banner_text = "DIGITAL BADGE"
+        tb = draw.textbbox((0, 0), banner_text, font=f_top)
+        draw.text(((W - (tb[2] - tb[0])) // 2, y + (banner_h - (tb[3] - tb[1])) // 2 - 2), banner_text, fill=(255, 255, 255), font=f_top)
+        y += banner_h + 46
+
+        # 3. Brand: Knova / 2027
+        for word, color in [("Knova", slate_600), ("2027", blue)]:
+            wb = draw.textbbox((0, 0), word, font=f_brand)
+            draw.text(((W - (wb[2] - wb[0])) // 2, y), word, fill=color, font=f_brand)
+            y += 74
+        y += 34
+
+        # 4. Candidate Name
+        for line in name_lines:
+            lb = draw.textbbox((0, 0), line, font=f_name)
+            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=dark, font=f_name)
+            y += 52
+        y += 10
+
+        # 5. Subtitle
+        for line in sub_lines:
+            lb = draw.textbbox((0, 0), line, font=f_sub)
+            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=slate_700, font=f_sub)
+            y += 36
+        y += 34
+
+        # 6. QR Code
+        qr_img = Image.open(io.BytesIO(qr_bytes)).convert("RGB")
+        qr_size = 350
+        qr_img = qr_img.resize((qr_size, qr_size), Image.NEAREST)
+        img.paste(qr_img, ((W - qr_size) // 2, y))
+        y += qr_size + 32
+
+        # 7. Role
+        role_upper = (registration.role or "VISITOR").upper()
+        rb = draw.textbbox((0, 0), role_upper, font=f_role)
+        draw.text(((W - (rb[2] - rb[0])) // 2, y), role_upper, fill=dark, font=f_role)
+        y += 50
+
+        # 8. ID Pill
+        role_low = (registration.role or "").lower()
+        if role_low == "student":
+            id_label = "STUDENT ID:"
+        elif role_low == "exhibitor":
+            id_label = "EXHIBITOR ID:"
+        elif role_low == "parent":
+            id_label = "PARENT ID:"
+        elif role_low == "sponsor":
+            id_label = "SPONSOR ID:"
+        else:
+            id_label = "ATTENDEE ID:"
+
+        b1 = draw.textbbox((0, 0), id_label, font=f_id_lbl)
+        b2 = draw.textbbox((0, 0), badge_id, font=f_id_val)
+        w1 = b1[2] - b1[0]
+        w2 = b2[2] - b2[0]
+        pill_w = w1 + 14 + w2 + 48
+        pill_h = 48
+        px0 = (W - pill_w) // 2
+        draw.rounded_rectangle([px0, y, px0 + pill_w, y + pill_h], radius=24, fill=(241, 245, 249), outline=slate_200, width=2)
+        draw.text((px0 + 24, y + 13), id_label, fill=slate_500, font=f_id_lbl)
+        draw.text((px0 + 24 + w1 + 14, y + 12), badge_id, fill=dark, font=f_id_val)
+
+        # 9. Bottom waves (scaled from SVG viewBox 350x75)
+        wy0 = H - wave_h
+        sx = W / 350.0
+        sy = wave_h / 75.0
+
+        def _pt(vx, vy):
+            return (vx * sx, wy0 + vy * sy)
+
+        left_wave = (
+            [_pt(0, 42)]
+            + _cubic_bezier_points(_pt(0, 42), _pt(20, 32), _pt(50, 34), _pt(82, 52))
+            + _cubic_bezier_points(_pt(82, 52), _pt(102, 63), _pt(118, 72), _pt(126, 75))
+            + [_pt(0, 75)]
+        )
+        draw.polygon(left_wave, fill=blue)
+
+        right_wave = (
+            [_pt(142, 75)]
+            + _cubic_bezier_points(_pt(142, 75), _pt(175, 72), _pt(215, 58), _pt(255, 50))
+            + _cubic_bezier_points(_pt(255, 50), _pt(295, 42), _pt(328, 30), _pt(350, 24))
+            + [_pt(350, 75)]
+        )
+        draw.polygon(right_wave, fill=blue)
+
+        # Crisp outer border
+        draw.rectangle([0, 0, W - 1, H - 1], outline=slate_200, width=2)
+
+        out = io.BytesIO()
+        img.save(out, format="PNG")
+        return out.getvalue()
+    except Exception as exc:
+        print(f"[KNOVA Badge Render Warning] Falling back to QR image: {exc}")
+        return qr_bytes
+
+
 def send_registration_welcome_email(request, registration, matches=None, sync=False):
     """
     Sends a rich welcome & profile completion email to a newly registered candidate,
-    including their profile link, registration details, and Digital ID Card QR code.
+    including their profile link, registration details, and full Digital ID Card.
     """
     if not registration or not registration.email:
         return False
@@ -225,6 +438,7 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
     qr_buf = io.BytesIO()
     qr.save(qr_buf, format='PNG')
     qr_bytes = qr_buf.getvalue()
+    badge_png_bytes = render_digital_badge_png(registration, badge_id, qr_bytes)
 
     html_message = render_to_string('core/email_confirmation.html', {
         'registration': registration,
@@ -247,8 +461,8 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
         to_emails=[registration.email],
         category='registration',
         bcc_emails=bcc_list,
-        inline_images=[{'cid': 'id_card_qr', 'bytes': qr_bytes, 'filename': f'{badge_id}.png'}],
-        attachments=[{'filename': f'KNOVA_ID_Card_{badge_id}.png', 'bytes': qr_bytes, 'mime': 'image/png'}],
+        inline_images=[{'cid': 'digital_id_card', 'bytes': badge_png_bytes, 'filename': f'KNOVA_ID_Card_{badge_id}.png'}],
+        attachments=[{'filename': f'KNOVA_ID_Card_{badge_id}.png', 'bytes': badge_png_bytes, 'mime': 'image/png'}],
         sync=sync,
     )
 
