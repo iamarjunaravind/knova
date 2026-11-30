@@ -2625,10 +2625,19 @@ def dashboard_student_profile(request):
             request.user.save()
             if mobile:
                 profile.mobile = mobile
-                profile.save(update_fields=['mobile'])
-            messages.success(request, "Parent profile updated successfully.")
+            profile.nationality = request.POST.get('nationality', profile.nationality or '').strip()
+            profile.country_of_residence = request.POST.get('country_of_residence', profile.country_of_residence or '').strip()
+            profile.occupation = request.POST.get('occupation', profile.occupation or '').strip()
+            profile.children_count = request.POST.get('children_count', profile.children_count or '1 Child').strip()
+            profile.annual_budget = request.POST.get('annual_budget', profile.annual_budget or '').strip()
+            profile.financing_plan = request.POST.get('financing_plan', profile.financing_plan or '').strip()
+            profile.exploring_program = request.POST.get('exploring_program', profile.exploring_program or '').strip()
+            profile.preferred_destination = request.POST.get('preferred_destination', profile.preferred_destination or '').strip()
+            profile.preferred_visit_date = request.POST.get('preferred_visit_date', profile.preferred_visit_date or '').strip()
+            profile.save()
+            messages.success(request, "Parent profile details saved successfully.")
 
-            return redirect('dashboard_student_profile')
+            return redirect('dashboard_parent_profile')
         if not profile.qr_identifier:
             from .utils import generate_unique_attendee_id
             profile.qr_identifier = generate_unique_attendee_id('Parent')

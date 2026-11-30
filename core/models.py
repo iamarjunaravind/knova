@@ -1500,6 +1500,15 @@ class DirectMessage(models.Model):
 class ParentProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='parent_profile')
     mobile = models.CharField(max_length=20)
+    nationality = models.CharField(max_length=100, blank=True, default="")
+    country_of_residence = models.CharField(max_length=100, blank=True, default="")
+    occupation = models.CharField(max_length=150, blank=True, default="")
+    children_count = models.CharField(max_length=50, blank=True, default="1 Child")
+    annual_budget = models.CharField(max_length=100, blank=True, default="")
+    financing_plan = models.CharField(max_length=150, blank=True, default="")
+    exploring_program = models.CharField(max_length=150, blank=True, default="")
+    preferred_destination = models.CharField(max_length=100, blank=True, default="")
+    preferred_visit_date = models.CharField(max_length=100, blank=True, default="")
     linked_students = models.ManyToManyField(StudentProfile, blank=True, related_name='parents')
     qr_identifier = models.CharField(max_length=100, unique=True, blank=True, null=True)
 

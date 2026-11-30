@@ -411,6 +411,57 @@
               <span class="detail-label">Account Role</span>
               <span class="detail-value">Parent / Legal Guardian</span>
             </div>
+            <div class="detail-item">
+              <span class="detail-label">Nationality</span>
+              <span class="detail-value">{{ profile.nationality|default:"Not specified" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Country of Residence</span>
+              <span class="detail-value">{{ profile.country_of_residence|default:"Not specified" }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional, Children & Education Investment Summary Card -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <span class="profile-icon-box indigo"><i data-feather="briefcase" style="width: 16px; height: 16px;"></i></span>
+              Education &amp; Visit Preferences
+            </h3>
+            <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:4px;">
+              <i data-feather="edit" style="width:13px; height:13px;"></i> Update Questionnaire
+            </button>
+          </div>
+          <div class="details-grid">
+            <div class="detail-item">
+              <span class="detail-label">Current Occupation</span>
+              <span class="detail-value">{{ profile.occupation|default:"Not specified" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Children Registering for KNOVA</span>
+              <span class="detail-value">{{ profile.children_count|default:"1 Child" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Estimated Annual Budget (USD)</span>
+              <span class="detail-value">{{ profile.annual_budget|default:"Not specified" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Education Financing Plan</span>
+              <span class="detail-value">{{ profile.financing_plan|default:"Not specified" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Primarily Exploring</span>
+              <span class="detail-value">{{ profile.exploring_program|default:"Not specified" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Preferred Study Destination</span>
+              <span class="detail-value">{{ profile.preferred_destination|default:"Not decided" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Preferred Expo Visit Date</span>
+              <span class="detail-value">{{ profile.preferred_visit_date|default:"Not specified" }}</span>
+            </div>
           </div>
         </div>
 
@@ -519,10 +570,10 @@
         </button>
       </div>
 
-      <form method="POST" action="{% url 'dashboard_student_profile' %}">
+      <form method="POST" action="{% url 'dashboard_parent_profile' %}">
         {% csrf_token %}
 
-        <div class="form-section-title"><i data-feather="user" style="width:14px; height:14px; color:#1768ff;"></i> Personal &amp; Contact Information</div>
+        <div class="form-section-title"><i data-feather="user" style="width:14px; height:14px; color:#1768ff;"></i> 01. Personal &amp; Contact Information</div>
         <div class="edit-form-grid">
           <div class="form-group">
             <label>First Name *</label>
@@ -539,6 +590,128 @@
           <div class="form-group">
             <label>Mobile / WhatsApp Number *</label>
             <input type="text" name="mobile" value="{{ profile.mobile|default:'' }}" required placeholder="e.g. +971 50 987 6543">
+          </div>
+          <div class="form-group">
+            <label>Nationality</label>
+            <input type="text" name="nationality" value="{{ profile.nationality|default:'' }}" placeholder="Enter nationality">
+          </div>
+          <div class="form-group">
+            <label>Country of Residence *</label>
+            <select name="country_of_residence" required>
+              <option value="">Select Country</option>
+              <option value="Bahrain" {% if profile.country_of_residence == 'Bahrain' %}selected{% endif %}>Bahrain</option>
+              <option value="Saudi Arabia" {% if profile.country_of_residence == 'Saudi Arabia' %}selected{% endif %}>Saudi Arabia</option>
+              <option value="United Arab Emirates" {% if profile.country_of_residence == 'United Arab Emirates' %}selected{% endif %}>United Arab Emirates</option>
+              <option value="Qatar" {% if profile.country_of_residence == 'Qatar' %}selected{% endif %}>Qatar</option>
+              <option value="Kuwait" {% if profile.country_of_residence == 'Kuwait' %}selected{% endif %}>Kuwait</option>
+              <option value="Oman" {% if profile.country_of_residence == 'Oman' %}selected{% endif %}>Oman</option>
+              <option value="India" {% if profile.country_of_residence == 'India' %}selected{% endif %}>India</option>
+              <option value="United Kingdom" {% if profile.country_of_residence == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
+              <option value="United States" {% if profile.country_of_residence == 'United States' %}selected{% endif %}>United States</option>
+              <option value="Other" {% if profile.country_of_residence == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:22px;"><i data-feather="briefcase" style="width:14px; height:14px; color:#1768ff;"></i> 02. Professional Information</div>
+        <div class="form-group">
+          <label>Current Occupation</label>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:8px; margin-top:6px;">
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Business Owner / Entrepreneur" {% if profile.occupation == 'Business Owner / Entrepreneur' %}checked{% endif %} style="width:auto;"> Business Owner / Entrepreneur</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Government Employee" {% if profile.occupation == 'Government Employee' %}checked{% endif %} style="width:auto;"> Government Employee</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Private Sector Employee" {% if profile.occupation == 'Private Sector Employee' %}checked{% endif %} style="width:auto;"> Private Sector Employee</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Self-employed / Freelancer" {% if profile.occupation == 'Self-employed / Freelancer' %}checked{% endif %} style="width:auto;"> Self-employed / Freelancer</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Professional (Doctor, Engineer, Lawyer, etc.)" {% if profile.occupation == 'Professional (Doctor, Engineer, Lawyer, etc.)' %}checked{% endif %} style="width:auto;"> Professional (Doctor, Engineer, Lawyer, etc.)</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Homemaker" {% if profile.occupation == 'Homemaker' %}checked{% endif %} style="width:auto;"> Homemaker</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Retired" {% if profile.occupation == 'Retired' %}checked{% endif %} style="width:auto;"> Retired</label>
+            <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="occupation" value="Other" {% if profile.occupation == 'Other' %}checked{% endif %} style="width:auto;"> Other</label>
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:22px;"><i data-feather="users" style="width:14px; height:14px; color:#7c3aed;"></i> 03. Children Information</div>
+        <div class="form-group">
+          <label>How many children are you interested in registering for KNOVA? *</label>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="children_count" value="1 Child" {% if profile.children_count == '1 Child' or not profile.children_count %}checked{% endif %} style="width:auto;"> 1 Child</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="children_count" value="2 Children" {% if profile.children_count == '2 Children' %}checked{% endif %} style="width:auto;"> 2 Children</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="children_count" value="3 Children" {% if profile.children_count == '3 Children' %}checked{% endif %} style="width:auto;"> 3 Children</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="children_count" value="4 Children" {% if profile.children_count == '4 Children' %}checked{% endif %} style="width:auto;"> 4 Children</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="children_count" value="5 or more Children" {% if profile.children_count == '5 or more Children' %}checked{% endif %} style="width:auto;"> 5 or more Children</label>
+          </div>
+          <div style="margin-top:12px; padding:12px 14px; border-radius:10px; background:#f8fafc; border:1px solid #cbd5e1; font-size:12.5px; color:#334155;">
+            <strong>Important Registration Note:</strong> Each child must complete a separate individual Student Registration Form and receive their own QR entry pass.
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:22px;"><i data-feather="dollar-sign" style="width:14px; height:14px; color:#059669;"></i> 04. Education Investment Profile <span style="font-weight:500; color:#64748b; font-size:11.5px;">(Optional)</span></div>
+        <div class="edit-form-grid">
+          <div class="form-group">
+            <label>Estimated annual budget for your child's higher education (USD)</label>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="Below USD 5,000" {% if profile.annual_budget == 'Below USD 5,000' %}checked{% endif %} style="width:auto;"> Below USD 5,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="USD 5,000 - 10,000" {% if profile.annual_budget == 'USD 5,000 - 10,000' %}checked{% endif %} style="width:auto;"> USD 5,000 – 10,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="USD 10,001 - 15,000" {% if profile.annual_budget == 'USD 10,001 - 15,000' %}checked{% endif %} style="width:auto;"> USD 10,001 – 15,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="USD 15,001 - 20,000" {% if profile.annual_budget == 'USD 15,001 - 20,000' %}checked{% endif %} style="width:auto;"> USD 15,001 – 20,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="USD 20,001 - 30,000" {% if profile.annual_budget == 'USD 20,001 - 30,000' %}checked{% endif %} style="width:auto;"> USD 20,001 – 30,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="USD 30,001 - 40,000" {% if profile.annual_budget == 'USD 30,001 - 40,000' %}checked{% endif %} style="width:auto;"> USD 30,001 – 40,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="Above USD 40,000" {% if profile.annual_budget == 'Above USD 40,000' %}checked{% endif %} style="width:auto;"> Above USD 40,000</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="annual_budget" value="Not yet decided" {% if profile.annual_budget == 'Not yet decided' %}checked{% endif %} style="width:auto;"> Not yet decided</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How do you plan to finance your child's education?</label>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Self-funded by parents" {% if profile.financing_plan == 'Self-funded by parents' %}checked{% endif %} style="width:auto;"> Self-funded by parents</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Scholarship / Financial Aid" {% if profile.financing_plan == 'Scholarship / Financial Aid' %}checked{% endif %} style="width:auto;"> Scholarship / Financial Aid</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Education Loan" {% if profile.financing_plan == 'Education Loan' %}checked{% endif %} style="width:auto;"> Education Loan</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Student-funded" {% if profile.financing_plan == 'Student-funded' %}checked{% endif %} style="width:auto;"> Student-funded</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Family Support" {% if profile.financing_plan == 'Family Support' %}checked{% endif %} style="width:auto;"> Family Support</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;"><input type="radio" name="financing_plan" value="Open to exploring options" {% if profile.financing_plan == 'Open to exploring options' %}checked{% endif %} style="width:auto;"> Open to exploring options</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:22px;"><i data-feather="book-open" style="width:14px; height:14px; color:#1768ff;"></i> 05. Educational Interests</div>
+        <div class="edit-form-grid">
+          <div class="form-group">
+            <label>What are you primarily exploring?</label>
+            <select name="exploring_program">
+              <option value="">Select Option</option>
+              <option value="Undergraduate Programmes" {% if profile.exploring_program == 'Undergraduate Programmes' %}selected{% endif %}>Undergraduate Programmes</option>
+              <option value="Postgraduate / Master's Programmes" {% if profile.exploring_program == "Postgraduate / Master's Programmes" %}selected{% endif %}>Postgraduate / Master's Programmes</option>
+              <option value="Foundation / Pathway Programmes" {% if profile.exploring_program == 'Foundation / Pathway Programmes' %}selected{% endif %}>Foundation / Pathway Programmes</option>
+              <option value="Vocational / Diploma Programmes" {% if profile.exploring_program == 'Vocational / Diploma Programmes' %}selected{% endif %}>Vocational / Diploma Programmes</option>
+              <option value="Scholarships & Financial Aid" {% if profile.exploring_program == 'Scholarships & Financial Aid' %}selected{% endif %}>Scholarships &amp; Financial Aid</option>
+              <option value="Not yet decided" {% if profile.exploring_program == 'Not yet decided' %}selected{% endif %}>Not yet decided</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Study Destination</label>
+            <select name="preferred_destination">
+              <option value="Not decided" {% if profile.preferred_destination == 'Not decided' or not profile.preferred_destination %}selected{% endif %}>Not decided</option>
+              <option value="United Kingdom" {% if profile.preferred_destination == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
+              <option value="United States" {% if profile.preferred_destination == 'United States' %}selected{% endif %}>United States</option>
+              <option value="Canada" {% if profile.preferred_destination == 'Canada' %}selected{% endif %}>Canada</option>
+              <option value="Australia" {% if profile.preferred_destination == 'Australia' %}selected{% endif %}>Australia</option>
+              <option value="Germany" {% if profile.preferred_destination == 'Germany' %}selected{% endif %}>Germany</option>
+              <option value="Ireland" {% if profile.preferred_destination == 'Ireland' %}selected{% endif %}>Ireland</option>
+              <option value="UAE" {% if profile.preferred_destination == 'UAE' %}selected{% endif %}>UAE</option>
+              <option value="Singapore" {% if profile.preferred_destination == 'Singapore' %}selected{% endif %}>Singapore</option>
+              <option value="Malaysia" {% if profile.preferred_destination == 'Malaysia' %}selected{% endif %}>Malaysia</option>
+              <option value="Other" {% if profile.preferred_destination == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:22px;"><i data-feather="calendar" style="width:14px; height:14px; color:#ea580c;"></i> 06. Visit Information</div>
+        <div class="form-group">
+          <label>Preferred Expo Visit Date</label>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px;">
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="preferred_visit_date" value="25 March 2027" {% if profile.preferred_visit_date == '25 March 2027' or not profile.preferred_visit_date %}checked{% endif %} style="width:auto;"> 25 March 2027</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="preferred_visit_date" value="26 March 2027" {% if profile.preferred_visit_date == '26 March 2027' %}checked{% endif %} style="width:auto;"> 26 March 2027</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="preferred_visit_date" value="27 March 2027" {% if profile.preferred_visit_date == '27 March 2027' %}checked{% endif %} style="width:auto;"> 27 March 2027</label>
+            <label style="display:flex; align-items:center; gap:7px; font-weight:500; cursor:pointer;"><input type="radio" name="preferred_visit_date" value="All Expo Days" {% if profile.preferred_visit_date == 'All Expo Days' %}checked{% endif %} style="width:auto;"> All Expo Days</label>
           </div>
         </div>
 
