@@ -25,19 +25,32 @@ from core import public_views, dashboard_views
 from django.http import HttpResponse
 
 def robots_txt(request):
+    sitemap_url = request.build_absolute_uri('/sitemap.xml')
     lines = [
         "User-agent: *",
+        "Allow: /$",
+        "Allow: /static/",
+        "Allow: /media/",
+        "Allow: /sitemap.xml",
         "Disallow: /",
+        f"Sitemap: {sitemap_url}",
     ]
-    resp = HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
-    resp['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet, noimageindex'
-    return resp   
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
+
 
 def sitemap_xml(request):
-    # Completely hidden from search crawlers
-    resp = HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain", status=404)
-    resp['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet, noimageindex'
-    return resp
+    home_url = request.build_absolute_uri('/')
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url>\n'
+        f'    <loc>{home_url}</loc>\n'
+        '    <changefreq>daily</changefreq>\n'
+        '    <priority>1.0</priority>\n'
+        '  </url>\n'
+        '</urlset>\n'
+    )
+    return HttpResponse(xml, content_type="application/xml")
 
 urlpatterns = [
     path('favicon.ico', RedirectView.as_view(url='/static/assets/favicon.ico', permanent=True)),
