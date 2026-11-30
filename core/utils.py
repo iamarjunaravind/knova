@@ -415,7 +415,8 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
     from .models import SiteConfiguration
 
     role_lower = (registration.role or 'student').lower()
-    if 'exhibitor' in role_lower:
+    is_exhibitor = ('exhibitor' in role_lower)
+    if is_exhibitor:
         profile_route = 'dashboard_exhibitor_profile'
     elif 'parent' in role_lower:
         profile_route = 'dashboard_parent_profile'
@@ -434,11 +435,16 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
     login_url = _abs('portal_login')
     event = registration.event_location
 
-    qr = qrcode.make(badge_id)
-    qr_buf = io.BytesIO()
-    qr.save(qr_buf, format='PNG')
-    qr_bytes = qr_buf.getvalue()
-    badge_png_bytes = render_digital_badge_png(registration, badge_id, qr_bytes)
+    inline_images = None
+    attachments = None
+    if not is_exhibitor:
+        qr = qrcode.make(badge_id)
+        qr_buf = io.BytesIO()
+        qr.save(qr_buf, format='PNG')
+        qr_bytes = qr_buf.getvalue()
+        badge_png_bytes = render_digital_badge_png(registration, badge_id, qr_bytes)
+        inline_images = [{'cid': 'digital_id_card', 'bytes': badge_png_bytes, 'filename': f'KNOVA_ID_Card_{badge_id}.png'}]
+        attachments = [{'filename': f'KNOVA_ID_Card_{badge_id}.png', 'bytes': badge_png_bytes, 'mime': 'image/png'}]
 
     html_message = render_to_string('core/email_confirmation.html', {
         'registration': registration,
@@ -448,8 +454,12 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
         'profile_url': profile_url,
         'login_url': login_url,
         'matches': matches or [],
+        'is_exhibitor': is_exhibitor,
     })
-    subject = f"Welcome to KNOVA EXPO 2027 — Complete Your Profile & Download Your ID Card ({badge_id})"
+    if is_exhibitor:
+        subject = f"Thank You for Registering as an Exhibitor — KNOVA EXPO 2027 ({badge_id})"
+    else:
+        subject = f"Welcome to KNOVA EXPO 2027 — Complete Your Profile & Download Your ID Card ({badge_id})"
 
     config = SiteConfiguration.get_solo()
     bcc_raw = getattr(config, 'registration_admin_notify_email', '') or ''
@@ -461,8 +471,8 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
         to_emails=[registration.email],
         category='registration',
         bcc_emails=bcc_list,
-        inline_images=[{'cid': 'digital_id_card', 'bytes': badge_png_bytes, 'filename': f'KNOVA_ID_Card_{badge_id}.png'}],
-        attachments=[{'filename': f'KNOVA_ID_Card_{badge_id}.png', 'bytes': badge_png_bytes, 'mime': 'image/png'}],
+        inline_images=inline_images,
+        attachments=attachments,
         sync=sync,
     )
 
