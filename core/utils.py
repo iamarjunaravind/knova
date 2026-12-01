@@ -457,7 +457,8 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
         'is_exhibitor': is_exhibitor,
     })
     if is_exhibitor:
-        subject = f"Thank You for Registering as an Exhibitor — KNOVA EXPO 2027 ({badge_id})"
+        edition_city = event.city if (event and getattr(event, 'city', None)) else "Bahrain"
+        subject = f"Welcome to KNOVA regional and global Education Expo 2027, {edition_city} Edition!"
     else:
         subject = f"Welcome to KNOVA EXPO 2027 — Complete Your Profile & Download Your ID Card ({badge_id})"
 

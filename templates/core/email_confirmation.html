@@ -27,8 +27,7 @@
 
       {% if is_exhibitor %}
       <p style="font-size: 14px; color: #334155;">
-        Thank you for registering as an <strong>Exhibitor</strong> for <strong>KNOVA Education Expo 2027</strong>!
-        Please fill in all your institution and profile details in your Exhibitor Portal. Our representative will get in touch with you shortly to assist with your queries and finalize your booth.
+        Welcome to <strong>KNOVA Expo 2027</strong>! We're delighted to have you join us as an <strong>Exhibitor</strong>. Your portal account has been successfully created, and we're excited to have you be part of this year's event.
       </p>
       {% else %}
       <p style="font-size: 14px; color: #334155;">
@@ -48,9 +47,9 @@
       <!-- Complete Profile CTA -->
       <div style="margin: 20px 0; padding: 18px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0;">
         {% if is_exhibitor %}
-        <div style="font-size: 14.5px; font-weight: 800; color: #065f46; margin-bottom: 6px;">Step 1: Fill in All Your Exhibitor Details</div>
+        <div style="font-size: 14.5px; font-weight: 800; color: #065f46; margin-bottom: 6px;">Next Step: Complete Your Profile</div>
         <p style="margin: 0 0 14px 0; font-size: 13px; color: #047857;">
-          Complete your institution profile, programs, and contact details so our representative can reach out to answer your queries and finalize your booth.
+          Please log in to the system where you registered and complete your profile details so we can finalize your registration.
         </p>
         {% else %}
         <div style="font-size: 14.5px; font-weight: 800; color: #065f46; margin-bottom: 6px;">Step 1: Complete Your Profile Details</div>
@@ -89,12 +88,6 @@
       <p style="font-size: 13px; color: #64748b; margin-top: 22px;">
         Your full Digital ID Card is also attached to this email as <strong>KNOVA_ID_Card_{{ badge_id }}.png</strong>. Present it at the Expo Gate and university booths for instant check-in.
       </p>
-      {% else %}
-      <p style="font-size: 13px; color: #64748b; margin-top: 22px;">
-        <strong>Reference ID:</strong> {{ badge_id }}<br>
-        Our representative will contact you shortly to assist with your queries and finalize your booth allocation.
-      </p>
-      {% endif %}
 
       <p style="font-size: 12.5px; color: #64748b; margin-bottom: 0;">
         This is an automated no-reply message — please do not reply directly to this email.<br>
@@ -102,6 +95,25 @@
         Best regards,<br>
         <strong>The KNOVA Team</strong>
       </p>
+      {% else %}
+      <div style="margin: 20px 0; padding: 16px 18px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;">
+        <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">What Happens Next</div>
+        <p style="margin: 0; font-size: 13px; color: #334155;">
+          Once you have completed your registration, our team will be in touch with you regarding the next steps and the finalization process.
+        </p>
+      </div>
+
+      <p style="font-size: 13px; color: #334155; margin-top: 18px;">
+        If you have any questions in the meantime, we're happy to help at <a href="mailto:partners@knovaexpo.com" style="color: #1768ff; font-weight: 600;">partners@knovaexpo.com</a>.
+      </p>
+
+      <p style="font-size: 12.5px; color: #64748b; margin-bottom: 0;">
+        This is an automated message, so please do not reply directly to this email.<br><br>
+        We look forward to welcoming you in {{ event.city|default:"Bahrain" }}!<br><br>
+        Warm regards,<br>
+        <strong>The KNOVA Team</strong>
+      </p>
+      {% endif %}
     </div>
   </div>
 </body>
