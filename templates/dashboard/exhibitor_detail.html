@@ -136,7 +136,7 @@
       <!-- Account & Registration Info -->
       <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px;">
         <h3 style="margin:0 0 14px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
-          <i data-feather="user" style="width:16px; height:16px; color:#7c3aed;"></i> Account &amp; Representative Contact
+          <i data-feather="user" style="width:16px; height:16px; color:#7c3aed;"></i> Registration &amp; Representative Contact Details
         </h3>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; font-size:13px;">
           <div>
@@ -157,11 +157,126 @@
             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Registration ID</div>
             <div style="font-family:monospace; font-weight:750; color:#0f172a; margin-top:2px;">{{ reg.registration_id|default:"—" }}</div>
           </div>
+          {% if reg %}
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Registered At</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.registered_at|date:"d M Y, H:i" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Registration Status</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.status|default:"Confirmed" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Preferred Country</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.preferred_country|default:"Not specified" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Preferred Program</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.preferred_program|default:"Not specified" }}</div>
+          </div>
+          {% if reg.budget_range %}
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Budget / Tier</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.budget_range }}</div>
+          </div>
+          {% endif %}
+          {% if reg.interested_in %}
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Interested In</div>
+            <div style="font-weight:650; color:#334155; margin-top:2px;">{{ reg.interested_in }}</div>
+          </div>
+          {% endif %}
+          {% endif %}
         </div>
+      </div>
+
+      {% if uni_profile %}
+      <!-- University Profile Details -->
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px;">
+        <h3 style="margin:0 0 14px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <i data-feather="award" style="width:16px; height:16px; color:#059669;"></i> Extended University Profile Details
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; font-size:13px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">City / State &amp; Country</div>
+            <div style="font-weight:650; color:#0f172a; margin-top:2px;">{{ uni_profile.location_city|default:"—" }}{% if uni_profile.location_state_country %}, {{ uni_profile.location_state_country }}{% endif %}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">University Type</div>
+            <div style="font-weight:650; color:#0f172a; margin-top:2px;">{{ uni_profile.university_type|default:"Not specified" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Established Year</div>
+            <div style="font-weight:650; color:#0f172a; margin-top:2px;">{{ uni_profile.established_year|default:"Not specified" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Accreditation</div>
+            <div style="font-weight:650; color:#0f172a; margin-top:2px;">{{ uni_profile.accreditation|default:"Not specified" }}</div>
+          </div>
+          {% if uni_profile.about %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">About Institution</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ uni_profile.about }}</div>
+          </div>
+          {% endif %}
+          {% if uni_profile.academic_programmes %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Academic Programmes</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ uni_profile.academic_programmes }}</div>
+          </div>
+          {% endif %}
+          {% if uni_profile.admission_process %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Admission Process</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ uni_profile.admission_process }}</div>
+          </div>
+          {% endif %}
+          {% if uni_profile.scholarships_assistance %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Scholarships Assistance</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ uni_profile.scholarships_assistance }}</div>
+          </div>
+          {% endif %}
+          {% if uni_profile.campus_facilities %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Campus Facilities</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ uni_profile.campus_facilities }}</div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Submitted Courses & Scholarships -->
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px;">
+        <h3 style="margin:0 0 12px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <i data-feather="book-open" style="width:16px; height:16px; color:#1768ff;"></i> Courses ({{ courses|length }}) &amp; Scholarships ({{ scholarships|length }})
+        </h3>
         {% if courses or scholarships %}
-        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9; font-size:12.5px; color:#475569;">
-          <strong>Submitted Catalog:</strong> {{ courses|length }} Course{{ courses|length|pluralize }} &bull; {{ scholarships|length }} Scholarship{{ scholarships|length|pluralize }}
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; font-size:12.5px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px;">Courses</div>
+            {% for c in courses %}
+            <div style="padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:6px;">
+              <strong>{{ c.name }}</strong> <span style="color:#64748b;">({{ c.degree_type }})</span>
+            </div>
+            {% empty %}
+            <span style="color:#94a3b8;">No courses added yet.</span>
+            {% endfor %}
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:6px;">Scholarships</div>
+            {% for s in scholarships %}
+            <div style="padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:6px;">
+              <strong>{{ s.name }}</strong> <span style="color:#059669;">({{ s.amount }})</span>
+            </div>
+            {% empty %}
+            <span style="color:#94a3b8;">No scholarships added yet.</span>
+            {% endfor %}
+          </div>
         </div>
+        {% else %}
+        <div style="font-size:12.5px; color:#64748b;">No courses or scholarships added yet. Once verified, the exhibitor will receive an email prompting them to add courses and scholarships.</div>
         {% endif %}
       </div>
 

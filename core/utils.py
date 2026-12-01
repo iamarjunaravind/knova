@@ -478,6 +478,71 @@ def send_registration_welcome_email(request, registration, matches=None, sync=Fa
     )
 
 
+def send_exhibitor_verified_email(request, exhibitor, sync=False):
+    """
+    Sends a verification confirmation email to a newly verified Exhibitor,
+    prompting them to log in and add their Courses & Scholarships.
+    """
+    if not exhibitor:
+        return False
+    from .models import Registration
+    from django.urls import reverse
+    from django.utils.html import escape
+
+    to_email = exhibitor.user.email if (exhibitor.user and exhibitor.user.email) else ''
+    if not to_email:
+        return False
+
+    def _abs(route_name):
+        path = reverse(route_name)
+        if request is not None:
+            return request.build_absolute_uri(path)
+        return f"https://knovaexpo.com{path}"
+
+    login_url = _abs('portal_login')
+    dashboard_url = _abs('dashboard_index')
+    inst_name = escape(exhibitor.company_name or 'Your Institution')
+    rep_name = escape((exhibitor.user.get_full_name() or exhibitor.company_name) if exhibitor.user else exhibitor.company_name)
+
+    html_message = f"""
+    <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;">
+      <div style="background: #0f172a; color: #ffffff; padding: 22px 26px;">
+        <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.4px;">KNOVA EXPO 2027</div>
+        <div style="font-size: 12px; color: #94a3b8;">Exhibitor Account Verified — Next Steps</div>
+      </div>
+      <div style="padding: 26px; color: #1e293b; font-size: 14px; line-height: 1.6;">
+        <p style="margin-top: 0;">Hi <strong>{rep_name}</strong>,</p>
+        <p>Great news! Your Exhibitor account for <strong>{inst_name}</strong> has been <strong>verified</strong> by the KNOVA Education Expo 2027 team.</p>
+
+        <div style="margin: 20px 0; padding: 18px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0;">
+          <div style="font-size: 15px; font-weight: 800; color: #065f46; margin-bottom: 6px;">Next Step: Add Your Courses &amp; Scholarships</div>
+          <p style="margin: 0 0 14px 0; font-size: 13px; color: #047857;">
+            Please log in to your Exhibitor Portal and add your institution's <strong>Courses / Degree Programs</strong> and <strong>Scholarships</strong> so prospective students can discover and apply to your programmes.
+          </p>
+          <a href="{dashboard_url}" style="display: inline-block; background: #1768ff; color: #ffffff !important; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-size: 13.5px;">Open Exhibitor Portal &rarr;</a>
+        </div>
+
+        <p style="font-size: 13px; color: #475569;">
+          Portal Login URL: <a href="{login_url}" style="color: #1768ff;">{login_url}</a><br>
+          Need help? Contact our partnerships team at <a href="mailto:partners@knovaexpo.com" style="color: #1768ff; font-weight: 600;">partners@knovaexpo.com</a>.
+        </p>
+        <p style="font-size: 12.5px; color: #64748b; margin-bottom: 0;">
+          Warm regards,<br>
+          <strong>The KNOVA Team</strong>
+        </p>
+      </div>
+    </div>
+    """
+    subject = f"Account Verified — Add Your Courses & Scholarships | KNOVA EXPO 2027"
+    return send_knova_email(
+        subject=subject,
+        html_message=html_message,
+        to_emails=[to_email],
+        category='registration',
+        sync=sync,
+    )
+
+
 def send_password_reset_email(request, user, reset_url, sync=False):
     """Sends a password reset email using the Admin-configured Forgot Password email settings."""
     if not user or not user.email:

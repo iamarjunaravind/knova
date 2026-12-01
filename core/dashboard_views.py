@@ -1730,8 +1730,15 @@ def exhibitor_detail(request, pk):
             if exhibitor.university:
                 exhibitor.university.is_approved = exhibitor.is_verified
                 exhibitor.university.save(update_fields=['is_approved'])
-            status_word = "Verified" if exhibitor.is_verified else "set back to Pending"
-            messages.success(request, f"Exhibitor '{exhibitor.company_name}' is now {status_word}.")
+            if exhibitor.is_verified:
+                from .utils import send_exhibitor_verified_email
+                sent = send_exhibitor_verified_email(request, exhibitor)
+                if sent:
+                    messages.success(request, f"Exhibitor '{exhibitor.company_name}' is now Verified and notified to add Courses & Scholarships.")
+                else:
+                    messages.success(request, f"Exhibitor '{exhibitor.company_name}' is now Verified.")
+            else:
+                messages.success(request, f"Exhibitor '{exhibitor.company_name}' is now set back to Pending.")
             return redirect('exhibitor_detail', pk=exhibitor.pk)
 
         if action == 'send_issue_email':
@@ -4491,6 +4498,9 @@ def toggle_verification(request, model_name, pk):
         obj.is_verified = not obj.is_verified
         obj.save(update_fields=['is_verified'])
         _sync_exhibitor_and_university(exhibitor=obj, primary='exhibitor')
+        if obj.is_verified:
+            from .utils import send_exhibitor_verified_email
+            send_exhibitor_verified_email(request, obj)
     elif model_name == 'sponsor':
         obj = get_object_or_404(Sponsor, pk=pk)
         obj.is_verified = not obj.is_verified
@@ -4505,6 +4515,9 @@ def toggle_verification(request, model_name, pk):
         obj.is_approved = not obj.is_approved
         obj.save(update_fields=['is_approved'])
         _sync_exhibitor_and_university(university=obj, primary='university')
+        if obj.is_approved and hasattr(obj, 'exhibitor') and obj.exhibitor:
+            from .utils import send_exhibitor_verified_email
+            send_exhibitor_verified_email(request, obj.exhibitor)
         referer = request.META.get('HTTP_REFERER')
 
         return redirect(referer if referer else 'dashboard_universities')
