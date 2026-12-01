@@ -1,0 +1,226 @@
+{% extends base_template|default:'dashboard/base.html' %}
+
+{% block title %}{{ exhibitor.company_name }} | Exhibitor Review{% endblock %}
+{% block nav_exhibitors %}active{% endblock %}
+{% block page_title %}Exhibitor Details &amp; Verification{% endblock %}
+
+{% block content %}
+<div style="max-width: 1160px; margin: 0 auto;">
+
+  <!-- Header Banner -->
+  <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px 24px; margin-bottom:20px; box-shadow:0 4px 16px rgba(15,23,42,0.03); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:14px;">
+      {% if exhibitor.logo %}
+      <img src="{{ exhibitor.logo.url }}" alt="{{ exhibitor.company_name }}" style="width:54px; height:54px; border-radius:12px; object-fit:cover; border:1px solid #e2e8f0;">
+      {% else %}
+      <div style="width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,#6366f1 0%,#4338ca 100%); color:#ffffff; display:flex; align-items:center; justify-content:center; font-weight:850; font-size:22px;">
+        {{ exhibitor.company_name|slice:":1"|upper }}
+      </div>
+      {% endif %}
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h2 style="margin:0; font-size:20px; font-weight:850; color:#0f172a;">{{ exhibitor.company_name }}</h2>
+          {% if exhibitor.is_verified %}
+          <span style="display:inline-flex; align-items:center; gap:4px; background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:800;">
+            <i data-feather="check-circle" style="width:12px; height:12px;"></i> Verified
+          </span>
+          {% else %}
+          <span style="display:inline-flex; align-items:center; gap:4px; background:#fffbeb; color:#b45309; border:1px solid #fde68a; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:800;">
+            <i data-feather="clock" style="width:12px; height:12px;"></i> Pending Verification
+          </span>
+          {% endif %}
+        </div>
+        <div style="font-size:12.5px; color:#64748b; margin-top:4px;">
+          {{ exhibitor.event_location.name|default:"Expo Event" }} &bull; {{ exhibitor.country|default:"Global Institution" }}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <a href="{% url 'dashboard_exhibitors' %}" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#f8fafc; border:1px solid #cbd5e1; color:#334155;">
+        &larr; Back to Exhibitors
+      </a>
+      <form method="POST" style="margin:0; display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="toggle_verify">
+        {% if exhibitor.is_verified %}
+        <button type="submit" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:750; font-size:12.5px; border-radius:8px; padding:0 15px; cursor:pointer; background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
+          <i data-feather="x-circle" style="width:14px; height:14px;"></i> Revoke Verification
+        </button>
+        {% else %}
+        <button type="submit" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:750; font-size:12.5px; border-radius:8px; padding:0 16px; cursor:pointer; background:#10b981; border:1px solid #059669; color:#ffffff;">
+          <i data-feather="check" style="width:14px; height:14px;"></i> Verify Exhibitor
+        </button>
+        {% endif %}
+      </form>
+      <a href="{% url 'exhibitor_update' exhibitor.pk %}" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 15px; text-decoration:none; background:#1768ff; border:1px solid #1768ff; color:#ffffff;">
+        <i data-feather="edit-2" style="width:14px; height:14px;"></i> Edit
+      </a>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  {% if messages %}
+  <div style="margin-bottom:18px;">
+    {% for message in messages %}
+    <div style="padding:12px 16px; border-radius:10px; font-size:13px; font-weight:650; margin-bottom:8px; {% if message.tags == 'error' %}background:#fef2f2; color:#991b1b; border:1px solid #fecaca;{% else %}background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0;{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Main Grid -->
+  <div style="display:grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap:20px; align-items:start;">
+
+    <!-- Left Column: Submitted Data -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+
+      <!-- Institution & Expo Details -->
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px;">
+        <h3 style="margin:0 0 14px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <i data-feather="briefcase" style="width:16px; height:16px; color:#1768ff;"></i> Exhibitor Profile &amp; Institution Details
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px; font-size:13px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Institution / Company</div>
+            <div style="font-weight:750; color:#0f172a; margin-top:2px;">{{ exhibitor.company_name }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Event Location</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">{{ exhibitor.event_location.name|default:"Not assigned" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Country / Region</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">{{ exhibitor.country|default:"Not specified" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Booth Allocation</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">
+              {% if exhibitor.booth %}{{ exhibitor.booth.booth_number }} ({{ exhibitor.booth.hall }}){% else %}Not Allocated{% endif %}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Tuition Range</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">{{ exhibitor.get_tuition_range_display|default:"Not specified" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Website</div>
+            <div style="margin-top:2px;">
+              {% if exhibitor.website %}
+              <a href="{{ exhibitor.website }}" target="_blank" rel="noopener" style="color:#1768ff; font-weight:650; text-decoration:none;">{{ exhibitor.website }}</a>
+              {% else %}
+              <span style="color:#94a3b8;">Not provided</span>
+              {% endif %}
+            </div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Offered Programs</div>
+            <div style="color:#334155; margin-top:3px;">{{ exhibitor.offered_programs|default:"Not specified" }}</div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Profile Description</div>
+            <div style="color:#334155; margin-top:3px; line-height:1.5;">{{ exhibitor.profile_description|default:"No description submitted yet." }}</div>
+          </div>
+          {% if exhibitor.brochure %}
+          <div style="grid-column: 1 / -1;">
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Brochure</div>
+            <a href="{{ exhibitor.brochure.url }}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; color:#1768ff; font-weight:700; text-decoration:none;">
+              <i data-feather="file-text" style="width:14px; height:14px;"></i> View Uploaded Brochure
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Account & Registration Info -->
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px;">
+        <h3 style="margin:0 0 14px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <i data-feather="user" style="width:16px; height:16px; color:#7c3aed;"></i> Account &amp; Representative Contact
+        </h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px; font-size:13px;">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Representative Name</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">
+              {% if reg %}{{ reg.full_name }}{% elif exhibitor.user %}{{ exhibitor.user.get_full_name|default:exhibitor.user.username }}{% else %}Not linked{% endif %}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Email Address</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">{{ exhibitor_email|default:"Not provided" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Phone / Mobile</div>
+            <div style="font-weight:700; color:#0f172a; margin-top:2px;">{{ reg.phone|default:"Not provided" }}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Registration ID</div>
+            <div style="font-family:monospace; font-weight:750; color:#0f172a; margin-top:2px;">{{ reg.registration_id|default:"—" }}</div>
+          </div>
+        </div>
+        {% if courses or scholarships %}
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9; font-size:12.5px; color:#475569;">
+          <strong>Submitted Catalog:</strong> {{ courses|length }} Course{{ courses|length|pluralize }} &bull; {{ scholarships|length }} Scholarship{{ scholarships|length|pluralize }}
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Right Column: Send Verification Issue Email -->
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px 22px; box-shadow:0 4px 16px rgba(15,23,42,0.03);">
+      <h3 style="margin:0 0 6px 0; font-size:15px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+        <i data-feather="mail" style="width:16px; height:16px; color:#ea580c;"></i> Send Verification Issue Email
+      </h3>
+      <p style="margin:0 0 16px 0; font-size:12px; color:#64748b; line-height:1.45;">
+        If there is an issue or missing information before verifying this exhibitor, send an email directly to their registered address.
+      </p>
+
+      <form method="POST" style="display:flex; flex-direction:column; gap:12px;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="send_issue_email">
+
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:750; color:#334155; margin-bottom:4px;">To Email *</label>
+          <input type="email" name="to_email" required value="{{ exhibitor_email }}" placeholder="exhibitor@university.edu"
+                 style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+        </div>
+
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:750; color:#334155; margin-bottom:4px;">Subject *</label>
+          <input type="text" name="subject" required value="Action Required: Verification Issue — {{ exhibitor.company_name }} (KNOVA EXPO 2027)"
+                 style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;">
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <label style="font-size:11.5px; font-weight:750; color:#334155;">Verification Issue / Message *</label>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <button type="button" onclick="fillIssuePreset('Please log in to your Exhibitor Portal and complete your institution profile description, website URL, and offered programs so we can verify your account.')" style="font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer; font-weight:600;">Incomplete Profile</button>
+            <button type="button" onclick="fillIssuePreset('Please upload your official institution logo and brochure in the Exhibitor Portal to complete verification.')" style="font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer; font-weight:600;">Missing Logo/Brochure</button>
+            <button type="button" onclick="fillIssuePreset('We noticed an issue with your submitted contact/website details. Please verify and update them in the portal or reply to partners@knovaexpo.com.')" style="font-size:11px; padding:3px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; cursor:pointer; font-weight:600;">Contact/URL Issue</button>
+          </div>
+          <textarea id="issueMessageBody" name="message_body" rows="5" required placeholder="Describe the verification issue or missing details..."
+                    style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; font-family:inherit; box-sizing:border-box; resize:vertical;"></textarea>
+        </div>
+
+        <button type="submit" style="background:#ea580c; color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:750; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+          <i data-feather="send" style="width:14px; height:14px;"></i> Send Verification Issue Email
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function fillIssuePreset(text) {
+  var el = document.getElementById('issueMessageBody');
+  if (el) el.value = text;
+}
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof feather !== 'undefined') feather.replace();
+});
+</script>
+{% endblock %}

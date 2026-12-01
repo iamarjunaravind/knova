@@ -184,7 +184,10 @@
                 {{ ex.company_name|slice:":1"|upper }}
               </div>
               <div>
-                <div style="font-weight: 800; color: #0f172a; font-size: 13.5px; line-height: 1.3;">{{ ex.company_name }}</div>
+                <a href="{% url 'exhibitor_detail' ex.pk %}" style="font-weight: 800; color: #0f172a; font-size: 13.5px; line-height: 1.3; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" onmouseover="this.style.color='#1768ff';" onmouseout="this.style.color='#0f172a';">
+                  {{ ex.company_name }}
+                </a>
+                <br>
                 {% if ex.website %}
                 <a href="{{ ex.website }}" target="_blank" rel="noopener" style="font-size: 11.5px; color: #1768ff; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; margin-top: 2px;">
                   <i data-feather="external-link" style="width: 11px; height: 11px;"></i> {{ ex.website|truncatechars:28 }}
@@ -255,6 +258,9 @@
           <!-- Column 5: Action Buttons -->
           <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
+              <a href="{% url 'exhibitor_detail' ex.pk %}" title="Review Details &amp; Send Mail" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;">
+                <i data-feather="eye" style="width: 12px; height: 12px;"></i> View
+              </a>
               
               <form action="{% url 'toggle_verification' 'exhibitor' ex.pk %}" method="post" style="margin: 0; display: inline;">
                 {% csrf_token %}

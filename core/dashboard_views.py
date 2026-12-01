@@ -1692,6 +1692,98 @@ def university_allocate_booth(request, pk):
 
 
 @login_required(login_url='/portal/login/')
+def exhibitor_detail(request, pk):
+    if not (request.user.is_superuser or request.user.is_staff or request.user.groups.filter(name__in=['admin', 'manager', 'editor']).exists()):
+        from django.core.exceptions import PermissionDenied
+        raise PermissionDenied("Admin access required")
+    from .models import Exhibitor, Registration
+    from .utils import send_knova_email
+    from django.contrib import messages
+    from django.shortcuts import get_object_or_404
+    from django.utils.html import escape
+
+    exhibitor = get_object_or_404(
+        Exhibitor.objects.select_related('user', 'university', 'event_location', 'booth'),
+        pk=pk
+    )
+    uni_profile = None
+    courses = []
+    scholarships = []
+    if exhibitor.university:
+        try:
+            uni_profile = exhibitor.university.profile
+        except Exception:
+            uni_profile = None
+        courses = list(exhibitor.university.courses.all())
+        scholarships = list(exhibitor.university.scholarships.all())
+
+    reg = None
+    exhibitor_email = exhibitor.user.email if exhibitor.user and exhibitor.user.email else ''
+    if exhibitor_email:
+        reg = Registration.objects.filter(email__iexact=exhibitor_email).first()
+
+    if request.method == 'POST':
+        action = request.POST.get('action', '')
+        if action == 'toggle_verify':
+            exhibitor.is_verified = not exhibitor.is_verified
+            exhibitor.save(update_fields=['is_verified'])
+            if exhibitor.university:
+                exhibitor.university.is_approved = exhibitor.is_verified
+                exhibitor.university.save(update_fields=['is_approved'])
+            status_word = "Verified" if exhibitor.is_verified else "set back to Pending"
+            messages.success(request, f"Exhibitor '{exhibitor.company_name}' is now {status_word}.")
+            return redirect('exhibitor_detail', pk=exhibitor.pk)
+
+        if action == 'send_issue_email':
+            to_email = request.POST.get('to_email', '').strip() or exhibitor_email
+            subject = request.POST.get('subject', '').strip() or f"Action Required: Verification Issue — {exhibitor.company_name} (KNOVA EXPO 2027)"
+            message_body = request.POST.get('message_body', '').strip()
+            if not to_email or not message_body:
+                messages.error(request, "Recipient email and issue message are required.")
+            else:
+                safe_name = escape(exhibitor.user.get_full_name() or exhibitor.company_name) if exhibitor.user else escape(exhibitor.company_name)
+                safe_body = escape(message_body).replace('\n', '<br>')
+                html_message = f"""
+                <div style="font-family: 'Inter', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden;">
+                  <div style="background: #0f172a; color: #ffffff; padding: 20px 24px;">
+                    <div style="font-size: 18px; font-weight: 800;">KNOVA EXPO 2027</div>
+                    <div style="font-size: 12px; color: #94a3b8;">Exhibitor Verification &amp; Onboarding Team</div>
+                  </div>
+                  <div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
+                    <p style="margin-top: 0;">Hi <strong>{safe_name}</strong>,</p>
+                    <p>Regarding your Exhibitor profile for <strong>{escape(exhibitor.company_name)}</strong>:</p>
+                    <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 14px 16px; border-radius: 6px; margin: 16px 0; color: #0f172a;">
+                      {safe_body}
+                    </div>
+                    <p>Please log in to your Exhibitor Portal at <a href="https://knovaexpo.com/portal/login/" style="color: #1768ff;">knovaexpo.com/portal/login/</a> to update your details, or contact <a href="mailto:partners@knovaexpo.com" style="color: #1768ff;">partners@knovaexpo.com</a> for assistance.</p>
+                    <p style="margin-bottom: 0; color: #64748b; font-size: 13px;">Warm regards,<br><strong>The KNOVA Team</strong></p>
+                  </div>
+                </div>
+                """
+                ok = send_knova_email(
+                    subject=subject,
+                    html_message=html_message,
+                    to_emails=[to_email],
+                    category='registration',
+                    sync=True,
+                )
+                if ok:
+                    messages.success(request, f"Verification email sent successfully to {to_email}.")
+                else:
+                    messages.error(request, f"Failed to send email to {to_email}. Check SMTP settings.")
+            return redirect('exhibitor_detail', pk=exhibitor.pk)
+
+    return render(request, 'dashboard/exhibitor_detail.html', {
+        'exhibitor': exhibitor,
+        'uni_profile': uni_profile,
+        'reg': reg,
+        'exhibitor_email': exhibitor_email,
+        'courses': courses,
+        'scholarships': scholarships,
+    })
+
+
+@login_required(login_url='/portal/login/')
 def exhibitor_create(request):
     if not request.user.is_superuser:
         from django.core.exceptions import PermissionDenied

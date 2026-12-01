@@ -107,6 +107,7 @@ urlpatterns = [
 
     path('exhibitors/', dashboard_views.dashboard_exhibitors, name='dashboard_exhibitors'),
     path('exhibitors/new/', dashboard_views.exhibitor_create, name='exhibitor_create'),
+    path('exhibitors/<int:pk>/', dashboard_views.exhibitor_detail, name='exhibitor_detail'),
     path('exhibitors/<int:pk>/edit/', dashboard_views.exhibitor_update, name='exhibitor_update'),
     path('exhibitors/<int:pk>/delete/', dashboard_views.exhibitor_delete, name='exhibitor_delete'),
     path('exhibitors/<int:pk>/allocate-booth/', dashboard_views.exhibitor_allocate_booth, name='exhibitor_allocate_booth'),
