@@ -121,9 +121,13 @@ def public_register(request):
                 # Duplicate email / phone checks
                 from django.contrib.auth.models import User
                 def _reg_error(msg):
+                    from django.utils import timezone
+                    active_evs = EventLocation.objects.filter(
+                        is_active=True, is_completed=False, end_date__gte=timezone.localdate()
+                    ).order_by('start_date')
                     return render(request, 'core/register.html', {
                         'error': msg,
-                        'events': EventLocation.objects.filter(is_active=True).order_by('start_date'),
+                        'events': active_evs or EventLocation.objects.filter(is_active=True).order_by('start_date'),
                         'exhibitors': Exhibitor.objects.all()
                     })
                 if not request.user.is_authenticated:
@@ -231,8 +235,12 @@ def public_register(request):
                 pass
 
     # GET Request
+    from django.utils import timezone
+    active_evs = EventLocation.objects.filter(
+        is_active=True, is_completed=False, end_date__gte=timezone.localdate()
+    ).order_by('start_date')
     context = {
-        'events': EventLocation.objects.filter(is_active=True).order_by('start_date'),
+        'events': active_evs or EventLocation.objects.filter(is_active=True).order_by('start_date'),
         'exhibitors': Exhibitor.objects.all()
     }
     return render(request, 'core/register.html', context)

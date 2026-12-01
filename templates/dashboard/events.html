@@ -87,19 +87,29 @@
       <input type="date" name="end_date" value="{{ end_date|default:'' }}" style="border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; height: 36px; box-sizing: border-box;" title="End Date">
     </div>
 
+    <!-- Status Filter -->
+    <select name="status" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 130px;">
+      <option value="">All Statuses</option>
+      <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+      <option value="ended" {% if status_filter == 'ended' %}selected{% endif %}>Event Ended</option>
+      <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+    </select>
+
     <!-- Sort By -->
     <select name="sort_by" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 140px;">
       <option value="date" {% if sort_by == 'date' %}selected{% endif %}>Date (Ascending)</option>
       <option value="-date" {% if sort_by == '-date' %}selected{% endif %}>Date (Descending)</option>
       <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name (A-Z)</option>
       <option value="-name" {% if sort_by == '-name' %}selected{% endif %}>Name (Z-A)</option>
+      <option value="city" {% if sort_by == 'city' %}selected{% endif %}>City (A-Z)</option>
+      <option value="status" {% if sort_by == 'status' %}selected{% endif %}>Status (Active First)</option>
     </select>
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
     </button>
 
-    {% if start_date or end_date or sort_by != 'date' or query %}
+    {% if start_date or end_date or status_filter or sort_by != 'date' or query %}
     <a href="{% url 'dashboard_events' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
     </a>
@@ -183,7 +193,11 @@
 
           <!-- Column 4: Status -->
           <td style="padding: 14px 16px; vertical-align: middle; border-bottom: 1px solid #f1f5f9;">
-            {% if item.is_active %}
+            {% if item.is_ended %}
+            <span style="display: inline-flex; align-items: center; gap: 4px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #dc2626;"></span> Event Ended
+            </span>
+            {% elif item.is_active %}
             <span style="display: inline-flex; align-items: center; gap: 4px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750;">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span> Active
             </span>

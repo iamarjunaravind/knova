@@ -91,19 +91,28 @@
       <input type="date" name="end_date" value="{{ end_date|default:'' }}" style="border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; height: 36px; box-sizing: border-box;" title="End Date">
     </div>
 
+    <!-- Event Filter -->
+    <select name="event_id" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 150px;">
+      <option value="">All Events</option>
+      {% for ev in events_list %}
+      <option value="{{ ev.id }}" {% if event_id == ev.id|stringformat:"s" %}selected{% endif %}>{{ ev.city }} — {{ ev.name|truncatechars:24 }}</option>
+      {% endfor %}
+    </select>
+
     <!-- Sort By -->
     <select name="sort_by" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 140px;">
       <option value="date" {% if sort_by == 'date' %}selected{% endif %}>Date (Earliest First)</option>
       <option value="-date" {% if sort_by == '-date' %}selected{% endif %}>Date (Latest First)</option>
       <option value="title" {% if sort_by == 'title' %}selected{% endif %}>Title (A-Z)</option>
       <option value="-title" {% if sort_by == '-title' %}selected{% endif %}>Title (Z-A)</option>
+      <option value="event" {% if sort_by == 'event' %}selected{% endif %}>Event (A-Z)</option>
     </select>
 
     <button type="submit" style="background: #7c3aed; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(124,58,237,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
     </button>
 
-    {% if start_date or end_date or sort_by != 'date' or query %}
+    {% if start_date or end_date or event_id or sort_by != 'date' or query %}
     <a href="{% url 'dashboard_seminars' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
     </a>

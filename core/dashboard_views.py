@@ -1137,6 +1137,7 @@ def dashboard_events(request):
     query = request.GET.get('q', '').strip()
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
+    status_filter = request.GET.get('status', '').strip().lower()
     sort_by = request.GET.get('sort_by', 'date')
 
     events_qs = EventLocation.objects.all()
@@ -1149,6 +1150,13 @@ def dashboard_events(request):
 
     items = []
     for ev in events_qs:
+        ended = ev.is_ended
+        if status_filter == 'ended' and not ended:
+            continue
+        elif status_filter == 'active' and (ended or not ev.is_active):
+            continue
+        elif status_filter == 'inactive' and (ended or ev.is_active):
+            continue
         start_fmt = ev.start_date.strftime('%b %d') if ev.start_date else ''
         end_fmt = ev.end_date.strftime('%b %d, %Y') if ev.end_date else ''
         date_display = f"{start_fmt} - {end_fmt}" if start_fmt and end_fmt else (start_fmt or end_fmt)
@@ -1164,11 +1172,13 @@ def dashboard_events(request):
             'time_display': time_display,
             'speaker': None,
             'is_active': ev.is_active,
+            'is_ended': ended,
             'is_upcoming': getattr(ev, 'is_upcoming', True),
             'edit_url': reverse('event_update', args=[ev.id]),
             'delete_url': reverse('event_delete', args=[ev.id]),
             'sort_date': ev.start_date,
             'sort_title': ev.name.lower(),
+            'sort_city': (ev.city or '').lower(),
         })
 
     # Sorting
@@ -1176,6 +1186,10 @@ def dashboard_events(request):
         items.sort(key=lambda x: x['sort_title'])
     elif sort_by in ['-name', '-title']:
         items.sort(key=lambda x: x['sort_title'], reverse=True)
+    elif sort_by == 'city':
+        items.sort(key=lambda x: x['sort_city'])
+    elif sort_by == 'status':
+        items.sort(key=lambda x: (x['is_ended'], not x['is_active'], x['sort_date'] or ''))
     elif sort_by == '-date':
         items.sort(key=lambda x: (x['sort_date'] is None, x['sort_date']), reverse=True)
     else:
@@ -1193,6 +1207,7 @@ def dashboard_events(request):
         'cities_count': cities_count,
         'start_date': start_date,
         'end_date': end_date,
+        'status_filter': status_filter,
         'sort_by': sort_by,
         'query': query,
     }
@@ -1278,8 +1293,11 @@ def dashboard_exhibitors(request):
     sort_by = request.GET.get('sort_by', 'company_name')
     is_verified = request.GET.get('is_verified')
     booth_filter = request.GET.get('booth')
+    event_id = request.GET.get('event_id', '').strip()
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
+    if event_id:
+        exhibitors = exhibitors.filter(event_location_id=event_id)
     if start_date:
         exhibitors = exhibitors.filter(event_location__start_date__gte=start_date)
     if end_date:
@@ -1299,18 +1317,25 @@ def dashboard_exhibitors(request):
         exhibitors = exhibitors.order_by(Lower('company_name').desc())
     elif sort_by == 'booth':
         exhibitors = exhibitors.order_by('booth__booth_number')
+    elif sort_by == 'event':
+        exhibitors = exhibitors.order_by('event_location__name', Lower('company_name'))
+    elif sort_by == 'event_date':
+        exhibitors = exhibitors.order_by('event_location__start_date', Lower('company_name'))
     else:
         exhibitors = exhibitors.order_by(sort_by)
     total_count = Exhibitor.objects.count()
     allocated_count = ExpoBooth.objects.filter(exhibitor__isnull=False).count()
     unallocated_count = max(0, total_count - allocated_count)
     all_booths = ExpoBooth.objects.filter(is_active=True).select_related('exhibitor', 'university').order_by('hall', 'booth_number')
+    from .models import EventLocation
     context = {
         'exhibitors': exhibitors,
         'all_booths': all_booths,
         'sort_by': sort_by,
         'is_verified': is_verified,
         'booth_filter': booth_filter,
+        'event_id': event_id,
+        'events_list': EventLocation.objects.all().order_by('start_date'),
         'start_date': start_date,
         'end_date': end_date,
         'total_count': total_count,
@@ -1999,9 +2024,12 @@ def dashboard_seminars(request):
     query = request.GET.get('q', '').strip()
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
+    event_id = request.GET.get('event_id', '').strip()
     sort_by = request.GET.get('sort_by', 'date')
 
     sessions_qs = ProgrammeSession.objects.all().select_related('event_location', 'speaker')
+    if event_id:
+        sessions_qs = sessions_qs.filter(event_location_id=event_id)
     if query:
         sessions_qs = sessions_qs.filter(
             Q(title__icontains=query) |
@@ -2019,6 +2047,8 @@ def dashboard_seminars(request):
         sessions_qs = sessions_qs.order_by('title')
     elif sort_by in ['-title', '-name']:
         sessions_qs = sessions_qs.order_by('-title')
+    elif sort_by == 'event':
+        sessions_qs = sessions_qs.order_by('event_location__name', 'date', 'start_time')
     elif sort_by == '-date':
         sessions_qs = sessions_qs.order_by('-date', '-start_time')
     else:
@@ -2047,6 +2077,8 @@ def dashboard_seminars(request):
         'stages_count': stages_count,
         'start_date': start_date,
         'end_date': end_date,
+        'event_id': event_id,
+        'events_list': EventLocation.objects.all().order_by('start_date'),
         'sort_by': sort_by,
         'query': query,
     }
@@ -2142,12 +2174,15 @@ def programme_delete(request, pk):
 
 @login_required(login_url='/portal/login/')
 def dashboard_registrations(request):
-    from .models import Registration
+    from .models import Registration, EventLocation
     registrations = Registration.objects.all().select_related('event_location')
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
     role = request.GET.get('role')
+    event_id = request.GET.get('event_id', '').strip()
     sort_by = request.GET.get('sort_by', '-registered_at')
+    if event_id:
+        registrations = registrations.filter(event_location_id=event_id)
     if start_date:
         registrations = registrations.filter(registered_at__gte=start_date)
     if end_date:
@@ -2159,6 +2194,10 @@ def dashboard_registrations(request):
         registrations = registrations.order_by(Lower('full_name'))
     elif sort_by == '-full_name':
         registrations = registrations.order_by(Lower('full_name').desc())
+    elif sort_by == 'event':
+        registrations = registrations.order_by('event_location__name', '-registered_at')
+    elif sort_by == 'event_date':
+        registrations = registrations.order_by('event_location__start_date', '-registered_at')
     else:
         registrations = registrations.order_by(sort_by)
     from .utils import get_top_matches_for_exhibitor
@@ -2166,6 +2205,8 @@ def dashboard_registrations(request):
     if hasattr(request.user, 'exhibitor_profile') and not request.user.is_superuser:
         profile = request.user.exhibitor_profile
         registrations = profile.interested_students.all()
+        if event_id:
+            registrations = registrations.filter(event_location_id=event_id)
         if start_date:
             registrations = registrations.filter(registered_at__gte=start_date)
         if end_date:
@@ -2176,6 +2217,10 @@ def dashboard_registrations(request):
             registrations = registrations.order_by(Lower('full_name'))
         elif sort_by == '-full_name':
             registrations = registrations.order_by(Lower('full_name').desc())
+        elif sort_by == 'event':
+            registrations = registrations.order_by('event_location__name', '-registered_at')
+        elif sort_by == 'event_date':
+            registrations = registrations.order_by('event_location__start_date', '-registered_at')
         else:
             registrations = registrations.order_by(sort_by)
         matches = get_top_matches_for_exhibitor(profile, limit=10)
@@ -2185,6 +2230,8 @@ def dashboard_registrations(request):
         'start_date': start_date,
         'end_date': end_date,
         'role': role,
+        'event_id': event_id,
+        'events_list': EventLocation.objects.all().order_by('start_date'),
         'sort_by': sort_by
     }
 

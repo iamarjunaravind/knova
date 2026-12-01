@@ -78,6 +78,14 @@
       <input type="date" name="end_date" value="{{ end_date|default:'' }}" style="border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; height: 36px; box-sizing: border-box;" title="End Date">
     </div>
 
+    <!-- Event Filter -->
+    <select name="event_id" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 150px;">
+      <option value="">All Events</option>
+      {% for ev in events_list %}
+      <option value="{{ ev.id }}" {% if event_id == ev.id|stringformat:"s" %}selected{% endif %}>{{ ev.city }} — {{ ev.name|truncatechars:24 }}</option>
+      {% endfor %}
+    </select>
+
     <!-- Role Dropdown -->
     <select name="role" style="border: 1px solid #cbd5e1; padding: 0 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; font-weight: 600; height: 36px; min-width: 125px;">
       <option value="">All Roles</option>
@@ -93,13 +101,15 @@
       <option value="registered_at" {% if sort_by == 'registered_at' %}selected{% endif %}>Oldest First</option>
       <option value="full_name" {% if sort_by == 'full_name' %}selected{% endif %}>Name (A-Z)</option>
       <option value="-full_name" {% if sort_by == '-full_name' %}selected{% endif %}>Name (Z-A)</option>
+      <option value="event" {% if sort_by == 'event' %}selected{% endif %}>Event (A-Z)</option>
+      <option value="event_date" {% if sort_by == 'event_date' %}selected{% endif %}>Event Date</option>
     </select>
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
     </button>
 
-    {% if role or start_date or end_date or sort_by != '-registered_at' %}
+    {% if role or event_id or start_date or end_date or sort_by != '-registered_at' %}
     <a href="{% url 'dashboard_registrations' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
     </a>

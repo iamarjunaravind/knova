@@ -14,6 +14,19 @@ class EventLocation(models.Model):
     is_upcoming = models.BooleanField(default=False)
     is_completed = models.BooleanField(default=False)
 
+    @property
+    def is_ended(self):
+        from django.utils import timezone
+        today = timezone.localdate()
+        return bool(self.is_completed or (self.end_date and self.end_date < today))
+
+    def save(self, *args, **kwargs):
+        from django.utils import timezone
+        if self.end_date and self.end_date < timezone.localdate():
+            self.is_completed = True
+            self.is_upcoming = False
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"{self.name} - {self.city}"
 
