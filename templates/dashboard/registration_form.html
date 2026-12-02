@@ -2,65 +2,158 @@
 
 {% block title %}{{ action }} Registration | KNOVA{% endblock %}
 {% block nav_registrations %}active{% endblock %}
-{% block page_title %}{{ action }} Registration{% endblock %}
+{% block page_title %}{{ action }} Registration &amp; Profile{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="max-width: 800px; margin: 0 auto;">
-  <form method="POST" style="display:flex; flex-direction:column; gap:20px;">
+<div class="glass-card" style="max-width: 960px; margin: 0 auto;">
+  <form method="POST" style="display:flex; flex-direction:column; gap:22px;">
     {% csrf_token %}
-    
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px;">
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Full Name</label>
+
+    <div style="font-size:15px; font-weight:800; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:10px;">
+      Registration Details
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Full Name</label>
         {{ form.full_name }}
       </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Email Address</label>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Email Address</label>
         {{ form.email }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Phone Number</label>
+        {{ form.phone }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Role</label>
+        {{ form.role }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Event Location</label>
+        {{ form.event_location }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Status</label>
+        {{ form.status }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Country</label>
+        {{ form.preferred_country }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Program</label>
+        {{ form.preferred_program }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Budget Range</label>
+        {{ form.budget_range }}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:12.5px; font-weight:650; color:#475569;">Interested In</label>
+        {{ form.interested_in }}
       </div>
     </div>
 
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px;">
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Phone Number</label>
-        {{ form.phone }}
-      </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Role</label>
-        {{ form.role }}
-      </div>
+    {% if student_profile %}
+    <div style="font-size:15px; font-weight:800; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-top:8px;">
+      Student Profile Details
     </div>
-    
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px;">
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Event Location</label>
-        {{ form.event_location }}
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Mobile</label><input type="text" name="mobile" value="{{ student_profile.mobile|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">WhatsApp Number</label><input type="text" name="whatsapp_number" value="{{ student_profile.whatsapp_number|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Gender</label><input type="text" name="gender" value="{{ student_profile.gender|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Date of Birth</label><input type="date" name="sp_date_of_birth" value="{{ student_profile.date_of_birth|date:'Y-m-d'|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Nationality</label><input type="text" name="nationality" value="{{ student_profile.nationality|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Country of Residence</label><input type="text" name="country_of_residence" value="{{ student_profile.country_of_residence|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">City</label><input type="text" name="city" value="{{ student_profile.city|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Address</label><input type="text" name="address" value="{{ student_profile.address|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Current Education</label><input type="text" name="current_education" value="{{ student_profile.current_education|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">School / College</label><input type="text" name="school_college" value="{{ student_profile.school_college|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Curriculum</label><input type="text" name="curriculum" value="{{ student_profile.curriculum|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Current Grade</label><input type="text" name="current_grade" value="{{ student_profile.current_grade|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Class / Graduation Year</label><input type="text" name="class_year" value="{{ student_profile.class_year|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Academic Stream</label><input type="text" name="academic_stream" value="{{ student_profile.academic_stream|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Grades / Percentage</label><input type="text" name="grades" value="{{ student_profile.grades|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">English Proficiency</label><input type="text" name="english_proficiency" value="{{ student_profile.english_proficiency|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Work Experience</label><input type="text" name="work_experience" value="{{ student_profile.work_experience|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Degree</label><input type="text" name="preferred_degree" value="{{ student_profile.preferred_degree|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Destinations</label><input type="text" name="preferred_destinations" value="{{ student_profile.preferred_destinations|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Courses</label><input type="text" name="preferred_courses" value="{{ student_profile.preferred_courses|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Intake Year</label><input type="text" name="intake_year" value="{{ student_profile.intake_year|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Annual Budget</label><input type="text" name="budget_range" value="{{ student_profile.budget_range|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Attending With</label><input type="text" name="attending_with" value="{{ student_profile.attending_with|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Accompanying Members</label><input type="number" name="sp_accompanying_members_count" value="{{ student_profile.accompanying_members_count|default:0 }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Heard About KNOVA</label><input type="text" name="hear_about_knova" value="{{ student_profile.hear_about_knova|default:'' }}"></div>
+      <div style="display:flex; align-items:center; gap:16px; padding-top:18px;">
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:650; color:#334155; cursor:pointer;"><input type="checkbox" name="sp_interested_in_scholarships" {% if student_profile.interested_in_scholarships %}checked{% endif %} style="width:auto;"> Scholarships</label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:650; color:#334155; cursor:pointer;"><input type="checkbox" name="sp_interested_in_counselling" {% if student_profile.interested_in_counselling %}checked{% endif %} style="width:auto;"> Counselling</label>
       </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <label style="font-size:13px; font-weight:600; color:#475569;">Status</label>
-        {{ form.status }}
-      </div>
+      <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Hobbies</label><textarea name="hobbies" rows="2">{{ student_profile.hobbies|default:'' }}</textarea></div>
+      <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Interests</label><textarea name="interests" rows="2">{{ student_profile.interests|default:'' }}</textarea></div>
+      <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Shortlisted Universities</label><textarea name="shortlisted_universities_text" rows="2">{{ student_profile.shortlisted_universities_text|default:'' }}</textarea></div>
     </div>
+    {% endif %}
+
+    {% if parent_profile %}
+    <div style="font-size:15px; font-weight:800; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-top:8px;">
+      Parent Profile &amp; Questionnaire Details
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Mobile</label><input type="text" name="pp_mobile" value="{{ parent_profile.mobile|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Nationality</label><input type="text" name="pp_nationality" value="{{ parent_profile.nationality|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Country of Residence</label><input type="text" name="pp_country_of_residence" value="{{ parent_profile.country_of_residence|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Current Occupation</label><input type="text" name="pp_occupation" value="{{ parent_profile.occupation|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Children Registering</label><input type="text" name="pp_children_count" value="{{ parent_profile.children_count|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Estimated Annual Budget</label><input type="text" name="pp_annual_budget" value="{{ parent_profile.annual_budget|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Financing Plan</label><input type="text" name="pp_financing_plan" value="{{ parent_profile.financing_plan|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Primarily Exploring</label><input type="text" name="pp_exploring_program" value="{{ parent_profile.exploring_program|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Study Destination</label><input type="text" name="pp_preferred_destination" value="{{ parent_profile.preferred_destination|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Preferred Expo Visit Date</label><input type="text" name="pp_preferred_visit_date" value="{{ parent_profile.preferred_visit_date|default:'' }}"></div>
+    </div>
+    {% endif %}
+
+    {% if exhibitor_profile %}
+    <div style="font-size:15px; font-weight:800; color:#0f172a; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-top:8px;">
+      Exhibitor &amp; Institution Details
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Institution / Company Name</label><input type="text" name="ex_company_name" value="{{ exhibitor_profile.company_name|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Country</label><input type="text" name="ex_country" value="{{ exhibitor_profile.country|default:'' }}"></div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Tuition Range</label>
+        <select name="ex_tuition_range">
+          <option value="" {% if not exhibitor_profile.tuition_range %}selected{% endif %}>Not specified</option>
+          <option value="Low" {% if exhibitor_profile.tuition_range == 'Low' %}selected{% endif %}>Under $10k</option>
+          <option value="Medium" {% if exhibitor_profile.tuition_range == 'Medium' %}selected{% endif %}>$10k-$30k</option>
+          <option value="High" {% if exhibitor_profile.tuition_range == 'High' %}selected{% endif %}>Over $30k</option>
+        </select>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Website</label><input type="url" name="ex_website" value="{{ exhibitor_profile.website|default:'' }}"></div>
+      <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Offered Programs</label><textarea name="ex_offered_programs" rows="2">{{ exhibitor_profile.offered_programs|default:'' }}</textarea></div>
+      <div style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:6px;"><label style="font-size:12.5px; font-weight:650; color:#475569;">Profile Description</label><textarea name="ex_profile_description" rows="3">{{ exhibitor_profile.profile_description|default:'' }}</textarea></div>
+    </div>
+    {% endif %}
 
     <div style="display:flex; justify-content:flex-end; gap:16px; margin-top:20px; border-top:1px solid var(--card-border); padding-top:20px;">
       <a href="{% url 'dashboard_registrations' %}" style="color:#475569; text-decoration:none; padding:10px 20px;">Cancel</a>
-      <button type="submit" class="btn btn-primary">Save Registration</button>
+      <button type="submit" class="btn btn-primary">Save Registration &amp; Profile</button>
     </div>
   </form>
 </div>
 
 <style>
-  form input[type="text"], form input[type="email"], form select {
+  form input[type="text"], form input[type="email"], form input[type="url"], form input[type="date"], form input[type="number"], form select, form textarea {
     background: #ffffff !important; border: 1.5px solid #cbd5e1 !important;
     border: 1px solid var(--card-border);
     color: #0f172a !important;
-    padding: 12px;
+    padding: 10px 12px;
     border-radius: 8px;
     font-family: inherit;
     width: 100%;
     box-sizing: border-box;
   }
-  form input[type="text"]:focus, form input[type="email"]:focus, form select:focus {
+  form input:focus, form select:focus, form textarea:focus {
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(23,104,255,0.2);

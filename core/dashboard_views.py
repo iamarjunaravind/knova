@@ -2364,18 +2364,91 @@ def registration_update(request, pk):
         raise PermissionDenied("Admin access required")
     from .forms import RegistrationForm
     from .models import Registration
+    from django.contrib import messages
+    from django.contrib.auth.models import User
+    from django.db.models import Q
     from django.shortcuts import get_object_or_404
     registration = get_object_or_404(Registration, pk=pk)
+
+    candidate_user = None
+    if registration.email:
+        candidate_user = User.objects.filter(
+            Q(email__iexact=registration.email) | Q(username__iexact=registration.email)
+        ).first()
+    student_profile = getattr(candidate_user, 'student_profile', None) if candidate_user and hasattr(candidate_user, 'student_profile') else None
+    parent_profile = getattr(candidate_user, 'parent_profile', None) if candidate_user and hasattr(candidate_user, 'parent_profile') else None
+    exhibitor_profile = getattr(candidate_user, 'exhibitor_profile', None) if candidate_user and hasattr(candidate_user, 'exhibitor_profile') else None
+
     if request.method == 'POST':
         form = RegistrationForm(request.POST, instance=registration)
         if form.is_valid():
-            form.save()
+            reg = form.save()
+            if candidate_user:
+                parts = (reg.full_name or '').strip().split(' ', 1)
+                if parts and parts[0]:
+                    candidate_user.first_name = parts[0]
+                    candidate_user.last_name = parts[1] if len(parts) > 1 else ''
+                if reg.email and reg.email != candidate_user.email:
+                    if not User.objects.filter(email__iexact=reg.email).exclude(pk=candidate_user.pk).exists():
+                        candidate_user.email = reg.email
+                candidate_user.save()
 
-            return redirect('dashboard_registrations')
+            if student_profile:
+                for field_name in [
+                    'mobile', 'whatsapp_number', 'gender', 'nationality', 'country_of_residence',
+                    'city', 'address', 'current_education', 'school_college', 'curriculum',
+                    'current_grade', 'class_year', 'academic_stream', 'grades', 'english_proficiency',
+                    'work_experience', 'preferred_degree', 'preferred_destinations', 'preferred_courses',
+                    'intake_year', 'budget_range', 'attending_with', 'hobbies', 'interests',
+                    'hear_about_knova', 'shortlisted_universities_text',
+                ]:
+                    if field_name in request.POST:
+                        setattr(student_profile, field_name, request.POST.get(field_name, '').strip())
+                dob_str = request.POST.get('sp_date_of_birth', '').strip()
+                if dob_str:
+                    try:
+                        from datetime import datetime
+                        student_profile.date_of_birth = datetime.strptime(dob_str, '%Y-%m-%d').date()
+                    except Exception:
+                        pass
+                if 'sp_accompanying_members_count' in request.POST:
+                    try:
+                        student_profile.accompanying_members_count = int(request.POST.get('sp_accompanying_members_count') or 0)
+                    except (TypeError, ValueError):
+                        pass
+                student_profile.interested_in_scholarships = ('sp_interested_in_scholarships' in request.POST)
+                student_profile.interested_in_counselling = ('sp_interested_in_counselling' in request.POST)
+                student_profile.save()
+
+            if parent_profile:
+                for field_name in [
+                    'mobile', 'nationality', 'country_of_residence', 'occupation', 'children_count',
+                    'annual_budget', 'financing_plan', 'exploring_program', 'preferred_destination',
+                    'preferred_visit_date',
+                ]:
+                    if f'pp_{field_name}' in request.POST:
+                        setattr(parent_profile, field_name, request.POST.get(f'pp_{field_name}', '').strip())
+                parent_profile.save()
+
+            if exhibitor_profile:
+                for field_name in ['company_name', 'country', 'tuition_range', 'website', 'offered_programs', 'profile_description']:
+                    if f'ex_{field_name}' in request.POST:
+                        setattr(exhibitor_profile, field_name, request.POST.get(f'ex_{field_name}', '').strip())
+                exhibitor_profile.save()
+
+            messages.success(request, f"Registration & profile details for '{reg.full_name}' updated successfully.")
+            return redirect('registration_view', pk=reg.pk)
     else:
         form = RegistrationForm(instance=registration)
 
-    return render(request, 'dashboard/registration_form.html', {'form': form, 'action': 'Update'})
+    return render(request, 'dashboard/registration_form.html', {
+        'form': form,
+        'action': 'Update',
+        'reg': registration,
+        'student_profile': student_profile,
+        'parent_profile': parent_profile,
+        'exhibitor_profile': exhibitor_profile,
+    })
 
 
 @login_required(login_url='/portal/login/')
