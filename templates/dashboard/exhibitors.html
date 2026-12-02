@@ -258,10 +258,7 @@
           <!-- Column 5: Action Buttons -->
           <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
-              <a href="{% url 'exhibitor_detail' ex.pk %}" title="Review Details &amp; Send Mail" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;">
-                <i data-feather="eye" style="width: 12px; height: 12px;"></i> View
-              </a>
-              
+
               <form action="{% url 'toggle_verification' 'exhibitor' ex.pk %}" method="post" style="margin: 0; display: inline;">
                 {% csrf_token %}
                 {% if ex.is_verified %}
@@ -274,10 +271,6 @@
                   </button>
                 {% endif %}
               </form>
-
-              <a href="{% url 'exhibitor_update' ex.pk %}" title="Edit Exhibitor" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
-                <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
 
               <a href="{% url 'exhibitor_delete' ex.pk %}" title="Delete Exhibitor" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete

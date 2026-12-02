@@ -211,7 +211,7 @@
                 {{ reg.full_name|slice:":1"|upper }}
               </div>
               <div>
-                <div style="font-weight: 800; color: #0f172a; font-size: 13.5px; line-height: 1.3;">{{ reg.full_name }}</div>
+                <a href="{% url 'registration_view' reg.pk %}" style="font-weight: 800; color: #0f172a; font-size: 13.5px; line-height: 1.3; text-decoration: none;" onmouseover="this.style.color='#1768ff';" onmouseout="this.style.color='#0f172a';">{{ reg.full_name }}</a>
                 <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">{{ reg.email }}</div>
               </div>
             </div>
@@ -271,16 +271,6 @@
           <!-- Column 5: Action Buttons -->
           <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
-              
-              <!-- View Registration -->
-              <a href="{% url 'registration_view' reg.pk %}" title="View Details" style="background: #ffffff; border: 1px solid #a7f3d0; color: #059669; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#ecfdf5';" onmouseout="this.style.background='#ffffff';">
-                <i data-feather="eye" style="width: 12px; height: 12px;"></i> View
-              </a>
-
-              <!-- Edit Registration -->
-              <a href="{% url 'registration_update' reg.pk %}" title="Edit Registration" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
-                <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
 
               <!-- Delete Registration -->
               <a href="{% url 'registration_delete' reg.pk %}" title="Delete Registration" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
