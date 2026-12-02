@@ -19,7 +19,7 @@
   <div style="display:flex; align-items:center; gap:10px;">
     <a href="{% url 'chatbot_faq_create' %}" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow: 0 2px 6px rgba(23, 104, 255, 0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add New Question
-    </a>
+</a>
   </div>
 </div>
 
@@ -90,7 +90,7 @@
 
     <button type="submit" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Filter
-    </button>
+</button>
     {% if search_query or status_filter or chip_filter %}
     <a href="{% url 'dashboard_chatbot_faq' %}" style="color: #64748b; font-size: 12px; font-weight: 600; text-decoration: none; padding: 6px 8px;">Reset</a>
     {% endif %}
@@ -99,7 +99,7 @@
   <div style="display: flex; gap: 8px; align-items: center;">
     <a href="{% url 'chatbot_faq_create' %}" style="background: linear-gradient(135deg, #1768ff 0%, #0d54d9 100%); color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 750; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(23,104,255,0.25); white-space: nowrap;">
       <i data-feather="plus" style="width: 14px; height: 14px;"></i> Add New Question
-    </a>
+</a>
   </div>
 </div>
 
@@ -124,7 +124,7 @@
           <td style="padding: 14px 16px; text-align: center; vertical-align: top;">
             <span style="display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px; background: #f1f5f9; color: #475569; font-weight: 800; font-size: 12px; border: 1px solid #e2e8f0;">
               {{ faq.order }}
-            </span>
+</span>
           </td>
 
           <!-- Suggestion Chip -->
@@ -132,15 +132,15 @@
             {% if faq.is_chip and faq.chip_label %}
             <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; white-space: nowrap;">
               {{ faq.chip_label }}
-            </span>
+</span>
             {% elif faq.is_chip %}
             <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;">
               Chip Enabled
-            </span>
+</span>
             {% else %}
             <span style="display: inline-block; background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">
               No Chip (Search Only)
-            </span>
+</span>
             {% endif %}
           </td>
 
@@ -161,7 +161,7 @@
                 {% if forloop.counter <= 6 %}
                 <span style="background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 500;">
                   {{ kw|cut:"," }}
-                </span>
+</span>
                 {% elif forloop.counter == 7 %}
                 <span style="background: #f8fafc; border: 1px solid #e2e8f0; color: #94a3b8; font-size: 10px; padding: 2px 5px; border-radius: 4px;">+more</span>
                 {% endif %}
@@ -177,13 +177,13 @@
               {% if faq.is_active %}
               <span style="background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
                 <span style="width: 6px; height: 6px; border-radius: 50%; background: #059669;"></span> Active
-              </span>
+</span>
               {% else %}
               <span style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
                 <span style="width: 6px; height: 6px; border-radius: 50%; background: #dc2626;"></span> Disabled
-              </span>
+</span>
               {% endif %}
-            </a>
+</a>
           </td>
 
           <!-- Actions -->
@@ -191,10 +191,10 @@
             <div style="display: inline-flex; gap: 6px;">
               <a href="{% url 'chatbot_faq_update' faq.pk %}" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" title="Edit this question">
                 <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
+</a>
               <a href="{% url 'chatbot_faq_delete' faq.pk %}" style="background: #ffffff; border: 1px solid #fecaca; color: #dc2626; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" title="Delete question">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i>
-              </a>
+</a>
             </div>
           </td>
         </tr>
@@ -206,7 +206,7 @@
             <div style="font-size: 13px; color: #94a3b8; margin-top: 4px;">Click the button below to add your first question and answer for Mr. K.</div>
             <a href="{% url 'chatbot_faq_create' %}" style="margin-top: 14px; background: #1768ff; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 750; display: inline-inline-flex; display: inline-flex; align-items: center; gap: 6px;">
               <i data-feather="plus" style="width: 13px; height: 13px;"></i> Add First Question
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}

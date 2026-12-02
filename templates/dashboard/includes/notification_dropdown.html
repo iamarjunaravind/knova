@@ -10,7 +10,7 @@
           title="Notifications">
     <i data-feather="bell" style="width:19px; height:19px;"></i>
     <span class="notification-dot" id="notificationDot" style="display: {% if unread_notifications_count > 0 %}block{% else %}none{% endif %};"></span>
-  </button>
+</button>
 
   <div class="notification-panel" id="notificationPanel" style="display: none;" role="dialog" aria-label="Notifications Panel">
     <!-- Header -->
@@ -19,7 +19,7 @@
         <span class="notif-title-text">Notifications</span>
         <span class="notif-badge-pill" id="notifBadgePill" style="display: {% if unread_notifications_count > 0 %}inline-flex{% else %}none{% endif %};">
           <span id="notifUnreadCountNumber">{{ unread_notifications_count }}</span> New
-        </span>
+</span>
       </div>
       <button type="button" 
               class="notif-mark-all-btn" 
@@ -28,7 +28,7 @@
               style="display: {% if unread_notifications_count > 0 %}inline-flex{% else %}none{% endif %};">
         <i data-feather="check" style="width:13px; height:13px; stroke-width: 2.5;"></i>
         Mark all read
-      </button>
+</button>
     </div>
 
     <!-- Notification List -->
@@ -72,7 +72,7 @@
       <span class="notif-footer-label">
         <span class="notif-live-pulse"></span>
         KNOVA Expo Live Alerts
-      </span>
+</span>
       <span class="notif-footer-link">Real-time</span>
     </div>
   </div>

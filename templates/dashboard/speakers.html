@@ -20,10 +20,10 @@
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
     <a href="{% url 'expert_attendance_scanner' %}" target="_blank" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#f8fafc; border:1px solid #cbd5e1; color:#334155;">
       <i data-feather="camera" style="width:14px; height:14px; color:#7c3aed;"></i> Station Scanner
-    </a>
+</a>
     <a href="{% url 'education_expert_create' %}" style="background:#7c3aed; border:1px solid #7c3aed; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 15px; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add Education Expert
-    </a>
+</a>
   </div>
 </div>
 
@@ -95,7 +95,7 @@
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 36px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Filter
-    </button>
+</button>
 
     {% if query or sort_by != 'name' or filter_type != 'all' %}
     <a href="{% url 'dashboard_speakers' %}" style="color: #64748b; font-size: 12px; font-weight: 600; text-decoration: none; padding: 6px 10px;">Clear</a>
@@ -136,7 +136,7 @@
     <div>
       <span style="font-size: 11px; font-weight: 750; background: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 12px; border: 1px solid #e2e8f0;">
         {{ items|length }} Personnel in View
-      </span>
+</span>
     </div>
   </div>
 
@@ -235,12 +235,12 @@
                   <span style="color: #475569;">Pass: <strong style="color: #059669; font-family: monospace;">{{ item.raw_password }}</strong></span>
                   <button type="button" onclick="copyPassword(this, '{{ item.raw_password }}')" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 5px; font-size: 9.5px; font-weight: 750; color: #1768ff; cursor: pointer;">
                     Copy
-                  </button>
+</button>
                 </div>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 10px; font-size: 10.5px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                     <i data-feather="check" style="width: 10px; height: 10px;"></i> {{ item.total_punched }} Punches
-                  </span>
+</span>
                   <span style="font-size: 10.5px; color: #64748b;">(+40 XP / session)</span>
                 </div>
               </div>
@@ -250,11 +250,11 @@
               {% if item.is_verified %}
                 <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                   <i data-feather="check-circle" style="width: 11px; height: 11px;"></i> Verified
-                </span>
+</span>
               {% else %}
                 <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 750; background: #fffbeb; color: #d97706; border: 1px solid #fde68a;">
                   <i data-feather="clock" style="width: 11px; height: 11px;"></i> Pending Review
-                </span>
+</span>
               {% endif %}
             {% endif %}
           </td>
@@ -266,25 +266,25 @@
                 <!-- Expert Actions: Scan, Edit Modal, Delete Form -->
                 <a href="{{ item.scanner_url }}" target="_blank" title="Scan Punch" style="background: #ffffff; color: #7c3aed; border: 1px solid #ddd6fe; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="camera" style="width: 12px; height: 12px;"></i> Scan
-                </a>
+</a>
                 <a href="{% url 'education_expert_update' item.id %}" style="background: #ffffff; color: #0284c7; border: 1px solid #cbd5e1; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-                </a>
+</a>
                 <form action="{% url 'education_expert_delete' item.id %}" method="POST" style="margin: 0; display: inline;" onsubmit="return confirm('Are you sure you want to delete Education Expert '{{ item.name|escapejs }}' and associated login?');">
                   {% csrf_token %}
                   <button type="submit" style="background: #ffffff; color: #ef4444; border: 1px solid #fecaca; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;">
                     <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-                  </button>
+</button>
                 </form>
 
               {% else %}
                 <!-- Speaker Actions: Edit Page, Delete Page -->
                 <a href="{{ item.edit_url }}" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="edit-2" style="width: 12px; height: 12px; color: #1768ff;"></i> Edit
-                </a>
+</a>
                 <a href="{{ item.delete_url }}" style="background: #ffffff; border: 1px solid #fecaca; color: #ef4444; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-                </a>
+</a>
               {% endif %}
             </div>
           </td>
@@ -362,10 +362,10 @@
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button type="button" onclick="closeAddExpertModal()" style="background:#f1f5f9; border:none; padding:9px 18px; border-radius:8px; font-size:13px; font-weight:600; color:#475569; cursor:pointer;">
           Cancel
-        </button>
+</button>
         <button type="submit" style="background:#7c3aed; border:none; padding:9px 20px; border-radius:8px; font-size:13px; font-weight:750; color:#ffffff; cursor:pointer;">
           Create Expert Account
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -422,10 +422,10 @@
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button type="button" onclick="closeEditExpertModal()" style="background:#f1f5f9; border:none; padding:9px 18px; border-radius:8px; font-size:13px; font-weight:600; color:#475569; cursor:pointer;">
           Cancel
-        </button>
+</button>
         <button type="submit" style="background:#0284c7; border:none; padding:9px 20px; border-radius:8px; font-size:13px; font-weight:750; color:#ffffff; cursor:pointer;">
           Save Changes
-        </button>
+</button>
       </div>
     </form>
   </div>

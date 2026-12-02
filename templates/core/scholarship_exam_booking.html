@@ -150,8 +150,8 @@
         </div>
       </div>
       <a href="{% url 'dashboard_take_exam' 1 %}" style="display: inline-flex; align-items: center; gap: 8px; background: #10b981; color: #ffffff; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 13.5px; text-decoration: none; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); transition: all 0.2s; white-space: nowrap;">
-        <i class="ti ti-player-play"></i> <span>Launch Online Exam Portal</span> &rarr;
-      </a>
+        <i class="ti ti-player-play"></i> <span>Launch Online Exam Portal</span>
+</a>
     </div>
 
     <!-- Confirmed Hall Ticket Pass (If user already has a booking) -->
@@ -162,7 +162,7 @@
         <div>
           <span style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 8px;">
             <i class="ti ti-circle-check-filled"></i> CONFIRMED HALL TICKET & EXAM PASS
-          </span>
+</span>
           <h2 style="font-size: 22px; color: #0a1936; font-weight: 800; margin: 0 0 4px 0;">
             {{ success_booking.slot.title }}
           </h2>
@@ -216,14 +216,14 @@
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
           <a href="{% url 'dashboard_scholarships' %}" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; background: #f8fafc; color: #334155; font-weight: 700; font-size: 13px; text-decoration: none; border: 1.5px solid #cbd5e1; transition: all 0.2s;">
             <i class="ti ti-arrow-left"></i> Return to Scholarships
-          </a>
+</a>
           <a href="{% url 'dashboard_take_exam' 1 %}" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; background: #10b981; color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 4px 12px rgba(16,185,129,0.3);">
             <i class="ti ti-device-laptop"></i> Take Exam Online
-          </a>
+</a>
           
           <button onclick="window.print()" class="btn-primary" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px; background: #1768ff; color: #fff; font-weight: 700; font-size: 13px; border: none; cursor: pointer;">
             <i class="ti ti-printer"></i> Print Pass
-          </button>
+</button>
           
           <form method="POST" style="display: inline-block;" onsubmit="return confirm('Are you sure you want to cancel this slot reservation?');">
             {% csrf_token %}
@@ -231,7 +231,7 @@
             <input type="hidden" name="booking_id" value="{{ success_booking.id }}">
             <button type="submit" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 12px; background: #fff; color: #dc2626; font-weight: 700; font-size: 13px; border: 1.5px solid #fecaca; cursor: pointer;">
               <i class="ti ti-x"></i> Cancel / Reschedule
-            </button>
+</button>
           </form>
         </div>
       </div>
@@ -284,7 +284,7 @@
               <button type="button" onclick="toggleTestShiftPanel()" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 20px; border: 1.5px dashed #1768ff; background: #eff6ff; color: #1768ff; font-weight: 700; font-size: 12px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
                 <i class="ti ti-clock-plus"></i>
                 <span>Set Date &amp; Shift for Testing</span>
-              </button>
+</button>
             </div>
 
             <!-- Expandable Quick Shift Tester Drawer -->
@@ -304,7 +304,7 @@
                     <label style="font-size: 11.5px; font-weight: 700; color: #334155;">Exam Date:</label>
                     <button type="button" onclick="setDrawerDateToToday()" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 1px 7px; cursor: pointer;">
                       ⚡ Today ({{ today|date:"M j" }})
-                    </button>
+</button>
                   </div>
                   <input type="date" id="quickDrawerDate" value="{{ today|date:'Y-m-d' }}" style="width: 100%; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #0a1936; background: #ffffff; box-sizing: border-box;">
                 </div>
@@ -335,10 +335,10 @@
               <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
                 <button type="button" onclick="applyTestShiftFromDrawer(false)" style="padding: 8px 16px; border-radius: 8px; background: #eff6ff; color: #1768ff; font-weight: 700; font-size: 12.5px; border: 1.5px solid #1768ff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                   <i class="ti ti-check"></i> Set &amp; Select Slot
-                </button>
+</button>
                 <button type="button" onclick="applyTestShiftFromDrawer(true)" style="padding: 8px 18px; border-radius: 8px; background: linear-gradient(135deg, #1768ff, #0051ff); color: #ffffff; font-weight: 700; font-size: 12.5px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(23,104,255,0.25);">
                   <i class="ti ti-bolt"></i> Instant Book (Test)
-                </button>
+</button>
               </div>
             </div>
 
@@ -352,7 +352,7 @@
                 <span style="background: #10b981; color: #ffffff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase;">Today</span>
                 {% endif %}
                 <span class="slot-count-badge" style="font-size: 10.5px; padding: 2px 7px; border-radius: 20px; font-weight: 800;">{{ slots|length }} Slots</span>
-              </button>
+</button>
               {% endfor %}
             </div>
 
@@ -378,7 +378,7 @@
                     <span style="color: #64748b;">Duration: 90 Mins</span>
                     <span style="color: {% if slot.available_seats < 20 %}#ea580c{% else %}#16a34a{% endif %}; background: {% if slot.available_seats < 20 %}#fff7ed{% else %}#f0fdf4{% endif %}; padding: 3px 8px; border-radius: 10px;">
                       ● {{ slot.available_seats }} Seats Left
-                    </span>
+</span>
                   </div>
                 </label>
                 {% endfor %}
@@ -443,7 +443,7 @@
               <button type="submit" id="submitBookingBtn" style="padding: 13px 28px; border-radius: 12px; background: linear-gradient(135deg, #1768ff, #0051ff); color: #ffffff; font-weight: 800; font-size: 14.5px; border: none; cursor: pointer; box-shadow: 0 10px 24px rgba(23,104,255,0.3); transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px;">
                 <span>Confirm &amp; Book Exam Slot</span>
                 <i class="ti ti-arrow-right" style="font-size: 16px;"></i>
-              </button>
+</button>
             </div>
 
           </div>
@@ -457,7 +457,7 @@
         <div style="background: #ffffff; border-radius: 20px; padding: 24px; border: 1.5px solid #bfdbfe; box-shadow: 0 10px 30px rgba(23,104,255,0.06); margin-bottom: 24px;">
           <span style="display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #1768ff; font-weight: 800; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;">
             <i class="ti ti-sparkles"></i> SELECTED SCHOLARSHIP
-          </span>
+</span>
           
           <h4 style="font-size: 17px; font-weight: 800; color: #0a1936; margin: 0 0 8px 0;">
             {{ selected_scholarship.name|default:scholarship_name_param|default:"KNOVA Merit Excellence Award" }}

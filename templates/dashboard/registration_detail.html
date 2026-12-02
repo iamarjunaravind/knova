@@ -17,7 +17,7 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <a href="{% url 'dashboard_registrations' %}" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700;">&larr; Back to List</a>
+        <a href="{% url 'dashboard_registrations' %}" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700;">Back to List</a>
         <a href="{% url 'registration_update' reg.pk %}" class="btn btn-primary" style="padding:8px 16px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none;">Edit Registration</a>
         <a href="{% url 'registration_delete' reg.pk %}" style="background:#fef2f2; color:#ef4444; border:1px solid #fca5a5; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none;">Delete</a>
       </div>
@@ -145,7 +145,7 @@
         {% for doc in student_documents %}
         <a href="{{ doc.file.url }}" target="_blank" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; text-decoration:none;">
           {{ doc.title|default:doc.doc_type|default:"Document" }}
-        </a>
+</a>
         {% endfor %}
       </div>
     </div>
@@ -178,7 +178,7 @@
       {% for st in linked_students %}
       <span style="display:inline-block; background:#f8fafc; border:1px solid #e2e8f0; padding:5px 10px; border-radius:6px; font-size:12.5px; font-weight:650; margin-right:6px;">
         {{ st.user.get_full_name|default:st.user.username }} ({{ st.user.email }})
-      </span>
+</span>
       {% endfor %}
     </div>
     {% endif %}
@@ -191,8 +191,8 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
       <h3 style="margin:0; font-size:16px; font-weight:850; color:#0f172a;">Exhibitor &amp; Institution Details</h3>
       <a href="{% url 'exhibitor_detail' exhibitor_profile.pk %}" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:750; text-decoration:none;">
-        Open Full Exhibitor Review &amp; Mail &rarr;
-      </a>
+        Open Full Exhibitor Review &amp; Mail
+</a>
     </div>
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; font-size:13.5px;">
       <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Institution / Company</div><div style="font-weight:700; margin-top:2px;">{{ exhibitor_profile.company_name }}</div></div>

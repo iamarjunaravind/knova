@@ -9,7 +9,7 @@
         <h2 style="margin: 0 0 6px 0; color: var(--text-main);">Search Results for "{{ query }}"</h2>
         <p style="margin: 0; font-size: 13px; color: var(--text-muted);">Matches found across scholarships, institutions, courses, exhibitors, and events.</p>
     </div>
-    <a href="javascript:history.back()" class="btn btn-secondary" style="padding: 6px 14px; font-size: 13px;">&larr; Go Back</a>
+    <a href="javascript:history.back()" class="btn btn-secondary" style="padding: 6px 14px; font-size: 13px;">Go Back</a>
 </div>
 
 {% if not query %}
@@ -34,8 +34,8 @@
                 </div>
                 <div style="display: flex; gap: 8px; margin-top: 8px;">
                     <a href="{% url 'dashboard_scholarships' %}?q={{ s.name|urlencode }}" class="btn btn-primary" style="padding: 4px 10px; font-size: 11.5px; text-decoration: none; border-radius: 6px;">
-                        View Match &rarr;
-                    </a>
+                        View Match
+</a>
                 </div>
             </div>
             {% endfor %}
@@ -146,8 +146,8 @@
                 </div>
                 <div style="display: flex; gap: 8px; margin-top: 12px;">
                     <a href="{% url 'dashboard_events' %}?q={{ s.title|urlencode }}" class="btn btn-primary" style="padding: 5px 12px; font-size: 12px; text-decoration: none; border-radius: 6px; background: #7c3aed; color: #ffffff;">
-                        View in Expos &amp; Seminars &rarr;
-                    </a>
+                        View in Expos &amp; Seminars
+</a>
                 </div>
             </div>
             {% endfor %}

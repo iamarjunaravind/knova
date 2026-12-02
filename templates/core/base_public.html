@@ -1495,7 +1495,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <img src="{% if site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="80" height="38" fetchpriority="high" decoding="async" style="height: 38px; width: auto; aspect-ratio: 80/38; display: block;">
 
-    </a>
+</a>
 
     <nav class="navlinks" {% if site_config.disable_navbar %}style="pointer-events: none; opacity: 0.6;" title="Navbar is disabled by administrator"{% endif %}>
 
@@ -1570,18 +1570,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           {% if request.user.student_profile or request.user.parent_profile %}
             <a href="{% url 'my_expo' %}" style="text-align: center; justify-content: center; padding: 11px; color: #1768ff !important; font-weight: 700; border: 1.5px solid #1768ff; border-radius: 30px; background: rgba(23,104,255,0.05); text-decoration: none; display:flex; align-items:center; gap:6px;">
               <i class="ti ti-compass"></i> My Expo Hub
-            </a>
+</a>
             <a href="{% url 'knova_challenge' %}" style="text-align: center; justify-content: center; padding: 11px; color: #059669 !important; font-weight: 700; border: 1.5px solid #10b981; border-radius: 30px; background: rgba(16,185,129,0.05); text-decoration: none; display:flex; align-items:center; gap:6px;">
               <i class="ti ti-target"></i> KNOVA Challenge
-            </a>
+</a>
           {% else %}
             <a class="btn-primary-gradient" href="{% url 'dashboard_index' %}" style="text-align: center; justify-content: center; padding: 12px; color: #fff !important; width: 100% !important; display:flex; align-items:center; justify-content:center; gap:6px;">
               <i class="ti ti-layout-dashboard"></i> Go to Dashboard
-            </a>
+</a>
           {% endif %}
           <a href="{% url 'dashboard_logout' %}" style="text-align: center; justify-content: center; padding: 10px; color: #ef4444 !important; font-weight: 700; border: 1.5px solid rgba(239,68,68,0.4); border-radius: 30px; background: rgba(239,68,68,0.06); text-decoration: none; display:flex; align-items:center; gap:6px;">
             <i class="ti ti-logout"></i> Sign Out
-          </a>
+</a>
         {% else %}
           <a class="btn-primary-gradient" href="{% url 'portal_login' %}" style="text-align: center; justify-content: center; padding: 12px; color: #fff !important; width: 100% !important;">Login</a>
           <a href="{% url 'public_register' %}" style="text-align: center; justify-content: center; padding: 11px; color: #1768ff !important; font-weight: 700; border: 1.5px solid #1768ff; border-radius: 30px; background: rgba(23,104,255,0.05); text-decoration: none;">Register for Expo</a>
@@ -1612,7 +1612,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="nav-logout-btn" href="{% url 'dashboard_logout' %}" title="Sign Out"><i class="ti ti-logout"></i> Logout</a>
       {% else %}
         <a class="nav-login-link" href="{% url 'portal_login' %}">Login</a>
-        <a class="register" href="{% url 'public_register' %}">Register for Expo &rarr;</a>
+        <a class="register" href="{% url 'public_register' %}">Register for Expo</a>
       {% endif %}
     </div>
 
@@ -1621,15 +1621,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         {% if request.user.student_profile or request.user.parent_profile %}
         <a href="{% url 'my_expo' %}" style="display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 12px; border-radius: 20px; text-decoration: none; margin-right: 4px;">
           <i class="ti ti-compass" style="font-size: 15px; color: #38bdf8;"></i> <span>My Expo</span>
-        </a>
+</a>
         {% else %}
         <a href="{% url 'dashboard_index' %}" style="display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, #1d6cf5 0%, #0d58e8 100%); border: 1px solid rgba(255, 255, 255, 0.3); padding: 5px 12px; border-radius: 20px; text-decoration: none; margin-right: 4px;">
           <i class="ti ti-layout-dashboard" style="font-size: 14px;"></i> <span>Dashboard</span>
-        </a>
+</a>
                 {% endif %}
         <a href="{% url 'dashboard_logout' %}" style="display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; color: #fda4af; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.38); text-decoration: none;" title="Logout">
           <i class="ti ti-logout" style="font-size: 14px; color: #fb7185;"></i>
-        </a>
+</a>
       {% endif %}
       <button class="menu" id="mobileMenuBtn"  onclick="toggleMobileNav()" aria-label="Toggle Menu" style="margin-left: 2px; background: none; border: none; color: #ffffff; cursor: pointer; display: flex; align-items: center;"><i class="ti ti-menu-2" id="mobileMenuIcon" style="font-size: 24px; color: #ffffff;"></i></button>
 
@@ -1649,7 +1649,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <i class="ti ti-ticket" style="font-size: 15px; flex-shrink: 0;"></i> <span>Register for Expo</span>
 
-  </a>
+</a>
 
 </div>
 
@@ -1821,7 +1821,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="eventor-footer-logo-wrap">
           <a class="eventor-footer-logo" href="{% url 'index' %}" aria-label="KNOVA Homepage">
             <img src="{% if site_config.site_footer_logo %}{{ site_config.site_footer_logo.url }}{% elif site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="88" height="42" loading="lazy" decoding="async" class="eventor-footer-logo-img">
-          </a>
+</a>
         </div>
 
         <p class="eventor-footer-brand-desc">
@@ -1966,7 +1966,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <input type="email" id="eventorNewsletterEmail" required placeholder="Enter your email address" style="width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 13px 16px; color: #ffffff; font-size: 14px; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#1768ff'" onblur="this.style.borderColor='rgba(255,255,255,0.15)'">
 
-      <button type="submit" style="width: 100%; background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%); color: #ffffff; border: none; border-radius: 12px; padding: 13px 20px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 24px rgba(23,104,255,0.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">Subscribe Now &rarr;</button>
+      <button type="submit" style="width: 100%; background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%); color: #ffffff; border: none; border-radius: 12px; padding: 13px 20px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 24px rgba(23,104,255,0.35);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">Subscribe Now</button>
 
     </form>
 
@@ -2085,13 +2085,13 @@ function handleEventorNewsletterSubmit(e) {
       <!-- Direct WhatsApp Action Pill inside Chat Header -->
       <a href="javascript:void(0)" onclick="openWhatsAppChat('Hi Mr.K Support Team, I would like to speak directly with an admissions advisor.')" title="Chat on WhatsApp" class="mrk-header-wa-btn">
         <i class="ti ti-brand-whatsapp"></i> <span>WhatsApp</span>
-      </a>
+</a>
       <button type="button" onclick="restartMrkChat()" aria-label="Restart chat" title="Clear &amp; Restart Chat" class="mrk-header-icon-btn">
         <i class="ti ti-refresh"></i>
-      </button>
+</button>
       <button type="button" onclick="toggleChat()" aria-label="Close chat window" title="Close" class="mrk-header-icon-btn mrk-close-btn">
         <i class="ti ti-x"></i>
-      </button>
+</button>
     </div>
   </div>
 
@@ -2115,14 +2115,14 @@ function handleEventorNewsletterSubmit(e) {
     <button type="button" onclick="submitChatLead()" class="mrk-submit-lead-btn">
       <span>Start Chatting with Mr. K</span>
       <i class="ti ti-arrow-right"></i>
-    </button>
+</button>
     
     <!-- Option on Lead Form to switch to WhatsApp directly -->
     <div class="mrk-lead-wa-divider">
       <span>Or speak with a human advisor directly</span>
       <button type="button" onclick="openWhatsAppChat('Hi Mr.K Admissions Team, I would like to speak directly with an advisor.')" class="mrk-lead-wa-btn">
         <i class="ti ti-brand-whatsapp"></i> Chat directly on WhatsApp
-      </button>
+</button>
     </div>
   </div>
 
@@ -2185,7 +2185,7 @@ function handleEventorNewsletterSubmit(e) {
           <div style="margin-top: 6px;">
             <button type="button" onclick="openWhatsAppChat('Hi Mr. K, I would like to chat about KNOVA 2027!')" style="display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #ffffff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(37,211,102,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
               <i class="ti ti-brand-whatsapp" style="font-size: 14px;"></i> Chat on WhatsApp
-            </button>
+</button>
           </div>
           <div class="mrk-msg-timestamp" id="mrkInitTime">Just now</div>
         </div>
@@ -2212,35 +2212,35 @@ function handleEventorNewsletterSubmit(e) {
           {% if faq.is_chip and faq.chip_label %}
           <button type="button" class="mrk-chip" onclick="handleMrkChip('{{ faq.question|escapejs }}')">
             {{ faq.chip_label }}
-          </button>
+</button>
           {% endif %}
         {% empty %}
           <button type="button" class="mrk-chip" onclick="handleMrkChip('🎟️ How do I get a free ticket?')">
             🎟️ Free Pass
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('📍 When and where is the event?')">
             📍 Dates &amp; Venues
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('🎓 Which universities are participating?')">
             🎓 Universities
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('💰 How do I apply for scholarships?')">
             💰 Scholarships
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('🏛️ How can universities exhibit?')">
             🏛️ For Exhibitors
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('📄 What documents should I bring?')">
             📄 Documents to Bring
-          </button>
+</button>
           <button type="button" class="mrk-chip" onclick="handleMrkChip('🎮 How does the KNOVA Challenge work?')">
             🎮 Challenge Rewards
-          </button>
+</button>
         {% endfor %}
         <!-- WhatsApp Option Inside Chat Suggestions -->
         <button type="button" class="mrk-chip mrk-chip-wa" onclick="openWhatsAppChat('Hi Mr.K Support Team, I would like to speak directly with an admissions advisor.')">
           <i class="ti ti-brand-whatsapp"></i> 💬 WhatsApp Advisor
-        </button>
+</button>
       </div>
     </div>
 
@@ -2250,12 +2250,12 @@ function handleEventorNewsletterSubmit(e) {
         <input type="text" id="chatUserInput" placeholder="Ask Mr. K anything (e.g. scholarships, tickets)..." autocomplete="off" onkeydown="if(event.key==='Enter') sendUserCustomMsg()">
         <button type="button" onclick="sendUserCustomMsg()" aria-label="Send message" title="Send question" class="mrk-send-btn">
           <i class="ti ti-send"></i>
-        </button>
+</button>
       </div>
       <!-- Direct WhatsApp Button Inside Chat Bar -->
       <button type="button" onclick="openWhatsAppChat()" aria-label="WhatsApp" title="Chat on WhatsApp" class="mrk-bar-wa-btn">
         <i class="ti ti-brand-whatsapp"></i>
-      </button>
+</button>
     </div>
 
   </div>
@@ -3079,7 +3079,7 @@ function handleEventorNewsletterSubmit(e) {
           <div style="margin-top: 6px;">
             <button type="button" onclick="openWhatsAppChat('Hi Mr. K, I would like to chat about KNOVA 2027!')" style="display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #ffffff; border: none; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(37,211,102,0.3);">
               <i class="ti ti-brand-whatsapp" style="font-size: 14px;"></i> Chat on WhatsApp
-            </button>
+</button>
           </div>
           <div class="mrk-msg-timestamp">${getFormattedTime()}</div>
         </div>
@@ -3215,7 +3215,7 @@ function handleEventorNewsletterSubmit(e) {
             </p>
             <a href="${waUrl}" target="_blank" rel="noopener" class="mrk-wa-action-btn">
               <i class="ti ti-brand-whatsapp"></i> Chat on WhatsApp with Advisor
-            </a>
+</a>
           </div>
         `;
       } else {
@@ -3266,7 +3266,7 @@ function handleEventorNewsletterSubmit(e) {
             </div>
             <a href="${waUrl}" target="_blank" rel="noopener" class="mrk-wa-action-btn">
               <i class="ti ti-brand-whatsapp"></i> Continue on WhatsApp with Advisor
-            </a>
+</a>
           </div>
         `;
       }
@@ -3417,7 +3417,7 @@ document.getElementById('aiSearchInput')?.addEventListener('input', function(e) 
 
             <div class="search-result-type">${item.type}</div>
 
-          </a>
+</a>
 
         `).join('');
       } else {

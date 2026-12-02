@@ -22,7 +22,7 @@
     <div class="uni-header-actions">
       <a href="{% url 'university_detail' university.slug %}" target="_blank" class="btn-view-public">
         <i data-feather="external-link" style="width: 14px; height: 14px;"></i> View Public Page
-      </a>
+</a>
     </div>
     {% endif %}
   </div>
@@ -253,13 +253,13 @@
     <div class="form-action-bar">
       <div>
         <a href="{% if request.GET.next %}{{ request.GET.next }}{% elif user_university %}{% url 'university_dashboard_view' user_university.pk %}{% elif university %}{% url 'university_dashboard_view' university.pk %}{% else %}{% url 'dashboard_index' %}{% endif %}" class="btn-cancel-return">
-          &larr; Cancel / Return
-        </a>
+ Cancel / Return
+</a>
       </div>
       <div style="display: flex; gap: 12px; align-items: center;">
         <button type="submit" class="btn-save-profile">
           <i data-feather="check" style="width: 16px; height: 16px;"></i> Save University Profile
-        </button>
+</button>
       </div>
     </div>
 

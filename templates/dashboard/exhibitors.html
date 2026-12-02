@@ -19,14 +19,14 @@
     <!-- Export Buttons -->
     <a href="{% url 'dashboard_export_generic' 'Exhibitor' %}?format=excel" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#ecfdf5; border:1px solid #a7f3d0; color:#059669;">
       <i data-feather="file" style="width:14px; height:14px;"></i> Excel
-    </a>
+</a>
     <a href="{% url 'dashboard_export_generic' 'Exhibitor' %}?format=csv" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;">
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
-    </a>
+</a>
     <!-- Primary Add Button -->
     <a href="{% url 'exhibitor_create' %}" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow: 0 2px 6px rgba(23, 104, 255, 0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add New Exhibitor
-    </a>
+</a>
   </div>
 </div>
 
@@ -78,15 +78,15 @@
       <a href="{% url 'dashboard_exhibitors' %}?{% if is_verified %}is_verified={{ is_verified }}&{% endif %}{% if sort_by %}sort_by={{ sort_by }}&{% endif %}"
          style="padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 750; text-decoration: none; transition: all 0.15s ease; {% if not booth_filter %}background: #1768ff; color: #ffffff; box-shadow: 0 1px 3px rgba(23,104,255,0.25);{% else %}background: transparent; color: #64748b;{% endif %}">
         All ({{ total_count|default:"13" }})
-      </a>
+</a>
       <a href="{% url 'dashboard_exhibitors' %}?booth=allocated{% if is_verified %}&is_verified={{ is_verified }}{% endif %}{% if sort_by %}&sort_by={{ sort_by }}{% endif %}"
          style="padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 750; text-decoration: none; transition: all 0.15s ease; {% if booth_filter == 'allocated' %}background: #10b981; color: #ffffff; box-shadow: 0 1px 3px rgba(16,185,129,0.25);{% else %}background: transparent; color: #64748b;{% endif %}">
         Allocated ({{ allocated_count|default:"13" }})
-      </a>
+</a>
       <a href="{% url 'dashboard_exhibitors' %}?booth=unallocated{% if is_verified %}&is_verified={{ is_verified }}{% endif %}{% if sort_by %}&sort_by={{ sort_by }}{% endif %}"
          style="padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 750; text-decoration: none; transition: all 0.15s ease; {% if booth_filter == 'unallocated' %}background: #f59e0b; color: #ffffff; box-shadow: 0 1px 3px rgba(245,158,11,0.25);{% else %}background: transparent; color: #64748b;{% endif %}">
         Unallocated ({{ unallocated_count|default:"0" }})
-      </a>
+</a>
     </div>
 
     {% if booth_filter %}<input type="hidden" name="booth" value="{{ booth_filter }}">{% endif %}
@@ -124,12 +124,12 @@
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
-    </button>
+</button>
 
     {% if start_date or end_date or is_verified or event_id or sort_by != 'company_name' or booth_filter %}
     <a href="{% url 'dashboard_exhibitors' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
-    </a>
+</a>
     {% endif %}
   </form>
 </div>
@@ -186,12 +186,12 @@
               <div>
                 <a href="{% url 'exhibitor_detail' ex.pk %}" style="font-weight: 800; color: #0f172a; font-size: 13.5px; line-height: 1.3; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;" onmouseover="this.style.color='#1768ff';" onmouseout="this.style.color='#0f172a';">
                   {{ ex.company_name }}
-                </a>
+</a>
                 <br>
                 {% if ex.website %}
                 <a href="{{ ex.website }}" target="_blank" rel="noopener" style="font-size: 11.5px; color: #1768ff; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; margin-top: 2px;">
                   <i data-feather="external-link" style="width: 11px; height: 11px;"></i> {{ ex.website|truncatechars:28 }}
-                </a>
+</a>
                 {% else %}
                 <span style="font-size: 11.5px; color: #94a3b8;">{{ ex.country|default:"Global Institution" }}</span>
                 {% endif %}
@@ -207,11 +207,11 @@
                 <div style="display: inline-flex; align-items: center; gap: 6px;">
                   <span style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-weight: 800; font-size: 12px; padding: 3px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                     <i data-feather="box" style="width: 12px; height: 12px; color: #4f46e5;"></i> {{ b.booth_number }}
-                  </span>
+</span>
                   <button type="button" onclick="openBoothModal('{{ ex.pk }}', '{{ ex.company_name|escapejs }}', '{{ b.booth_number|escapejs }}', '{{ b.hall|escapejs }}')" 
                           style="background: #ffffff; border: 1px solid #cbd5e1; color: #64748b; cursor: pointer; padding: 3px 6px; border-radius: 4px; display: inline-flex; align-items: center;" title="Change Booth">
                     <i data-feather="edit" style="width: 11px; height: 11px;"></i>
-                  </button>
+</button>
                 </div>
                 <div style="font-size: 11px; color: #64748b; font-weight: 500;">
                   <i data-feather="map-pin" style="width: 10px; height: 10px; vertical-align: middle; color: #94a3b8;"></i> {{ b.hall|default:"Hall 1 - Global Pavilion" }}
@@ -222,11 +222,11 @@
               <div style="display: inline-flex; align-items: center; gap: 8px;">
                 <span style="background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
                   Not Allocated
-                </span>
+</span>
                 <button type="button" onclick="openBoothModal('{{ ex.pk }}', '{{ ex.company_name|escapejs }}', '', 'Hall 1 - Global Pavilion')"
                         style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="plus" style="width: 10px; height: 10px;"></i> Allocate
-                </button>
+</button>
               </div>
             {% endif %}
           </td>
@@ -247,11 +247,11 @@
             {% if ex.is_verified %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="check" style="width: 12px; height: 12px;"></i> Verified
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="clock" style="width: 12px; height: 12px;"></i> Pending
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -264,17 +264,17 @@
                 {% if ex.is_verified %}
                   <button type="submit" title="Revoke Verification" style="background: #ffffff; border: 1px solid #fecaca; color: #dc2626; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fef2f2';" onmouseout="this.style.background='#ffffff';">
                     <i data-feather="x-circle" style="width: 12px; height: 12px;"></i> Revoke
-                  </button>
+</button>
                 {% else %}
                   <button type="submit" title="Verify Exhibitor" style="background: #ffffff; border: 1px solid #a7f3d0; color: #059669; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#ecfdf5';" onmouseout="this.style.background='#ffffff';">
                     <i data-feather="check" style="width: 12px; height: 12px;"></i> Verify
-                  </button>
+</button>
                 {% endif %}
               </form>
 
               <a href="{% url 'exhibitor_delete' ex.pk %}" title="Delete Exhibitor" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-              </a>
+</a>
 
             </div>
           </td>
@@ -289,7 +289,7 @@
             <p style="font-size: 12.5px; color: #64748b; margin: 0 0 16px 0;">No exhibitor booth records match your selected filter criteria.</p>
             <a href="{% url 'dashboard_exhibitors' %}" style="display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">
               Reset Filters
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}
@@ -384,7 +384,7 @@
         <button type="button" onclick="closeBoothModal()" style="background:#f1f5f9; border:none; padding:9px 16px; border-radius:7px; font-weight:600; font-size:13px; color:#475569; cursor:pointer;">Cancel</button>
         <button type="submit" style="background:#4f46e5; color:#ffffff; border:none; padding:9px 20px; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 1px 3px rgba(79, 70, 229, 0.3);">
           <i data-feather="check" style="width:14px; height:14px;"></i> Save Allocation
-        </button>
+</button>
       </div>
     </form>
   </div>

@@ -880,7 +880,7 @@
                 <div class="dash-breadcrumb-bar">
                     <span class="dash-badge-pill">
                         <i class="ti ti-building-bank"></i> {{ site_config.exhibitors_badge|default:"INSTITUTIONS" }}
-                    </span>
+</span>
                     <span class="dash-crumb-sep">/</span>
                     <span class="dash-crumb-text">Exhibitors Directory</span>
                 </div>
@@ -888,7 +888,7 @@
                     {{ site_config.exhibitors_page_title|safe|default:"World-Class Exhibitors <span class='gradient-text'>&amp; Universities</span>" }}
                     <span class="dash-live-badge">
                         <span class="dash-live-dot"></span> CONFIRMED DELEGATIONS
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.exhibitors_page_subtitle|default:"Explore participating global universities, accredited faculties, verified scholarships, and booth allocations." }}
@@ -962,7 +962,7 @@
                     >
                     <button type="button" class="clear-btn" id="exClearBtn" onclick="clearExhibitorSearch()" title="Clear search" style="display: none;">
                         <i class="ti ti-x"></i>
-                    </button>
+</button>
 
                     <!-- Suggestions Dropdown -->
                     <div class="search-suggestions-dropdown" id="exSuggestionsBox" style="display: none;">
@@ -975,10 +975,10 @@
                 </div>
                 <button type="button" class="btn-apply-filters" id="exSearchBtn" onclick="filterExhibitorsLive(document.getElementById('exhibitorSearchInput').value)">
                     <i class="ti ti-search"></i> Search
-                </button>
+</button>
                 <a href="{% url 'public_expo_map' %}" class="btn-map-companion">
                     <i class="ti ti-map-2"></i> View Floor Map
-                </a>
+</a>
             </div>
 
             <!-- Popular Country Chips Row -->
@@ -987,18 +987,18 @@
                     <span class="popular-label"><i class="ti ti-sparkles"></i> Filter by Country:</span>
                     <button type="button" class="popular-chip active" onclick="filterByCountry('all', this)">
                         All ({{ exhibitors|length }})
-                    </button>
+</button>
                     {% for country in all_countries|slice:":8" %}
                     <button type="button" class="popular-chip" onclick="filterByCountry('{{ country|lower }}', this)">
                         {{ country }}
-                    </button>
+</button>
                     {% endfor %}
                 </div>
 
                 <div>
                     <a href="{% url 'portal_register_exhibitor' %}" class="popular-chip" style="background: rgba(23, 104, 255, 0.1); color: #1768ff; font-weight: 700; border: 1px solid rgba(23, 104, 255, 0.25);">
                         <i class="ti ti-plus"></i> Exhibit With Us
-                    </a>
+</a>
                 </div>
             </div>
         </div>
@@ -1036,11 +1036,11 @@
                     {% if exhibitor.slug %}
                     <a href="{% url 'university_detail' exhibitor.slug %}" class="uni-name-text" title="{{ exhibitor.name }}">
                         {{ exhibitor.name }}
-                    </a>
+</a>
                     {% else %}
                     <span class="uni-name-text" title="{{ exhibitor.company_name|default:exhibitor.name }}">
                         {{ exhibitor.company_name|default:exhibitor.name }}
-                    </span>
+</span>
                     {% endif %}
                     <div class="uni-location-text">
                         <i class="ti ti-map-pin"></i>
@@ -1054,7 +1054,7 @@
                     aria-label="Bookmark"
                 >
                     <i class="ti {% if exhibitor.id in saved_uni_ids %}ti-bookmark-filled{% else %}ti-bookmark{% endif %}"></i>
-                </button>
+</button>
             </div>
 
             <!-- Description -->
@@ -1091,10 +1091,10 @@
             <div class="ex-card-actions">
                 <a href="{% url 'university_detail' exhibitor.slug %}" class="btn-ex-primary">
                     <i class="ti ti-school"></i> Profile &bull; Courses
-                </a>
+</a>
                 <a href="{% url 'public_expo_map' %}" class="btn-ex-secondary" title="View Booth on Map">
                     <i class="ti ti-map"></i> Booth
-                </a>
+</a>
             </div>
         </div>
         {% empty %}

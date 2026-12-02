@@ -21,14 +21,14 @@
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
     <a href="{% url 'dashboard_export_generic' 'programmesession' %}?format=excel" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#ecfdf5; border:1px solid #a7f3d0; color:#059669;">
       <i data-feather="file" style="width:14px; height:14px;"></i> Excel
-    </a>
+</a>
     <a href="{% url 'dashboard_export_generic' 'programmesession' %}?format=csv" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;">
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
-    </a>
+</a>
     {% if request.user.is_superuser or request.user.is_staff %}
     <a href="{% url 'seminar_create' %}" style="background:#7c3aed; border:1px solid #6d28d9; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(124,58,237,0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add Seminar
-    </a>
+</a>
     {% endif %}
   </div>
 </div>
@@ -110,12 +110,12 @@
 
     <button type="submit" style="background: #7c3aed; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(124,58,237,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
-    </button>
+</button>
 
     {% if start_date or end_date or event_id or sort_by != 'date' or query %}
     <a href="{% url 'dashboard_seminars' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
-    </a>
+</a>
     {% endif %}
   </form>
 </div>
@@ -128,11 +128,11 @@
       <a href="{% url 'dashboard_seminars' %}?tab=sessions{% if query %}&q={{ query|urlencode }}{% endif %}"
          style="padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 750; text-decoration: none; {% if active_tab != 'speakers' %}background: #7c3aed; color: #ffffff;{% else %}color: #64748b;{% endif %}">
         Seminars ({{ sessions|length }})
-      </a>
+</a>
       <a href="{% url 'dashboard_seminars' %}?tab=speakers{% if query %}&q={{ query|urlencode }}{% endif %}"
          style="padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 750; text-decoration: none; {% if active_tab == 'speakers' %}background: #1768ff; color: #ffffff;{% else %}color: #64748b;{% endif %}">
         Keynote Speakers ({{ speakers_list|length }})
-      </a>
+</a>
     </div>
     <div style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 750; color: #475569;">
       <span style="width: 7px; height: 7px; border-radius: 50%; background: {% if active_tab == 'speakers' %}#1768ff{% else %}#7c3aed{% endif %};"></span>
@@ -176,7 +176,7 @@
           <td style="padding: 14px 16px; vertical-align: middle; border-bottom: 1px solid #f1f5f9;">
             <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
               Verified
-            </span>
+</span>
           </td>
           <td style="padding: 14px 20px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; text-align: right;">
             <div style="display: inline-flex; gap: 6px; align-items: center;">
@@ -235,16 +235,16 @@
             <div style="margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 8px;">
               <span style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #64748b; display: inline-flex; align-items: center; gap: 3px;">
                 <i data-feather="key" style="width: 10px; height: 10px; color: #7c3aed;"></i> Staff:
-              </span>
+</span>
               <span style="font-family: monospace; font-size: 11.5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 1px 6px; border-radius: 4px; color: #1e293b; font-weight: 700;">
                 User: <span style="color: #1768ff;">{{ session.login_username|default:"seminar_staff" }}</span>
-              </span>
+</span>
               <span style="font-family: monospace; font-size: 11.5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 1px 6px; border-radius: 4px; color: #1e293b; font-weight: 700;">
                 Pass: <span style="color: #059669;">{{ session.login_password|default:"seminar123" }}</span>
-              </span>
+</span>
               <button type="button" onclick="navigator.clipboard.writeText('{{ session.login_username|default:"seminar_staff" }} / {{ session.login_password|default:"seminar123" }}'); const btn=this; btn.textContent='Copied!'; setTimeout(() => btn.textContent='Copy', 1500);" style="background: #ffffff; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; cursor: pointer; color: #475569;">
                 Copy
-              </button>
+</button>
             </div>
           </td>
 
@@ -258,7 +258,7 @@
             <div style="margin-top: 3px;">
               <span style="display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">
                 <i data-feather="home" style="width: 10px; height: 10px;"></i> {{ session.hall_name }}
-              </span>
+</span>
             </div>
             {% endif %}
           </td>
@@ -292,11 +292,11 @@
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
               <a href="{% url 'seminar_update' session.pk %}" title="Edit Seminar" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
+</a>
               {% if request.user.is_superuser or request.user.is_staff %}
               <a href="{% url 'seminar_delete' session.pk %}" title="Delete Seminar" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-              </a>
+</a>
               {% endif %}
             </div>
           </td>
@@ -311,7 +311,7 @@
             <p style="font-size: 12.5px; color: #64748b; margin: 0 0 16px 0;">No seminar sessions match your selected filter criteria.</p>
             <a href="{% url 'dashboard_seminars' %}" style="display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">
               Reset Filters
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}

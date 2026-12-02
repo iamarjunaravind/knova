@@ -343,10 +343,10 @@
     <div class="cms-header-actions">
       <a href="/" target="_blank" class="cms-btn-secondary">
         <i data-feather="external-link" style="width: 14px; height: 14px;"></i> View Live Site
-      </a>
+</a>
       <button type="button" class="cms-btn-primary" onclick="submitSeoForm()">
         <i data-feather="save" style="width: 14px; height: 14px;"></i> Save All Changes
-      </button>
+</button>
     </div>
   </div>
 
@@ -354,22 +354,22 @@
   <div class="seo-nav-tabs">
     <button type="button" class="seo-nav-tab {% if seo_tab == 'primary' or not seo_tab %}active{% endif %}" data-tab="primary" onclick="switchSeoTab('primary', this)">
       <i data-feather="globe"></i> <span>Primary Meta &amp; Canonical</span>
-    </button>
+</button>
     <button type="button" class="seo-nav-tab {% if seo_tab == 'social' %}active{% endif %}" data-tab="social" onclick="switchSeoTab('social', this)">
       <i data-feather="share-2"></i> <span>OpenGraph &amp; Social</span>
-    </button>
+</button>
     <button type="button" class="seo-nav-tab {% if seo_tab == 'webmaster' %}active{% endif %}" data-tab="webmaster" onclick="switchSeoTab('webmaster', this)">
       <i data-feather="check-circle"></i> <span>Search Console &amp; Verification</span>
-    </button>
+</button>
     <button type="button" class="seo-nav-tab {% if seo_tab == 'crawling' %}active{% endif %}" data-tab="crawling" onclick="switchSeoTab('crawling', this)">
       <i data-feather="cpu"></i> <span>Crawling &amp; Robots.txt</span>
-    </button>
+</button>
     <button type="button" class="seo-nav-tab {% if seo_tab == 'schema' %}active{% endif %}" data-tab="schema" onclick="switchSeoTab('schema', this)">
       <i data-feather="code"></i> <span>Schema.org Structured Data</span>
-    </button>
+</button>
     <button type="button" class="seo-nav-tab {% if seo_tab == 'perpage' %}active{% endif %}" data-tab="perpage" onclick="switchSeoTab('perpage', this)">
       <i data-feather="file-text"></i> <span>Per-Page Meta Overrides</span>
-    </button>
+</button>
   </div>
 
   <form method="POST" enctype="multipart/form-data" id="seoMainForm">
@@ -479,7 +479,7 @@
                 <img src="{{ config.og_image.url }}" alt="OG Banner" style="height:44px; width:80px; object-fit:cover; border-radius:4px;">
                 <div>
                   <div style="font-size:12px; font-weight:700; color:#0f172a;">Current OG Image Loaded</div>
-                  <a href="{{ config.og_image.url }}" target="_blank" style="font-size:11px; color:#1768ff; text-decoration:none;">View Full Banner &rarr;</a>
+                  <a href="{{ config.og_image.url }}" target="_blank" style="font-size:11px; color:#1768ff; text-decoration:none;">View Full Banner</a>
                 </div>
               </div>
             {% endif %}
@@ -579,10 +579,10 @@
           <div class="seo-card-header-right">
             <a href="/robots.txt" target="_blank" class="seo-card-action-btn">
               <i data-feather="external-link"></i> View /robots.txt
-            </a>
+</a>
             <a href="/sitemap.xml" target="_blank" class="seo-card-action-btn">
               <i data-feather="external-link"></i> View /sitemap.xml
-            </a>
+</a>
           </div>
         </div>
 
@@ -753,7 +753,7 @@ Sitemap: https://knovaexpo.com/sitemap.xml{% endif %}</textarea>
       </div>
       <button type="button" class="cms-btn-primary" onclick="submitSeoForm()">
         <i data-feather="save" style="width: 14px; height: 14px;"></i> Save All Changes
-      </button>
+</button>
     </div>
 
   </form>

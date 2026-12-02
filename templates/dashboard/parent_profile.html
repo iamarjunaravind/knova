@@ -358,7 +358,7 @@
       <div class="profile-hero-actions">
         <button type="button" class="btn-hero-action btn-hero-edit" id="btnToggleEdit" onclick="toggleEditMode()">
           <i data-feather="edit-2" style="width: 14px; height: 14px;"></i> <span id="btnEditText">{% if edit_mode %}View Profile{% else %}Edit Profile{% endif %}</span>
-        </button>
+</button>
       </div>
     </div>
   </div>
@@ -392,7 +392,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Edit
-            </button>
+</button>
           </div>
           <div class="details-grid">
             <div class="detail-item">
@@ -431,7 +431,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Update Questionnaire
-            </button>
+</button>
           </div>
           <div class="details-grid">
             <div class="detail-item">
@@ -474,7 +474,7 @@
             </h3>
             <a href="{% url 'dashboard_index' %}" style="color:#7c3aed; font-size:12.5px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:4px;">
               <i data-feather="user-plus" style="width:13px; height:13px;"></i> + Connect Student
-            </a>
+</a>
           </div>
 
           {% if linked_students.exists %}
@@ -492,7 +492,7 @@
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
                   <span style="font-size:11px; font-weight:750; color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 8px; border-radius:12px;">Active Supervised</span>
-                  <a href="{% url 'my_expo' %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none; padding:4px 8px; border-radius:6px; border:1px solid #bfdbfe; background:#eff6ff;">Expo Hub &rarr;</a>
+                  <a href="{% url 'my_expo' %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none; padding:4px 8px; border-radius:6px; border:1px solid #bfdbfe; background:#eff6ff;">Expo Hub</a>
                 </div>
               </div>
               {% endfor %}
@@ -538,15 +538,15 @@
             <a href="{% url 'dashboard_index' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="grid" style="width:14px; height:14px; color:#1768ff;"></i> Parent Overview</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
             <a href="{% url 'my_expo' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="compass" style="width:14px; height:14px; color:#10b981;"></i> Student Expo Hub</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
             <a href="{% url 'dashboard_parent_messages' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="message-circle" style="width:14px; height:14px; color:#f59e0b;"></i> Messages with Reps</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
           </div>
         </div>
 
@@ -567,7 +567,7 @@
         </h3>
         <button type="button" onclick="toggleEditMode()" class="btn-cancel-edit" style="padding: 6px 12px; font-size: 12px;">
           <i data-feather="x" style="width: 12px; height: 12px;"></i> Close
-        </button>
+</button>
       </div>
 
       <form method="POST" action="{% url 'dashboard_parent_profile' %}">
@@ -719,7 +719,7 @@
           <button type="button" class="btn-cancel-edit" onclick="toggleEditMode()">Cancel</button>
           <button type="submit" class="btn-save-profile">
             <i data-feather="check" style="width: 14px; height: 14px;"></i> Save Profile Changes
-          </button>
+</button>
         </div>
       </form>
     </div>

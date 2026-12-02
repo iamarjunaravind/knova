@@ -1891,7 +1891,7 @@
         <button type="submit" class="btn-login-submit" id="btnLoginSubmit">
           <span>Sign In & Open Menu</span>
           <i class="fa-solid fa-arrow-right"></i>
-        </button>
+</button>
 
         <div class="login-alert" id="loginAlert"></div>
       </form>
@@ -1919,7 +1919,7 @@
         <button class="menubar-logout-btn" onclick="handleMobileLogout()" title="Log Out">
           <i class="fa-solid fa-arrow-right-from-bracket"></i>
           <span>Logout</span>
-        </button>
+</button>
       </div>
     </div>
 
@@ -1927,19 +1927,19 @@
     <nav class="role-tabs-wrap" id="roleTabsNav" {% if role_info.is_locked %}style="display: none;"{% endif %}>
       <button class="role-tab-btn active" data-mode="gate" onclick="switchScannerMode('gate')">
         <i class="fa-solid fa-door-open"></i><span>Gate Entry</span>
-      </button>
+</button>
       <button class="role-tab-btn" data-mode="booth" onclick="switchScannerMode('booth')">
         <i class="fa-solid fa-store"></i><span>Booth Visit</span>
-      </button>
+</button>
       <button class="role-tab-btn" data-mode="seminar" onclick="switchScannerMode('seminar')">
         <i class="fa-solid fa-chalkboard-user"></i><span>Seminars</span>
-      </button>
+</button>
       <button class="role-tab-btn" data-mode="counselling" onclick="switchScannerMode('counselling')">
         <i class="fa-solid fa-user-graduate"></i><span>Counselling</span>
-      </button>
+</button>
       <button class="role-tab-btn" data-mode="activity" onclick="switchScannerMode('activity')">
         <i class="fa-solid fa-bolt"></i><span>Activity</span>
-      </button>
+</button>
     </nav>
   </header>
 
@@ -2010,11 +2010,11 @@
         <button class="quick-action-btn" onclick="openManualModal()">
           <i class="fa-solid fa-keyboard"></i>
           <span>Manual Punch</span>
-        </button>
+</button>
         <button class="quick-action-btn" id="btnSwitchStationMenu" onclick="handleStationBarClick()" {% if role_info.is_locked %}style="display: none;"{% endif %}>
           <i class="fa-solid fa-arrows-rotate"></i>
           <span>Switch Station</span>
-        </button>
+</button>
       </div>
     </section>
 
@@ -2033,13 +2033,13 @@
                 {% elif role_info.role == 'counselling' %}Academic Counselling Punches
                 {% elif role_info.role == 'gate' %}Gate Hall Entry Punches
                 {% else %}Live Punched Statistics{% endif %}
-              </span>
+</span>
             </h2>
           </div>
           <button type="button" class="stats-refresh-btn" onclick="fetchStats()">
             <i class="fa-solid fa-rotate" id="statsRefreshSpinner"></i>
             <span>Refresh</span>
-          </button>
+</button>
         </div>
 
         <!-- 1. EXHIBITOR / UNIVERSITY: BOOTH PUNCH ONLY -->
@@ -2272,7 +2272,7 @@
           </div>
           <button class="recent-refresh-link" onclick="loadRecentPunches()">
             <i class="fa-solid fa-arrows-rotate" id="recentRefreshSpinner"></i> Refresh
-          </button>
+</button>
         </div>
 
         <div class="recent-tab-list" id="recentPunchedFeed">
@@ -2290,7 +2290,7 @@
         <button class="scanner-back-btn" onclick="openMenuView()">
           <i class="fa-solid fa-arrow-left"></i>
           <span>Back to Menu</span>
-        </button>
+</button>
       </div>
 
       <!-- CAMERA VIEWPORT -->
@@ -2314,7 +2314,7 @@
       <div class="scanner-floating-bottom">
         <button class="pill-btn primary" onclick="openMenuView()">
           <i class="fa-solid fa-check"></i><span>Done / Menu</span>
-        </button>
+</button>
       </div>
     </div>
 
@@ -2327,23 +2327,23 @@
     <button class="bottom-nav-item active" id="navItemStation" onclick="switchAppTab('station')">
       <i class="fa-solid fa-id-card-clip"></i>
       <span>Station</span>
-    </button>
+</button>
     <button class="bottom-nav-item" id="navItemStats" onclick="switchAppTab('stats')">
       <i class="fa-solid fa-chart-pie"></i>
       <span>Stats</span>
-    </button>
+</button>
     <button class="bottom-nav-item scan-center-item" id="navItemScan" onclick="openScannerView()">
       <div class="scan-fab"><i class="fa-solid fa-qrcode"></i></div>
       <span style="margin-top: 2px;">Scan</span>
-    </button>
+</button>
     <button class="bottom-nav-item" id="navItemRecent" onclick="switchAppTab('recent')">
       <i class="fa-solid fa-clock-rotate-left"></i>
       <span>Recent</span>
-    </button>
+</button>
     <button class="bottom-nav-item logout-nav" onclick="handleMobileLogout()">
       <i class="fa-solid fa-right-from-bracket"></i>
       <span>Logout</span>
-    </button>
+</button>
   </nav>
 
   <!-- =========================================================================
@@ -2380,10 +2380,10 @@
     <div style="display: flex; gap: 8px;">
       <button class="action-btn-primary" style="flex: 2;" onclick="dismissResultAndScanNext()">
         <i class="fa-solid fa-arrow-right"></i><span>Scan Next</span>
-      </button>
+</button>
       <button class="pill-btn" style="flex: 1;" onclick="dismissResultAndGoMenu()">
         <span>Menu</span>
-      </button>
+</button>
     </div>
   </div>
 
@@ -2410,11 +2410,11 @@
         <a class="contact-action-btn" id="spBtnCall" href="#" target="_blank">
           <i class="fa-solid fa-phone" style="color: #34d399;"></i>
           <span>Call Student</span>
-        </a>
+</a>
         <a class="contact-action-btn" id="spBtnEmail" href="#" target="_blank">
           <i class="fa-solid fa-envelope" style="color: #38bdf8;"></i>
           <span>Send Email</span>
-        </a>
+</a>
       </div>
 
       <!-- Profile Details Scroll Body -->
@@ -2506,7 +2506,7 @@
         <button class="modal-btn-cancel" onclick="closeUserModal()">Close</button>
         <button class="modal-btn-submit" style="background: #ef4444; box-shadow: 0 4px 14px rgba(239,68,68,0.3);" onclick="handleMobileLogout()">
           <i class="fa-solid fa-right-from-bracket" style="margin-right: 6px;"></i> Sign Out
-        </button>
+</button>
       </div>
     </div>
   </div>

@@ -23,11 +23,11 @@
           {% if exhibitor.is_verified %}
           <span style="display:inline-flex; align-items:center; gap:4px; background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:800;">
             <i data-feather="check-circle" style="width:12px; height:12px;"></i> Verified
-          </span>
+</span>
           {% else %}
           <span style="display:inline-flex; align-items:center; gap:4px; background:#fffbeb; color:#b45309; border:1px solid #fde68a; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:800;">
             <i data-feather="clock" style="width:12px; height:12px;"></i> Pending Verification
-          </span>
+</span>
           {% endif %}
         </div>
         <div style="font-size:12.5px; color:#64748b; margin-top:4px;">
@@ -38,24 +38,24 @@
 
     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
       <a href="{% url 'dashboard_exhibitors' %}" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#f8fafc; border:1px solid #cbd5e1; color:#334155;">
-        &larr; Back to Exhibitors
-      </a>
+ Back to Exhibitors
+</a>
       <form method="POST" style="margin:0; display:inline;">
         {% csrf_token %}
         <input type="hidden" name="action" value="toggle_verify">
         {% if exhibitor.is_verified %}
         <button type="submit" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:750; font-size:12.5px; border-radius:8px; padding:0 15px; cursor:pointer; background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
           <i data-feather="x-circle" style="width:14px; height:14px;"></i> Revoke Verification
-        </button>
+</button>
         {% else %}
         <button type="submit" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:750; font-size:12.5px; border-radius:8px; padding:0 16px; cursor:pointer; background:#10b981; border:1px solid #059669; color:#ffffff;">
           <i data-feather="check" style="width:14px; height:14px;"></i> Verify Exhibitor
-        </button>
+</button>
         {% endif %}
       </form>
       <a href="{% url 'exhibitor_update' exhibitor.pk %}" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 15px; text-decoration:none; background:#1768ff; border:1px solid #1768ff; color:#ffffff;">
         <i data-feather="edit-2" style="width:14px; height:14px;"></i> Edit
-      </a>
+</a>
     </div>
   </div>
 
@@ -127,7 +127,7 @@
             <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Brochure</div>
             <a href="{{ exhibitor.brochure.url }}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; color:#1768ff; font-weight:700; text-decoration:none;">
               <i data-feather="file-text" style="width:14px; height:14px;"></i> View Uploaded Brochure
-            </a>
+</a>
           </div>
           {% endif %}
         </div>
@@ -322,7 +322,7 @@
 
         <button type="submit" style="background:#ea580c; color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:750; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
           <i data-feather="send" style="width:14px; height:14px;"></i> Send Verification Issue Email
-        </button>
+</button>
       </form>
     </div>
 

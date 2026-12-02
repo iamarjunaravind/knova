@@ -11,7 +11,7 @@
 
         <span style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; {% if attempt.is_passed %}background: #dcfce7; color: #15803d;{% else %}background: #fee2e2; color: #b91c1c;{% endif %}">
             {% if attempt.is_passed %}<i class="fas fa-check-circle"></i> Examination Qualified{% else %}<i class="fas fa-times-circle"></i> Did Not Qualify{% endif %}
-        </span>
+</span>
 
         <h2 style="margin: 0 0 6px 0; font-size: 24px; color: var(--text-main);">{{ exam.title }}</h2>
         <p style="color: var(--text-muted); font-size: 14px; margin: 0 0 24px 0;">Attempt Completed on {{ attempt.end_time|date:"F j, Y, g:i A" }}</p>
@@ -61,8 +61,8 @@
                     </div>
                 </div>
                 <a href="{% url 'dashboard_scholarships' %}" class="btn" style="background: #059669; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(5,150,105,0.3);">
-                    <span>Apply for Scholarships</span> &rarr;
-                </a>
+                    <span>Apply for Scholarships</span>
+</a>
             </div>
             {% else %}
             <!-- < 35% Banner: 35% Mark Needed to Apply for Scholarship -->
@@ -83,8 +83,8 @@
                     </div>
                 </div>
                 <a href="{% url 'dashboard_take_exam' exam.id %}?retake=1" class="btn" style="background: #ea580c; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(234,88,12,0.3);">
-                    <i class="fas fa-redo"></i> Retake Exam &rarr;
-                </a>
+                    <i class="fas fa-redo"></i> Retake Exam
+</a>
             </div>
             {% endif %}
         {% endif %}
@@ -93,13 +93,13 @@
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
             <a href="{% url 'dashboard_index' %}" class="btn" style="padding: 12px 24px; font-size: 14.5px; font-weight: 600; background: #ffffff; border: 1px solid #cbd5e1; color: #334155; border-radius: 8px; text-decoration: none;">
                 <i class="fas fa-arrow-left"></i> Return to Dashboard
-            </a>
+</a>
             <a href="{% url 'knova_challenge' %}" class="btn" style="padding: 12px 24px; font-size: 14.5px; font-weight: 700; background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
                 <i class="fas fa-medal"></i> Challenge Passport
-            </a>
+</a>
             <a href="{% url 'dashboard_take_exam' exam.id %}?retake=1" class="btn btn-primary" style="padding: 12px 28px; font-size: 14.5px; font-weight: 700; background: #2563eb; color: #ffffff; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
                 <i class="fas fa-redo-alt"></i> Retake Exam (Fresh Random Set)
-            </a>
+</a>
         </div>
     </div>
 
@@ -133,7 +133,7 @@
                             {% if stats.answered > 0 %}
                                 <span style="font-weight: 700; color: {% if stats.correct == stats.answered %}#16a34a{% else %}#334155{% endif %};">
                                     {{ stats.correct|floatformat:0 }}%
-                                </span>
+</span>
                             {% else %}
                                 <span style="color: #94a3b8;">-</span>
                             {% endif %}

@@ -1642,10 +1642,10 @@
     <a href="{% url 'dashboard_index' %}" class="sidebar-logo" style="margin-bottom:0;">
       <img src="{% static 'assets/logo.webp' %}" alt="KNOVA">
       <span>DASHBOARD</span>
-    </a>
+</a>
     <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">
       <i data-feather="x" style="width:18px; height:18px;"></i>
-    </button>
+</button>
   </div>
   <ul class="nav-menu">
     {% if not request.user|has_role:'university' and not request.user|has_role:'exhibitor' and not request.user|has_role:'parent' and not request.user|has_role:'seminar' and not request.user|has_role:'education_expert' %}
@@ -1702,7 +1702,7 @@
       <li><a href="{% url 'university_staff_edit' %}" class="nav-item {% block nav_uni_content %}{% endblock %}"><i data-feather="edit-3" style="width:18px; height:18px; color:#f59e0b;"></i> Edit University Page</a></li>
       <li><a href="{% url 'dashboard_messages' %}" class="nav-item {% block nav_exh_messages %}{% endblock %}"><i data-feather="message-circle" style="width:18px; height:18px;"></i> Student Messages</a></li>
       {% if user_university and user_university.slug %}
-      <li><a href="{% url 'university_detail' user_university.slug %}" target="_blank" class="nav-item" style="color:#1768ff;"><i data-feather="external-link" style="width:18px; height:18px;"></i> View Public Page &rarr;</a></li>
+      <li><a href="{% url 'university_detail' user_university.slug %}" target="_blank" class="nav-item" style="color:#1768ff;"><i data-feather="external-link" style="width:18px; height:18px;"></i> View Public Page</a></li>
       {% endif %}
       {% endif %}
 
@@ -1743,12 +1743,12 @@
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-      </button>
+</button>
       <div class="page-title">
         <span class="page-crumb-parent">
           <span class="page-crumb-category">{% block page_category %}{{ role|default:"Dashboard"|title }}{% endblock %}</span>
           <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-        </span>
+</span>
         <span class="page-title-main">{% block page_title %}Overview{% endblock %}</span>
       </div>
     </div>
@@ -1758,14 +1758,14 @@
         <input type="text" id="topbarSearchInput" name="q" placeholder="Search scholarships, exhibitors, courses..." value="{{ query|default:'' }}" autocomplete="off">
         <button type="button" class="topbar-search-clear" id="topbarSearchClear" title="Clear search">
           <i data-feather="x" style="width:14px; height:14px;"></i>
-        </button>
+</button>
       </form>
       <div id="topbarSuggestions" class="topbar-search-dropdown" style="display: none;"></div>
     </div>
     <div class="topbar-right">
       <button class="topbar-search-toggle" id="mobileSearchToggle" aria-label="Search" title="Search">
         <i data-feather="search" style="width:18px; height:18px;"></i>
-      </button>
+</button>
       {% include "dashboard/includes/notification_dropdown.html" %}
       <div class="user-profile">
         <div class="user-info">
@@ -1914,8 +1914,8 @@
             <div style="font-weight: 700; color: #1e293b; margin-bottom: 4px;">No matches found for "${query}"</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-bottom: 12px;">Try checking for typos or broader keywords</div>
             <button type="submit" form="topbarSearchForm" style="background:#1768ff; color:#fff; border:none; padding:6px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">
-              Search Full Database &rarr;
-            </button>
+              Search Full Database
+</button>
           </div>
         `;
         suggestionsBox.style.display = 'block';
@@ -1953,7 +1953,7 @@
                 </div>
               </div>
               <i class="ti ti-chevron-right" style="color: #cbd5e1; font-size: 14px;"></i>
-            </a>
+</a>
           `;
           globalIndex++;
         });
@@ -1963,7 +1963,7 @@
       const searchAllUrl = '/dashboard/search/?q=' + encodeURIComponent(query);
       html += `
         <div class="search-dropdown-footer">
-          <a href="${searchAllUrl}"><i class="ti ti-search"></i> See all results for "<strong>${query}</strong>" &rarr;</a>
+          <a href="${searchAllUrl}"><i class="ti ti-search"></i> See all results for "<strong>${query}</strong>"</a>
           <span style="font-size: 10px; color: #94a3b8;">↵ Select • ↑↓ Navigate • Esc Close</span>
         </div>
       `;

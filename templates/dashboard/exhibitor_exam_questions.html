@@ -7,20 +7,20 @@
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
     <div style="display:flex; align-items:center; gap:12px;">
         <a href="{% url 'dashboard_exhibitor_exams' %}" class="btn" style="background:#f1f5f9; color:#475569; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-            &larr; Back to Central Exams
-        </a>
+ Back to Central Exams
+</a>
         <span style="font-size:12px; font-weight:750; background:#eff6ff; color:#1768ff; padding:4px 10px; border-radius:20px; border:1px solid #bfdbfe;">
             {{ questions.count }} Questions in Bank
-        </span>
+</span>
     </div>
     
     <div style="display:flex; gap:10px;">
         <a href="{% url 'dashboard_take_exam' exam.id %}" target="_blank" class="btn" style="background:#f8fafc; color:#334155; border:1px solid #cbd5e1; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
             <i data-feather="eye" style="width:14px; height:14px;"></i> Test Exam Interface
-        </a>
+</a>
         <a href="{% url 'dashboard_exhibitor_question_create' exam.id %}" class="btn btn-primary" style="background:#1768ff; color:#fff; font-weight:700; font-size:13px; padding:8px 18px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; box-shadow:0 4px 12px rgba(23,104,255,0.25);">
             <i data-feather="plus" style="width:15px; height:15px;"></i> Add New Question
-        </a>
+</a>
     </div>
 </div>
 
@@ -39,10 +39,10 @@
                 <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                     <span style="font-size:11px; font-weight:750; background:#eff6ff; color:#1768ff; padding:2px 8px; border-radius:6px;">
                         {{ question.section_name|default:"General Aptitude" }}
-                    </span>
+</span>
                     <span style="font-size:11px; color:#64748b; font-weight:600;">
                         Weight: {{ question.marks }} Mark{% if question.marks > 1 %}s{% endif %}
-                    </span>
+</span>
                 </div>
                 <h4 style="margin:0 0 14px 0; font-size:14.5px; font-weight:700; color:#0f172a; line-height:1.5;">
                     Q{{ forloop.counter }}. {{ question.text }}
@@ -53,12 +53,12 @@
                     <div style="padding:10px 14px; border-radius:8px; font-size:13px; {% if choice.is_correct %}background:#ecfdf5; border:1.5px solid #10b981; color:#065f46; font-weight:700;{% else %}background:#ffffff; border:1px solid #e2e8f0; color:#334155;{% endif %}">
                         <span style="display:inline-block; width:20px; font-weight:700; color:{% if choice.is_correct %}#059669{% else %}#94a3b8{% endif %};">
                             {{ forloop.counter|stringformat:"c"|upper }}.
-                        </span>
+</span>
                         {{ choice.text }}
                         {% if choice.is_correct %}
                         <span style="float:right; font-size:11px; background:#10b981; color:#fff; padding:1px 6px; border-radius:4px;">
                             Correct
-                        </span>
+</span>
                         {% endif %}
                     </div>
                     {% endfor %}
@@ -70,7 +70,7 @@
                     {% csrf_token %}
                     <button type="submit" class="btn" style="background:#fef2f2; color:#ef4444; border:1px solid #fecaca; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;" title="Delete Question">
                         <i data-feather="trash-2" style="width:14px; height:14px;"></i>
-                    </button>
+</button>
                 </form>
             </div>
         </div>
@@ -81,7 +81,7 @@
         <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:#475569;">No questions in this central exam yet.</p>
         <a href="{% url 'dashboard_exhibitor_question_create' exam.id %}" class="btn btn-primary" style="background:#1768ff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; text-decoration:none;">
             + Add First Question
-        </a>
+</a>
     </div>
     {% endfor %}
 </div>

@@ -17,7 +17,7 @@
         <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0a1936;">Attended Students & Scanned Visitors</h2>
         <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 750; padding: 3px 9px; border-radius: 20px; border: 1px solid #a7f3d0;">
           {{ total_attended }} Verified Attendee{{ total_attended|pluralize }}
-        </span>
+</span>
       </div>
       <p style="margin: 4px 0 0; font-size: 13.5px; color: #64748b;">
         Complete dossier of students who punched attendance at <strong>{{ university.name }}</strong> booth. Full academic backgrounds, preferences, and documents are unlocked.
@@ -28,10 +28,10 @@
   <div style="display: flex; align-items: center; gap: 10px;">
     <a href="{% url 'university_booth_scanner' %}" class="btn btn-primary" style="background: #1768ff; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(23,104,255,0.25);">
       <i data-feather="camera" style="width: 15px; height: 15px;"></i> Launch Booth Scanner
-    </a>
+</a>
     <a href="{% url 'university_staff_dashboard' %}" class="btn" style="background: #fff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 8px; text-decoration: none;">
-      &larr; Dashboard
-    </a>
+ Dashboard
+</a>
   </div>
 </div>
 
@@ -62,12 +62,12 @@
 
       <button type="submit" class="btn" style="background: #1768ff; color: #fff; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
         <i data-feather="filter" style="width: 14px; height: 14px;"></i> Filter
-      </button>
+</button>
 
       {% if search_q or status_filter or degree_filter %}
       <a href="{% url 'university_attended_students' %}" class="btn" style="background: #f1f5f9; color: #64748b; font-weight: 600; font-size: 13px; padding: 10px 14px; border-radius: 8px; text-decoration: none;">
         Reset
-      </a>
+</a>
       {% endif %}
     </div>
   </form>
@@ -102,7 +102,7 @@
                 <div style="font-weight: 800; color: #0a1936; font-size: 14px;">{{ inter.student.user.get_full_name|default:inter.student.user.username }}</div>
                 <span style="font-size: 11px; font-weight: 700; color: #059669; background: #ecfdf5; padding: 1px 6px; border-radius: 4px;">
                   {{ inter.status }}
-                </span>
+</span>
               </div>
             </div>
           </td>
@@ -134,7 +134,7 @@
             {% if inter.student.budget_range %}
             <span style="display: inline-block; background: #fef3c7; color: #b45309; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-top: 3px;">
               Budget: {{ inter.student.get_budget_range_display|default:inter.student.budget_range }}
-            </span>
+</span>
             {% endif %}
           </td>
 
@@ -144,7 +144,7 @@
               {% if doc_count > 0 %}
                 <span style="background: #eff6ff; color: #1e40af; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="file-text" style="width: 12px; height: 12px;"></i> {{ doc_count }} Document{{ doc_count|pluralize }}
-                </span>
+</span>
               {% else %}
                 <span style="color: #94a3b8; font-size: 11.5px;">None</span>
               {% endif %}
@@ -162,10 +162,10 @@
             <button onclick="openStudentModal('{{ inter.student.user.get_full_name|default:inter.student.user.username|escapejs }}', '{{ inter.student.user.email|escapejs }}', '{{ inter.student.mobile|default:''|escapejs }}', '{{ inter.student.city|default:''|escapejs }}', '{{ inter.student.country_of_residence|default:''|escapejs }}', '{{ inter.student.current_education|default:'Undergraduate'|escapejs }}', '{{ inter.student.school_college|default:''|escapejs }}', '{{ inter.student.grades|default:''|escapejs }}', '{{ inter.student.english_proficiency|default:''|escapejs }}', '{{ inter.student.work_experience|default:''|escapejs }}', '{{ inter.student.preferred_program|default:''|escapejs }}', '{{ inter.student.preferred_degree|default:''|escapejs }}', '{{ inter.student.intake_year|default:'2027'|escapejs }}', '{{ inter.student.budget_range|default:''|escapejs }}', '{{ inter.interaction_date|date:"M d, Y g:i A" }}', '{{ inter.status }}', '{{ inter.notes|default:''|escapejs }}', '{{ inter.student.user.id }}')"
               class="btn" style="background: #1768ff; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
               <i data-feather="eye" style="width: 13px; height: 13px;"></i> View File
-            </button>
+</button>
             <a href="{% url 'dashboard_messages' %}?contact_id={{ inter.student.user.id }}" class="btn" style="background: #f1f5f9; color: #0a1936; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-left: 4px;" title="Send Direct Message">
               <i data-feather="message-circle" style="width: 13px; height: 13px;"></i>
-            </a>
+</a>
           </td>
         </tr>
         {% empty %}
@@ -176,8 +176,8 @@
             <div style="font-size: 13px; margin-top: 4px;">Once students scan their QR badge at your expo booth, their complete records will be listed here.</div>
             <div style="margin-top: 16px;">
               <a href="{% url 'university_booth_scanner' %}" class="btn btn-primary" style="background: #1768ff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 8px; text-decoration: none;">
-                Open Booth Attendance Scanner &rarr;
-              </a>
+                Open Booth Attendance Scanner
+</a>
             </div>
           </td>
         </tr>
@@ -194,7 +194,7 @@
     <!-- Modal Close Button -->
     <button onclick="closeStudentModal()" style="position: absolute; right: 20px; top: 20px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #64748b;">
       <i data-feather="x" style="width: 18px; height: 18px;"></i>
-    </button>
+</button>
 
     <!-- Modal Header -->
     <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px;">
@@ -262,10 +262,10 @@
     <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 16px;">
       <button onclick="closeStudentModal()" class="btn" style="background: #f1f5f9; color: #475569; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer;">
         Close File
-      </button>
+</button>
       <a id="mDirectMsgLink" href="#" class="btn" style="background: #1768ff; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 20px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
         <i data-feather="message-circle" style="width: 15px; height: 15px;"></i> Send Message
-      </a>
+</a>
     </div>
 
   </div>

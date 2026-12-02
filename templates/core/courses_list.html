@@ -1457,7 +1457,7 @@
 
                         <i class="ti ti-layout-dashboard"></i> Academic Explorer
 
-                    </span>
+</span>
 
                     <span class="dash-crumb-sep">/</span>
 
@@ -1594,7 +1594,7 @@
 
                     <i class="ti ti-search"></i> Search
 
-                </button>
+</button>
 
             </div>
 
@@ -1738,7 +1738,7 @@
 
                         All
 
-                    </a>
+</a>
 
                     {% for stream_name in all_streams|slice:":6" %}
 
@@ -1748,7 +1748,7 @@
 
                         {{ stream_name }}
 
-                    </a>
+</a>
 
                     {% endfor %}
 
@@ -1770,7 +1770,7 @@
 
                         <i class="ti ti-rotate"></i> Reset All
 
-                    </a>
+</a>
 
                     {% endif %}
 
@@ -1810,7 +1810,7 @@
 
                 <a href="?{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1822,7 +1822,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1834,7 +1834,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1846,7 +1846,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1858,7 +1858,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1870,7 +1870,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_scholarship %}scholarship=1&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1882,7 +1882,7 @@
 
                 <a href="?{% if selected_q %}q={{ selected_q|urlencode }}&{% endif %}{% if selected_country %}country={{ selected_country|urlencode }}&{% endif %}{% if selected_cat %}category={{ selected_cat }}&{% endif %}{% if selected_degree %}degree_type={{ selected_degree }}&{% endif %}{% if selected_mode %}mode={{ selected_mode|urlencode }}&{% endif %}{% if selected_stream %}stream={{ selected_stream|urlencode }}&{% endif %}{% if selected_sort %}sort_by={{ selected_sort }}&{% endif %}">✕</a>
 
-            </span>
+</span>
 
             {% endif %}
 
@@ -1932,7 +1932,7 @@
 
                             {{ course.university.name }}
 
-                        </a>
+</a>
 
                         <div class="uni-location" title="{{ course.university.profile.location_city }}, {{ course.university.profile.location_state_country }}">
 
@@ -1958,7 +1958,7 @@
 
                     <i class="ti {% if course.university.id in saved_uni_ids %}ti-bookmark-filled{% else %}ti-bookmark{% endif %}"></i>
 
-                </button>
+</button>
 
             </div>
 
@@ -2002,7 +2002,7 @@
 
                             {% if course.duration == '1 Years' %}1 Year{% else %}{{ course.duration|default:"Flexible" }}{% endif %}
 
-                        </span>
+</span>
 
                     </div>
 
@@ -2024,7 +2024,7 @@
 
                             {% endif %}
 
-                        </span>
+</span>
 
                     </div>
 
@@ -2052,7 +2052,7 @@
 
                         <i class="ti ti-circle-check" style="color:#10b981;"></i> Scholarship Exam on File &bull; Considered
 
-                    </span>
+</span>
 
                     {% else %}
 
@@ -2062,15 +2062,15 @@
 
                         <i class="ti ti-sparkles"></i> Scholarship Eligible &bull; <span style="color:#64748b; font-weight:700; cursor:not-allowed;"><i class="ti ti-lock" style="font-size:11px;"></i> Student Only</span>
 
-                    </span>
+</span>
 
                     {% else %}
 
                     <span class="status-pill scholarship-active" title="Scholarship Eligible: Take Common Scholarship Exam to qualify">
 
-                        <i class="ti ti-sparkles"></i> Scholarship Eligible &bull; <a href="{% url 'dashboard_scholarship_exam_booking' %}" onclick="event.stopPropagation();" style="color:#1768ff; text-decoration:underline; font-weight:800;">Take Exam &rarr;</a>
+                        <i class="ti ti-sparkles"></i> Scholarship Eligible &bull; <a href="{% url 'dashboard_scholarship_exam_booking' %}" onclick="event.stopPropagation();" style="color:#1768ff; text-decoration:underline; font-weight:800;">Take Exam</a>
 
-                    </span>
+</span>
 
                     {% endif %}
 
@@ -2082,7 +2082,7 @@
 
                         <i class="ti ti-certificate"></i> Verified Degree &bull; Direct Partner
 
-                    </span>
+</span>
 
                     {% endif %}
 
@@ -2126,12 +2126,12 @@
 
                     <i class="ti ti-eye"></i> Quick View &bull; Details
 
-                </button>
+</button>
 
                 <a href="{% url 'university_detail' course.university.slug %}" class="btn-card-secondary" title="View {{ course.university.name }} Profile">
 
                     <i class="ti ti-building-bank"></i> Uni &nearr;
-                </a>
+</a>
 
             </div>
 
@@ -2153,7 +2153,7 @@
 
             <i class="ti ti-chevron-left"></i> Prev
 
-        </a>
+</a>
 
         {% else %}
 
@@ -2189,7 +2189,7 @@
 
             Next <i class="ti ti-chevron-right"></i>
 
-        </a>
+</a>
 
         {% else %}
 
@@ -2221,7 +2221,7 @@
 
             <i class="ti ti-rotate"></i> Reset All Filters & View All
 
-        </a>
+</a>
 
     </div>
 
@@ -2313,7 +2313,7 @@
 
                 View University & Full Program List <i class="ti ti-arrow-right"></i>
 
-            </a>
+</a>
 
         </div>
 

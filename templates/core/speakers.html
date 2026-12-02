@@ -668,7 +668,7 @@
                 <div class="dash-breadcrumb-bar">
                     <span class="dash-badge-pill">
                         <i class="ti ti-microphone"></i> KEYNOTES
-                    </span>
+</span>
                     <span class="dash-crumb-sep">/</span>
                     <span class="dash-crumb-text">Speakers Directory</span>
                 </div>
@@ -676,7 +676,7 @@
                     {{ site_config.speakers_page_title|safe|default:"Distinguished Keynotes <span class='gradient-text'>&amp; Academic Leaders</span>" }}
                     <span class="dash-live-badge">
                         <span class="dash-live-dot"></span> LIVE SESSIONS
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.speakers_page_subtitle|default:"Learn from global university chancellors, international education advisors, and government scholarship directors." }}
@@ -748,7 +748,7 @@
                     >
                     <button type="button" class="clear-btn" id="speakerClearBtn" onclick="clearSpeakerSearch()" title="Clear search" style="display: none;">
                         <i class="ti ti-x"></i>
-                    </button>
+</button>
 
                     <!-- Suggestions Dropdown -->
                     <div class="search-suggestions-dropdown" id="speakerSuggestionsBox" style="display: none;">
@@ -762,10 +762,10 @@
                 </div>
                 <button type="button" class="btn-apply-filters" id="speakerSearchBtn" onclick="filterSpeakers(document.getElementById('speakerSearchInput').value)">
                     <i class="ti ti-search"></i> Search
-                </button>
+</button>
                 <a href="{% url 'public_programme' %}" class="btn-map-companion" style="text-decoration: none;">
                     <i class="ti ti-calendar"></i> View Session Schedule
-                </a>
+</a>
             </div>
         </div>
     </div>
@@ -798,10 +798,10 @@
                 <div class="speaker-actions">
                     <a href="{% url 'public_programme' %}" class="btn-spk-primary">
                         <i class="ti ti-calendar"></i> View Sessions
-                    </a>
+</a>
                     <a href="{% url 'public_register' %}" class="btn-spk-secondary" title="Reserve seat">
                         <i class="ti ti-ticket"></i>
-                    </a>
+</a>
                 </div>
             </div>
         </div>
@@ -812,7 +812,7 @@
             <p style="color: #64748b; font-size: 13.5px; max-width: 480px; margin: 0 auto 16px auto;">The full list of keynote deans, chancellors, and advisors for the upcoming expo will be revealed shortly.</p>
             <a href="{% url 'public_register' %}" class="btn-apply-filters" style="text-decoration: none; display: inline-flex;">
                 Register for Live Alerts
-            </a>
+</a>
         </div>
         {% endfor %}
     </div>
@@ -834,7 +834,7 @@
         </div>
         <a href="mailto:{{ site_config.email_speakers|default:'connect@knovaexpo.com' }}?subject=Speaker%20Connection%20-%20KNOVA%202027" style="background: #ffffff; color: #091e42; font-weight: 800; font-size: 13.5px; padding: 12px 24px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
             Connect with Speakers Team <i class="ti ti-arrow-right"></i>
-        </a>
+</a>
     </div>
 </div>
 {% endif %}

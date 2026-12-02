@@ -18,13 +18,13 @@
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
     <a href="{% url 'dashboard_export_registrations' %}?format=excel" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#ecfdf5; border:1px solid #a7f3d0; color:#059669;">
       <i data-feather="file" style="width:14px; height:14px;"></i> Excel
-    </a>
+</a>
     <a href="{% url 'dashboard_export_registrations' %}?format=csv" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;">
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
-    </a>
+</a>
     <a href="{% url 'registration_create' %}" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(23, 104, 255, 0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add New Registration
-    </a>
+</a>
   </div>
 </div>
 
@@ -107,12 +107,12 @@
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
-    </button>
+</button>
 
     {% if role or event_id or start_date or end_date or sort_by != '-registered_at' %}
     <a href="{% url 'dashboard_registrations' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
-    </a>
+</a>
     {% endif %}
   </form>
 </div>
@@ -151,7 +151,7 @@
           <td style="padding: 12px 16px;">
             <span style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 12px; font-weight: 800; font-size: 12px;">
               {{ score }}% Match
-            </span>
+</span>
           </td>
         </tr>
         {% endfor %}
@@ -222,19 +222,19 @@
             {% if reg.role == 'Student' %}
               <span style="display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
                 <i data-feather="book-open" style="width: 11px; height: 11px;"></i> Student
-              </span>
+</span>
             {% elif reg.role == 'Parent' %}
               <span style="display: inline-flex; align-items: center; gap: 4px; background: #fdf2f8; color: #be185d; border: 1px solid #fbcfe8; padding: 3px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
                 <i data-feather="heart" style="width: 11px; height: 11px;"></i> Parent
-              </span>
+</span>
             {% elif reg.role == 'Exhibitor' %}
               <span style="display: inline-flex; align-items: center; gap: 4px; background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
                 <i data-feather="briefcase" style="width: 11px; height: 11px;"></i> Exhibitor
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 4px; background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; padding: 3px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
                 <i data-feather="user" style="width: 11px; height: 11px;"></i> {{ reg.role|default:"Visitor" }}
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -256,15 +256,15 @@
             {% if reg.status == 'Confirmed' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="check" style="width: 12px; height: 12px;"></i> Confirmed
-              </span>
+</span>
             {% elif reg.status == 'Pending' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="clock" style="width: 12px; height: 12px;"></i> Pending
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="x" style="width: 12px; height: 12px;"></i> Cancelled
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -275,7 +275,7 @@
               <!-- Delete Registration -->
               <a href="{% url 'registration_delete' reg.pk %}" title="Delete Registration" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-              </a>
+</a>
 
             </div>
           </td>
@@ -290,7 +290,7 @@
             <p style="font-size: 12.5px; color: #64748b; margin: 0 0 16px 0;">No attendee records match your selected filter criteria.</p>
             <a href="{% url 'dashboard_registrations' %}" style="display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">
               Reset Filters
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}

@@ -1580,7 +1580,7 @@
             <div style="display: flex; align-items: center; gap: 12px;">
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fef3c7; color: #b45309; font-size: 20px;">
                     <i class="ti ti-shield-lock"></i>
-                </span>
+</span>
                 <div>
                     <div style="font-weight: 700; color: #92400e; font-size: 0.95rem;">Private Preview — Pending Administrator Approval</div>
                     <div style="color: #b45309; font-size: 0.84rem; margin-top: 2px;">This institution is currently hidden from public visitors and students until approved by an administrator in the dashboard.</div>
@@ -1589,7 +1589,7 @@
             {% if request.user.is_superuser or request.user.is_staff %}
             <a href="{% url 'toggle_verification' 'university' university.id %}" style="display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #ffffff; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);">
                 <i class="ti ti-check"></i> Approve & Publish Now
-            </a>
+</a>
             {% endif %}
         </div>
         {% endif %}
@@ -1670,7 +1670,7 @@
 
                             {% endif %}
 
-                        </span>
+</span>
 
                         <!-- Institution Type -->
 
@@ -1678,7 +1678,7 @@
 
                             {{ university.profile.university_type|default:"Public University" }}
 
-                        </span>
+</span>
 
                         <!-- Founded Year -->
 
@@ -1688,7 +1688,7 @@
 
                             <i class="ti ti-calendar"></i> Est. {{ university.profile.established_year }}
 
-                        </span>
+</span>
 
                         {% endif %}
 
@@ -1700,7 +1700,7 @@
 
                             <i class="ti ti-certificate"></i> {{ university.profile.accreditation }}
 
-                        </span>
+</span>
 
                         {% endif %}
 
@@ -1711,7 +1711,7 @@
                         <a href="{{ university.profile.website }}" target="_blank" rel="noopener noreferrer" class="uni-website-link">
 
                             <i class="ti ti-world"></i> Official Website &nearr;
-                        </a>
+</a>
 
                         {% endif %}
 
@@ -1737,19 +1737,19 @@
 
                     <span id="shortlistText">{% if is_saved %}Saved in Shortlist{% else %}Save to Shortlist{% endif %}</span>
 
-                </button>
+</button>
 
                 <button type="button" class="btn-counseling-cta" onclick="openCounselingModal('{{ university.name|escapejs }}', '')">
 
                     <i class="ti ti-phone-call"></i> Enquire & Call Back
 
-                </button>
+</button>
 
                 <button type="button" class="btn-share-icon" onclick="shareUniversity()" title="Share profile link">
 
                     <i class="ti ti-share"></i>
 
-                </button>
+</button>
 
             </div>
 
@@ -2033,7 +2033,7 @@
 
                                     {{ course.degree_type }}
 
-                                </span>
+</span>
 
                                 {% if course.stream %}
 
@@ -2045,13 +2045,13 @@
 
                                     <i class="ti ti-device-laptop"></i> {{ course.mode }}
 
-                                </span>
+</span>
 
                                 <span style="margin-left:auto; font-size:11px; font-weight:700; color:#1768ff; display:inline-flex; align-items:center; gap:3px;">
 
                                     <i class="ti ti-info-circle"></i> View Details
 
-                                </span>
+</span>
 
                             </div>
 
@@ -2093,13 +2093,13 @@
 
                                       <i class="ti ti-sparkles" style="color: #059669;"></i> Scholarship Eligible
 
-                                  </span>
+</span>
 
                                   <span style="font-size: 10.5px; font-weight: 750; color: #047857; background: #d1fae5; padding: 2px 8px; border-radius: 10px;">
 
                                       ✓ Exam on File (Auto-Considered)
 
-                                  </span>
+</span>
 
                               </div>
 
@@ -2113,7 +2113,7 @@
 
                                           <i class="ti ti-sparkles" style="color: #2563eb;"></i> Scholarship Eligible &bull; Aid Available
 
-                                      </span>
+</span>
 
                                   </div>
 
@@ -2125,15 +2125,15 @@
 
                                       <button type="button" disabled style="color: #64748b; background: #cbd5e1; font-weight: 750; font-size: 11px; padding: 4px 9px; border-radius: 5px; border: none; cursor: not-allowed; opacity: 0.85; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;" title="Examinations must be taken by the student. Parents have view-only access.">
 
-                                          <i class="ti ti-lock" style="font-size: 11px;"></i> Take Exam &rarr;
-                                      </button>
+                                          <i class="ti ti-lock" style="font-size: 11px;"></i> Take Exam
+</button>
 
                                       {% else %}
 
                                       <a href="{% url 'dashboard_scholarship_exam_booking' %}" onclick="event.stopPropagation();" style="color: #ffffff; background: #1d4ed8; font-weight: 750; font-size: 11px; padding: 3px 8px; border-radius: 5px; text-decoration: none; white-space: nowrap;">
 
-                                          Take Exam &rarr;
-                                      </a>
+                                          Take Exam
+</a>
 
                                       {% endif %}
 
@@ -2161,8 +2161,8 @@
 
                             <button type="button" class="course-card-btn" onclick="bookCourse(event, {{ university.pk }}, '{{ course.name|escapejs }}', this)">
 
-                                <i class="ti ti-calendar-event"></i> Book Now &rarr;
-                            </button>
+                                <i class="ti ti-calendar-event"></i> Book Now
+</button>
 
                         </div>
 
@@ -2261,7 +2261,7 @@
 
                                 Apply for Aid
 
-                            </button>
+</button>
 
                         </div>
 
@@ -2480,7 +2480,7 @@
 
                         <i class="ti ti-phone-outgoing" style="color: #1768ff;"></i> {{ site_config.uni_detail_callback_btn|default:"Request Call Back" }}
 
-                    </button>
+</button>
 
                 </div>
 
@@ -2532,7 +2532,7 @@
 
                                 {% endif %}
 
-                            </span>
+</span>
 
                         </div>
 
@@ -2566,7 +2566,7 @@
 
                                 <a href="{{ university.profile.website }}" target="_blank" rel="noopener noreferrer" style="color: #1768ff; text-decoration: none;">Visit Portal &nearr;</a>
 
-                            </span>
+</span>
 
                         </div>
 
@@ -2674,8 +2674,8 @@
 
                 <button type="submit" class="btn-submit-booking" id="btnSubmitEnquiry">
 
-                    <i class="ti ti-phone-outgoing"></i> Request Call Back &rarr;
-                </button>
+                    <i class="ti ti-phone-outgoing"></i> Request Call Back
+</button>
 
                 <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 8px 0 0 0;">
 
@@ -2801,15 +2801,15 @@
 
                     <button type="button" disabled style="background: #94a3b8; color: #ffffff; padding: 5px 12px; border-radius: 6px; border: none; font-weight: 700; white-space: nowrap; cursor: not-allowed; opacity: 0.85; display: inline-flex; align-items: center; gap: 4px;" title="Examinations must be taken by the student. Parents have view-only access.">
 
-                        <i class="ti ti-lock" style="font-size: 12px;"></i> Take Exam &rarr;
-                    </button>
+                        <i class="ti ti-lock" style="font-size: 12px;"></i> Take Exam
+</button>
 
                     {% else %}
 
                     <a href="{% url 'dashboard_scholarship_exam_booking' %}" target="_blank" style="background: #1d4ed8; color: #ffffff; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; white-space: nowrap;">
 
-                        Take Exam &rarr;
-                    </a>
+                        Take Exam
+</a>
 
                     {% endif %}
 
@@ -2839,12 +2839,12 @@
 
                 Close
 
-            </button>
+</button>
 
             <button type="button" id="modalBtnBookNow" class="btn btn-primary" onclick="bookCourseFromModal(this)" style="padding: 10px 22px; border-radius: 8px; background: #1768ff; color: #ffffff; font-weight: 750; font-size: 13px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
 
-                <i class="ti ti-calendar-event"></i> Book Now &rarr;
-            </button>
+                <i class="ti ti-calendar-event"></i> Book Now
+</button>
 
         </div>
 
@@ -2975,7 +2975,7 @@
             closeCounselingModal();
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="ti ti-phone-outgoing"></i> Request Call Back &rarr;';
+                submitBtn.innerHTML = '<i class="ti ti-phone-outgoing"></i> Request Call Back';
             }
 
             showToast(data.message || 'Enquiry received! An admissions advisor will call you back shortly.');
@@ -2983,7 +2983,7 @@
             closeCounselingModal();
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="ti ti-phone-outgoing"></i> Request Call Back &rarr;';
+                submitBtn.innerHTML = '<i class="ti ti-phone-outgoing"></i> Request Call Back';
             }
 
             showToast('Enquiry received! An admissions advisor will call you back shortly.');
@@ -3127,7 +3127,7 @@
             btn.style.background = '#1768ff';
             btn.style.borderColor = '#1768ff';
             btn.style.color = '#ffffff';
-            btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Now &rarr;';
+            btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Now';
         }
 
         var modal = document.getElementById('courseDetailsModal');
@@ -3276,7 +3276,7 @@
 
       Scholarship Opportunity
 
-    </span>
+</span>
 
     <h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 800; color: #0a1936;" id="schPromptCourseTitle">Course Booked Successfully!</h3>
 
@@ -3294,14 +3294,14 @@
 
         <i data-feather="lock" style="width: 16px; height: 16px;"></i> Student Examination &bull; View Only
 
-      </button>
+</button>
 
       {% else %}
 
       <a href="{% url 'dashboard_scholarship_exam_booking' %}" id="btnTakeSchExam" class="btn btn-primary" style="background: #1768ff; color: #ffffff; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(23,104,255,0.3);">
 
-        <i data-feather="edit-3" style="width: 16px; height: 16px;"></i> Take Common Scholarship Exam &rarr;
-      </a>
+        <i data-feather="edit-3" style="width: 16px; height: 16px;"></i> Take Common Scholarship Exam
+</a>
 
       {% endif %}
 
@@ -3309,7 +3309,7 @@
 
         I'll Take the Exam Later &bull; Continue
 
-      </button>
+</button>
 
     </div>
 

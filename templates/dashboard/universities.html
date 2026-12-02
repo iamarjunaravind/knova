@@ -87,13 +87,13 @@
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
     <a href="{% url 'public_universities' %}" target="_blank" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;">
       <i data-feather="external-link" style="width:14px; height:14px;"></i> View Public Page
-    </a>
+</a>
     <a href="{% url 'dashboard_cms' %}?tab=sections" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#f8fafc; border:1px solid #cbd5e1; color:#334155;">
       <i data-feather="sliders" style="width:14px; height:14px;"></i> Hero Section Controls
-    </a>
+</a>
     <button type="button" onclick="openAddModal({{ next_available_slot }})" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; cursor:pointer; box-shadow:0 2px 6px rgba(23, 104, 255, 0.25);">
       <i data-feather="plus-circle" style="width:15px; height:15px;"></i> Add Exhibitor Card
-    </button>
+</button>
   </div>
 </div>
 
@@ -102,10 +102,10 @@
   <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
     <a href="{% url 'dashboard_universities' %}?view=cards" class="tab-pill {% if view_mode != 'all' %}active{% else %}inactive{% endif %}">
       <i data-feather="layout" style="width: 14px; height: 14px;"></i> Active Hero Exhibitor Cards ({{ filled_count }} / 15 Displayed)
-    </a>
+</a>
     <a href="{% url 'dashboard_universities' %}?view=all" class="tab-pill {% if view_mode == 'all' %}active{% else %}inactive{% endif %}">
       <i data-feather="database" style="width: 14px; height: 14px;"></i> All Catalog Exhibitors &amp; Universities ({{ total_count }})
-    </a>
+</a>
   </div>
 
   <div style="display: flex; align-items: center; gap: 8px;">
@@ -113,12 +113,12 @@
       <span style="font-size: 12px; font-weight: 750; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 5px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px;">
         <span style="width: 7px; height: 7px; border-radius: 50%; background: #f59e0b;"></span>
         {{ open_count }} Open Slot{{ open_count|pluralize }} Available
-      </span>
+</span>
     {% elif view_mode != 'all' %}
       <span style="font-size: 12px; font-weight: 750; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px;">
         <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
         All 15 Exhibitor Cards Active
-      </span>
+</span>
     {% endif %}
   </div>
 </div>
@@ -146,7 +146,7 @@
   </div>
   <button type="button" onclick="openAddModal({{ next_available_slot }})" style="background: #b45309; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 4px rgba(180, 83, 9, 0.25);">
     <i data-feather="plus" style="width: 13px; height: 13px;"></i> Fill Slot #{{ next_available_slot }}
-  </button>
+</button>
 </div>
 {% endif %}
 
@@ -166,10 +166,10 @@
     <div style="display: inline-flex; align-items: center; gap: 8px;">
       <a href="{% url 'public_universities' %}" target="_blank" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 750; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
         <i data-feather="eye" style="width: 13px; height: 13px; color: #1768ff;"></i> View on Public Page
-      </a>
+</a>
       <button type="button" onclick="openAddModal({{ next_available_slot }})" style="background: #eff6ff; color: #1768ff; border: 1.5px solid #bfdbfe; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
         <i data-feather="plus" style="width: 13px; height: 13px;"></i> Add Exhibitor Card
-      </button>
+</button>
     </div>
   </div>
 
@@ -210,15 +210,15 @@
                   {% if item.slot <= 3 %}
                     <span style="display: inline-flex; align-items: center; gap: 5px; background: #eff6ff; color: #1d4ed8; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid #bfdbfe;">
                       <i data-feather="layout" style="width: 12px; height: 12px;"></i> #{{ item.slot }} &bull; Left Card
-                    </span>
+</span>
                   {% elif item.slot <= 6 %}
                     <span style="display: inline-flex; align-items: center; gap: 5px; background: #faf5ff; color: #7e22ce; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid #e9d5ff;">
                       <i data-feather="layout" style="width: 12px; height: 12px;"></i> #{{ item.slot }} &bull; Right Card
-                    </span>
+</span>
                   {% else %}
                     <span style="display: inline-flex; align-items: center; gap: 5px; background: #f0fdf4; color: #15803d; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid #bbf7d0;">
                       <i data-feather="compass" style="width: 12px; height: 12px;"></i> #{{ item.slot }} &bull; Orbit Arena
-                    </span>
+</span>
                   {% endif %}
                 </div>
               </td>
@@ -236,7 +236,7 @@
                   <div>
                     <a href="{% url 'university_detail' item.university.slug %}" target="_blank" style="font-weight: 800; color: #0f172a; text-decoration: none; font-size: 13.5px; line-height: 1.3;">
                       {{ item.university.name }}
-                    </a>
+</a>
                     <div style="font-size: 11px; color: #64748b; margin-top: 2px; display: flex; gap: 8px;">
                       <span>slug: {{ item.university.slug }}</span>
                       <span>&bull;</span>
@@ -260,11 +260,11 @@
                     <div style="display: inline-flex; align-items: center; gap: 6px;">
                       <span style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                         <i data-feather="box" style="width: 12px; height: 12px; color: #4f46e5;"></i> {{ b.booth_number }}
-                      </span>
+</span>
                       <button type="button" onclick="openUniBoothModal('{{ item.university.pk }}', '{{ item.university.name|escapejs }}', '{{ b.booth_number|escapejs }}', '{{ b.hall|escapejs }}')" 
                               style="background: #ffffff; border: 1px solid #cbd5e1; color: #64748b; cursor: pointer; padding: 2px 6px; border-radius: 4px; display: inline-flex; align-items: center;" title="Change Booth">
                         <i data-feather="edit" style="width: 11px; height: 11px;"></i>
-                      </button>
+</button>
                     </div>
                     <div style="font-size: 10.5px; color: #64748b; font-weight: 500;">
                       <i data-feather="map-pin" style="width: 10px; height: 10px; vertical-align: middle; color: #94a3b8;"></i> {{ b.hall|default:"Main Expo Hall" }}
@@ -275,11 +275,11 @@
                   <div style="display: inline-flex; align-items: center; gap: 6px;">
                     <span style="background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
                       Not Allocated
-                    </span>
+</span>
                     <button type="button" onclick="openUniBoothModal('{{ item.university.pk }}', '{{ item.university.name|escapejs }}', '', 'Hall 1 - Global Pavilion')"
                             style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;">
                       <i data-feather="plus" style="width: 10px; height: 10px;"></i> Allocate
-                    </button>
+</button>
                   </div>
                 {% endif %}
               </td>
@@ -290,12 +290,12 @@
                 <span style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                   <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span>
                   Active on Hero
-                </span>
+</span>
                 {% else %}
                 <span style="display: inline-flex; align-items: center; gap: 6px; background: #fffbeb; color: #d97706; border: 1px solid #fde68a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                   <span style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b;"></span>
                   Pending Verification
-                </span>
+</span>
                 {% endif %}
               </td>
 
@@ -306,7 +306,7 @@
                   <!-- View Public Page Button -->
                   <a href="{% url 'university_detail' item.university.slug %}" target="_blank" title="View Public Page for {{ item.university.name }}" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" onmouseover="this.style.background='#dbeafe';" onmouseout="this.style.background='#eff6ff';">
                     <i data-feather="external-link" style="width: 12px; height: 12px;"></i> View Public Page
-                  </a>
+</a>
 
                   <!-- Slot Change Quick Dropdown Form -->
                   <form action="{% url 'university_change_slot' item.university.pk %}" method="post" style="margin: 0; display: inline-flex; align-items: center;">
@@ -325,20 +325,20 @@
                   <!-- Edit University / Exhibitor -->
                   <a href="{% url 'university_update' item.university.pk %}" title="Edit Profile" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
                     <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-                  </a>
+</a>
 
                   <!-- Remove from Hero Cards, Booths, and Exhibitor directory -->
                   <form action="{% url 'university_remove_hero' item.university.pk %}" method="post" onsubmit="return confirm('Remove {{ item.university.name }} from Hero Cards, Booths, and Exhibitor directory? This will free Slot #{{ item.slot }} and unassign any allocated booth.');" style="margin: 0; display: inline;">
                     {% csrf_token %}
                     <button type="submit" title="Remove from Hero Cards" style="background: #ffffff; border: 1px solid #fed7aa; color: #c2410c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                       <i data-feather="eye-off" style="width: 12px; height: 12px;"></i> Remove
-                    </button>
+</button>
                   </form>
 
                   <!-- Delete Completely -->
                   <a href="{% url 'university_delete' item.university.pk %}" title="Permanently Delete" style="background: #ffffff; border: 1px solid #fecaca; color: #dc2626; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;" onmouseover="this.style.background='#fef2f2';" onmouseout="this.style.background='#ffffff';">
                     <i data-feather="trash-2" style="width: 12px; height: 12px;"></i>
-                  </a>
+</a>
 
                 </div>
               </td>
@@ -351,7 +351,7 @@
               <td style="padding: 16px 18px; vertical-align: middle; border-bottom: 1px dashed #cbd5e1;">
                 <span style="display: inline-flex; align-items: center; gap: 5px; background: #fef3c7; color: #92400e; padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px dashed #f59e0b;">
                   <i data-feather="alert-circle" style="width: 12px; height: 12px;"></i> #{{ item.slot }} &bull; Open Slot
-                </span>
+</span>
               </td>
 
               <!-- Placeholder Info -->
@@ -380,21 +380,21 @@
               <td style="padding: 16px 16px; vertical-align: middle; border-bottom: 1px dashed #cbd5e1; color: #94a3b8; font-size: 11.5px;">
                 <span style="background: #f8fafc; color: #94a3b8; border: 1px dashed #cbd5e1; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
                   Awaiting Placement
-                </span>
+</span>
               </td>
 
               <!-- Status badge -->
               <td style="padding: 16px 16px; vertical-align: middle; border-bottom: 1px dashed #cbd5e1;">
                 <span style="display: inline-flex; align-items: center; gap: 4px; background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">
                   Open Slot
-                </span>
+</span>
               </td>
 
               <!-- Action: Fill Slot -->
               <td style="padding: 16px 20px; vertical-align: middle; border-bottom: 1px dashed #cbd5e1; text-align: right;">
                 <button type="button" onclick="openAddModal({{ item.slot }})" style="background: #1768ff; color: #ffffff; border: none; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25);">
                   <i data-feather="plus" style="width: 13px; height: 13px;"></i> Add to Slot #{{ item.slot }}
-                </button>
+</button>
               </td>
 
             </tr>
@@ -412,10 +412,10 @@
     <div style="display: flex; gap: 14px; align-items: center;">
       <a href="{% url 'public_universities' %}" target="_blank" style="font-size: 12px; color: #1768ff; text-decoration: none; font-weight: 750; display: inline-flex; align-items: center; gap: 4px;">
         <i data-feather="external-link" style="width: 12px; height: 12px;"></i> View Public Directory
-      </a>
+</a>
       <a href="{% url 'dashboard_universities' %}?view=all" style="font-size: 12px; color: #475569; text-decoration: none; font-weight: 750;">
-        Browse All Catalog Institutions ({{ total_count }}) &rarr;
-      </a>
+        Browse All Catalog Institutions ({{ total_count }})
+</a>
     </div>
   </div>
 
@@ -455,12 +455,12 @@
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
-    </button>
+</button>
 
     {% if query or country_filter or status_filter %}
     <a href="{% url 'dashboard_universities' %}?view=all" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
-    </a>
+</a>
     {% endif %}
   </form>
 </div>
@@ -520,7 +520,7 @@
               <div>
                 <a href="{% url 'university_detail' uni.slug %}" target="_blank" style="font-weight: 800; color: #0f172a; text-decoration: none; font-size: 13.5px; line-height: 1.3;">
                   {{ uni.name }}
-                </a>
+</a>
                 <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">slug: {{ uni.slug }}</div>
               </div>
             </div>
@@ -539,11 +539,11 @@
                 <div style="display: inline-flex; align-items: center; gap: 6px;">
                   <span style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
                     <i data-feather="box" style="width: 12px; height: 12px; color: #4f46e5;"></i> {{ b.booth_number }}
-                  </span>
+</span>
                   <button type="button" onclick="openUniBoothModal('{{ uni.pk }}', '{{ uni.name|escapejs }}', '{{ b.booth_number|escapejs }}', '{{ b.hall|escapejs }}')" 
                           style="background: #ffffff; border: 1px solid #cbd5e1; color: #64748b; cursor: pointer; padding: 2px 6px; border-radius: 4px; display: inline-flex; align-items: center;" title="Change Booth">
                     <i data-feather="edit" style="width: 11px; height: 11px;"></i>
-                  </button>
+</button>
                 </div>
                 <div style="font-size: 10.5px; color: #64748b; font-weight: 500;">
                   <i data-feather="map-pin" style="width: 10px; height: 10px; vertical-align: middle; color: #94a3b8;"></i> {{ b.hall|default:"Main Expo Hall" }}
@@ -554,11 +554,11 @@
               <div style="display: inline-flex; align-items: center; gap: 6px;">
                 <span style="background: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-weight: 600; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
                   Not Allocated
-                </span>
+</span>
                 <button type="button" onclick="openUniBoothModal('{{ uni.pk }}', '{{ uni.name|escapejs }}', '', 'Hall 1 - Global Pavilion')"
                         style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 3px;">
                   <i data-feather="plus" style="width: 10px; height: 10px;"></i> Allocate
-                </button>
+</button>
               </div>
             {% endif %}
           </td>
@@ -567,11 +567,11 @@
             {% if uni.hero_priority >= 1 and uni.hero_priority <= 15 and uni.is_approved %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800; border: 1px solid #bfdbfe;">
                 <i data-feather="layout" style="width: 12px; height: 12px;"></i> #{{ uni.hero_priority }} Active Card
-              </span>
+</span>
             {% else %}
               <button type="button" onclick="openAddModalWithUni({{ uni.pk }}, '{{ uni.name|escapejs }}', {{ next_available_slot }})" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                 <i data-feather="plus" style="width: 11px; height: 11px; color: #1768ff;"></i> Place on Hero
-              </button>
+</button>
             {% endif %}
           </td>
 
@@ -579,11 +579,11 @@
             {% if uni.is_approved %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="check" style="width: 12px; height: 12px;"></i> Published
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700;">
                 <i data-feather="clock" style="width: 12px; height: 12px;"></i> Draft
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -591,13 +591,13 @@
             <div style="display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap;">
               <a href="{% url 'university_detail' uni.slug %}" target="_blank" title="View Public Page" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                 <i data-feather="external-link" style="width: 12px; height: 12px;"></i> Public
-              </a>
+</a>
               <a href="{% url 'university_update' uni.pk %}" title="Edit Profile" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                 <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
+</a>
               <a href="{% url 'university_delete' uni.pk %}" title="Delete" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i>
-              </a>
+</a>
             </div>
           </td>
         </tr>
@@ -608,7 +608,7 @@
             <p style="font-size: 12.5px; color: #64748b; margin: 0 0 16px 0;">No records matched your search query.</p>
             <a href="{% url 'dashboard_universities' %}?view=all" style="display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">
               Reset Filters
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}
@@ -647,7 +647,7 @@
     <!-- Modal Close Button -->
     <button type="button" onclick="closeAddModal()" style="position: absolute; top: 20px; right: 20px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748b;">
       <i data-feather="x" style="width: 16px; height: 16px;"></i>
-    </button>
+</button>
 
     <!-- Modal Header -->
     <div style="margin-bottom: 20px;">
@@ -664,10 +664,10 @@
     <div style="display: flex; gap: 8px; margin-bottom: 22px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px;">
       <button type="button" id="tabBtnExisting" onclick="switchModalTab('existing')" style="padding: 8px 14px; font-size: 12.5px; font-weight: 750; border-radius: 8px; border: none; cursor: pointer; background: #1768ff; color: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
         <i data-feather="database" style="width: 13px; height: 13px;"></i> Select from Catalog
-      </button>
+</button>
       <button type="button" id="tabBtnNew" onclick="switchModalTab('new')" style="padding: 8px 14px; font-size: 12.5px; font-weight: 750; border-radius: 8px; border: 1.5px solid #e2e8f0; cursor: pointer; background: #ffffff; color: #475569; display: inline-flex; align-items: center; gap: 6px;">
         <i data-feather="plus" style="width: 13px; height: 13px;"></i> Create Brand New
-      </button>
+</button>
     </div>
 
     <!-- FORM 1: SELECT EXISTING FROM CATALOG -->
@@ -714,7 +714,7 @@
           </select>
           <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #64748b; margin-top: 5px;">
             <span id="modalCatalogCount"><strong>{{ catalog_pool|length }}</strong> institutions in directory. Click or double-click to select.</span>
-            <span style="color: #1768ff; font-weight: 700; cursor: pointer;" onclick="switchModalTab('new')">+ Full Details Create &rarr;</span>
+            <span style="color: #1768ff; font-weight: 700; cursor: pointer;" onclick="switchModalTab('new')">+ Full Details Create</span>
           </div>
         </div>
 
@@ -740,10 +740,10 @@
         <div style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
           <button type="button" onclick="closeAddModal()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
             Cancel
-          </button>
+</button>
           <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 750; cursor: pointer; box-shadow: 0 2px 6px rgba(23,104,255,0.25);">
-            Add to Hero Cards &rarr;
-          </button>
+            Add to Hero Cards
+</button>
         </div>
       </form>
     </div>
@@ -848,10 +848,10 @@
         <div style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
           <button type="button" onclick="closeAddModal()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
             Cancel
-          </button>
+</button>
           <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 750; cursor: pointer; box-shadow: 0 2px 6px rgba(23,104,255,0.25);">
-            Create &amp; Place on Hero &rarr;
-          </button>
+            Create &amp; Place on Hero
+</button>
         </div>
       </form>
     </div>
@@ -866,7 +866,7 @@
   <div class="uni-modal-card" style="max-width: 480px;">
     <button type="button" onclick="closeUniBoothModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748b;">
       <i data-feather="x" style="width: 16px; height: 16px;"></i>
-    </button>
+</button>
     <div style="margin-bottom: 18px;">
       <h3 style="font-size: 18px; font-weight: 850; color: #0f172a; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px;">
         <i data-feather="box" style="color: #4f46e5; width: 20px; height: 20px;"></i>
@@ -903,10 +903,10 @@
       <div style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
         <button type="button" onclick="closeUniBoothModal()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
           Cancel
-        </button>
+</button>
         <button type="submit" style="background: #4f46e5; color: #ffffff; border: none; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 750; cursor: pointer; box-shadow: 0 2px 6px rgba(79,70,229,0.25);">
-          Save Booth Assignment &rarr;
-        </button>
+          Save Booth Assignment
+</button>
       </div>
     </form>
   </div>

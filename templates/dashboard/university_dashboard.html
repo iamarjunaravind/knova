@@ -79,7 +79,7 @@
         <button type="button" onclick="document.getElementById('editCourseModal').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn btn-primary" style="background:#1768ff; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(23,104,255,0.25);">
           Save Changes
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -170,7 +170,7 @@
         <button type="button" onclick="document.getElementById('editScholarshipModal').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn" style="background:#f59e0b; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.25);">
           Save Changes
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -241,11 +241,11 @@ function openEditScholarshipModal(btn) {
           {% if university.is_approved %}
             <span style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981;"></span> Hero Active (Priority: {{ university.hero_priority }})
-            </span>
+</span>
           {% else %}
             <span style="display: inline-flex; align-items: center; gap: 5px; background: #f1f5f9; color: #64748b; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: #94a3b8;"></span> Unlisted / Hidden
-            </span>
+</span>
           {% endif %}
         </div>
         
@@ -254,7 +254,7 @@ function openEditScholarshipModal(btn) {
           {% if profile.website %}
             <a href="{{ profile.website }}" target="_blank" style="color: #1768ff; text-decoration: none; font-weight: 600;">
               <i data-feather="globe" style="width: 14px; height: 14px; vertical-align: -2px;"></i> {{ profile.website }}
-            </a>
+</a>
           {% endif %}
           <span><i data-feather="calendar" style="width: 14px; height: 14px; vertical-align: -2px;"></i> Reg: {{ university.registration_date|date:"M d, Y" }}</span>
         </div>
@@ -265,16 +265,16 @@ function openEditScholarshipModal(btn) {
     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
       <a href="{% url 'university_detail' university.slug %}" target="_blank" class="btn" style="background: #f1f5f9; color: #0a1936; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
         <i data-feather="external-link" style="width: 15px; height: 15px;"></i> View Public Page
-      </a>
+</a>
       
       <a href="{% url 'university_update' university.pk %}" class="btn btn-primary" style="background: #1768ff; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 9px 18px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
         <i data-feather="edit-2" style="width: 15px; height: 15px;"></i> Edit Profile
-      </a>
+</a>
 
       {% if role == 'admin' %}
         <a href="{% url 'dashboard_universities' %}" class="btn" style="background: #fff; border: 1px solid #cbd5e1; color: #64748b; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 9px 14px; text-decoration: none;">
-          &larr; Back to Directory
-        </a>
+ Back to Directory
+</a>
       {% endif %}
     </div>
   </div>
@@ -332,7 +332,7 @@ function openEditScholarshipModal(btn) {
         </div>
         <button onclick="document.getElementById('addCourseModal').style.display='flex'" class="btn btn-primary" style="background: #1768ff; font-size: 13px; padding: 8px 16px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
           <i data-feather="plus" style="width: 15px; height: 15px;"></i> Add Program
-        </button>
+</button>
       </div>
 
       <div style="overflow-x: auto;">
@@ -376,13 +376,13 @@ function openEditScholarshipModal(btn) {
                           data-scholarship="{% if course.scholarship_available %}true{% else %}false{% endif %}"
                           style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                     <i data-feather="edit-2" style="width: 13px; height: 13px;"></i> Edit
-                  </button>
+</button>
                   <form action="{% url 'university_course_delete' course.pk %}" method="POST" onsubmit="return confirm('Remove course {{ course.name|escapejs }}?');" style="display: inline; margin: 0;">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.path }}">
                     <button type="submit" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" title="Delete Course">
                       <i data-feather="trash-2" style="width: 13px; height: 13px;"></i> Delete
-                    </button>
+</button>
                   </form>
                 </div>
               </td>
@@ -410,7 +410,7 @@ function openEditScholarshipModal(btn) {
         </div>
         <button onclick="document.getElementById('addScholarshipModal').style.display='flex'" class="btn" style="background: #f59e0b; color: #fff; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(245,158,11,0.25);">
           <i data-feather="plus" style="width: 15px; height: 15px;"></i> Add Scholarship
-        </button>
+</button>
       </div>
 
       <div style="overflow-x: auto;">
@@ -432,7 +432,7 @@ function openEditScholarshipModal(btn) {
                 <div style="margin-top: 4px;">
                   <span style="background: #fef3c7; color: #b45309; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">
                     {{ sch.get_coverage_type_display|default:sch.coverage_type }}
-                  </span>
+</span>
                   {% if sch.category %}
                   <span style="font-size: 11.5px; color: #64748b; margin-left: 6px;">{{ sch.category }}</span>
                   {% endif %}
@@ -465,13 +465,13 @@ function openEditScholarshipModal(btn) {
                           data-description="{{ sch.description }}"
                           style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
                     <i data-feather="edit-2" style="width: 13px; height: 13px;"></i> Edit
-                  </button>
+</button>
                   <form action="{% url 'university_scholarship_delete' sch.pk %}" method="POST" onsubmit="return confirm('Remove scholarship {{ sch.name|escapejs }}?');" style="display: inline; margin: 0;">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.path }}">
                     <button type="submit" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" title="Delete Scholarship">
                       <i data-feather="trash-2" style="width: 13px; height: 13px;"></i> Delete
-                    </button>
+</button>
                   </form>
                 </div>
               </td>
@@ -499,7 +499,7 @@ function openEditScholarshipModal(btn) {
         </div>
         <span style="font-size: 12px; font-weight: 700; background: #eff6ff; color: #1768ff; padding: 4px 10px; border-radius: 20px;">
           {{ applications.count }} Leads
-        </span>
+</span>
       </div>
 
       <div style="overflow-x: auto;">
@@ -529,7 +529,7 @@ function openEditScholarshipModal(btn) {
                   {% elif app.status == 'Applied' %}background:#fef3c7; color:#d97706;
                   {% else %}background:#f1f5f9; color:#64748b;{% endif %}">
                   {{ app.status }}
-                </span>
+</span>
               </td>
               <td style="padding: 14px; font-size: 12px; color: #64748b; text-align: right;">
                 {{ app.applied_at|date:"M d, Y" }}
@@ -562,7 +562,7 @@ function openEditScholarshipModal(btn) {
         </h3>
         <span style="background: #eff6ff; color: #1768ff; border: 1px solid #bfdbfe; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 12px;">
           Challenge 1
-        </span>
+</span>
       </div>
 
       <p style="margin: 0 0 14px 0; font-size: 12px; color: #64748b; line-height: 1.45;">
@@ -572,10 +572,10 @@ function openEditScholarshipModal(btn) {
       <div style="display: flex; gap: 8px; margin-bottom: 12px;">
         <a href="{% url 'university_booth_scanner' %}" class="btn btn-primary" style="flex: 1; background: #1768ff; color: #fff; font-size: 12px; font-weight: 750; padding: 8px 10px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 10px rgba(23,104,255,0.2);">
           <i data-feather="camera" style="width: 14px; height: 14px;"></i> Open Camera Scanner
-        </a>
+</a>
         <a href="{% url 'university_attended_students' %}" class="btn" style="flex: 1; background: #f0fdf4; color: #15803d; border: 1.2px solid #bbf7d0; font-size: 12px; font-weight: 750; padding: 8px 10px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;">
           <i data-feather="user-check" style="width: 14px; height: 14px;"></i> Attended Roster
-        </a>
+</a>
       </div>
 
       <form id="boothCheckinForm" action="{% url 'university_booth_checkin' university.pk %}" method="POST" onsubmit="handleBoothCheckin(event)" style="display: flex; flex-direction: column; gap: 10px;">
@@ -592,7 +592,7 @@ function openEditScholarshipModal(btn) {
               onfocus="this.style.borderColor='#1768ff'" onblur="this.style.borderColor='#cbd5e1'">
             <button type="submit" id="btnCheckinSubmit" class="btn" style="background: #1768ff; color: #fff; font-weight: 700; font-size: 12.5px; padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;">
               <i data-feather="check" style="width: 15px; height: 15px;"></i> Check-In
-            </button>
+</button>
           </div>
           <datalist id="studentAttendeeList">
             {% for s in recent_students %}
@@ -609,7 +609,7 @@ function openEditScholarshipModal(btn) {
               <button type="button" onclick="document.getElementById('checkinStudentId').value='{{ s.registration_id|default:s.email }}'; document.getElementById('boothCheckinForm').requestSubmit();"
                 style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; cursor: pointer;">
                 + {{ s.full_name }}
-              </button>
+</button>
             {% endfor %}
           </div>
         </div>
@@ -688,8 +688,8 @@ function openEditScholarshipModal(btn) {
 
         <div style="margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--card-border);">
           <a href="{% url 'university_update' university.pk %}" style="color: #1768ff; font-weight: 700; text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;">
-            Full Profile Settings &rarr;
-          </a>
+            Full Profile Settings
+</a>
         </div>
       </div>
     </div>

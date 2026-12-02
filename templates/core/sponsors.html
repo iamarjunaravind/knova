@@ -851,7 +851,7 @@
                 <div class="dash-breadcrumb-bar">
                     <span class="dash-badge-pill">
                         <i class="ti ti-heart-handshake"></i> ALLIANCES
-                    </span>
+</span>
                     <span class="dash-crumb-sep">/</span>
                     <span class="dash-crumb-text">Strategic Sponsors</span>
                 </div>
@@ -859,7 +859,7 @@
                     {{ site_config.sponsors_page_title|safe|default:"Official Sponsors <span class='gradient-text'>&amp; Visionary Partners</span>" }}
                     <span class="dash-live-badge">
                         <span class="dash-live-dot"></span> GCC 2026/27
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.sponsors_page_subtitle|default:"Leading regional conglomerates, aviation pioneers, financial institutions, and tech giants empowering global youth education." }}
@@ -932,7 +932,7 @@
                     >
                     <button type="button" class="clear-btn" id="sponsorClearBtn" onclick="clearSponsorSearch()" title="Clear search" style="display: none;">
                         <i class="ti ti-x"></i>
-                    </button>
+</button>
 
                     <!-- Suggestions Dropdown -->
                     <div class="search-suggestions-dropdown" id="sponsorSuggestionsBox" style="display: none;">
@@ -946,10 +946,10 @@
                 </div>
                 <button type="button" class="btn-apply-filters" id="sponsorSearchBtn" onclick="filterSponsorsLive(document.getElementById('sponsorSearchInput').value)">
                     <i class="ti ti-search"></i> Search
-                </button>
+</button>
                 <a href="mailto:{{ site_config.email_partners|default:'partners@knovaexpo.com' }}?subject=Partnership%20Inquiry%20-%20KNOVA%202027" class="btn-map-companion" style="text-decoration: none;">
                     <i class="ti ti-mail"></i> Partner With Us
-                </a>
+</a>
             </div>
 
             <!-- Tier Chips -->
@@ -957,25 +957,25 @@
                 <div class="tier-chips-list">
                     <span style="font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px;">
                         <i class="ti ti-filter"></i> Tier:
-                    </span>
+</span>
                     <button type="button" class="tier-chip-btn active" onclick="filterTier('all', this)">
                         All Partners
-                    </button>
+</button>
                     <button type="button" class="tier-chip-btn" onclick="filterTier('platinum', this)">
                         🏆 Headline &amp; Platinum
-                    </button>
+</button>
                     <button type="button" class="tier-chip-btn" onclick="filterTier('gold', this)">
                         🥇 Gold Partners
-                    </button>
+</button>
                     <button type="button" class="tier-chip-btn" onclick="filterTier('silver', this)">
                         🥈 Silver &amp; Media
-                    </button>
+</button>
                 </div>
 
                 <div>
                     <a href="{% static 'assets/KNOVA_2027_FLOORPLAN.pdf' %}" target="_blank" class="tier-chip-btn" style="background: #eff6ff; color: #1768ff; font-weight: 700;">
                         <i class="ti ti-download"></i> Partnership Deck (PDF)
-                    </a>
+</a>
                 </div>
             </div>
         </div>
@@ -1010,7 +1010,7 @@
                             {% if sponsor.name == 'Lumentra Ventures' %}Headline Presenting Partner
                             {% elif sponsor.name == 'Global Education Bank' %}Official Student Finance Partner
                             {% else %}{{ sponsor.profile|default:sponsor.category|default:"Platinum Partner" }}{% endif %}
-                        </span>
+</span>
                     </div>
                 </div>
                 <p class="sp-desc-text">
@@ -1031,7 +1031,7 @@
                     <a href="{% if sponsor.website %}{{ sponsor.website }}{% else %}{% url 'public_register' %}?role=Sponsor{% endif %}" target="_blank" class="btn-sp-action">
                         {% if sponsor.name == 'Lumentra Ventures' or sponsor.name == 'Global Education Bank' %}Partner Profile <i class="ti ti-arrow-up-right"></i>
                         {% else %}Visit Partner <i class="ti ti-external-link"></i>{% endif %}
-                    </a>
+</a>
                 </div>
             </div>
             {% endfor %}
@@ -1052,7 +1052,7 @@
                 <div class="sp-actions-row">
                     <a href="{% url 'public_register' %}?role=Sponsor" class="btn-sp-action">
                         Partner Profile <i class="ti ti-arrow-up-right"></i>
-                    </a>
+</a>
                 </div>
             </div>
 
@@ -1071,7 +1071,7 @@
                 <div class="sp-actions-row">
                     <a href="{% url 'public_register' %}?role=Sponsor" class="btn-sp-action">
                         Partner Profile <i class="ti ti-arrow-up-right"></i>
-                    </a>
+</a>
                 </div>
             </div>
         {% endif %}
@@ -1107,7 +1107,7 @@
                             {% if sponsor.name == 'Emirates Global Airways' %}Aviation &amp; Travel Partner
                             {% elif sponsor.name == 'Microsoft for Education' %}Technology &amp; AI Partner
                             {% else %}{{ sponsor.profile|default:sponsor.category|default:"Gold Strategic Partner" }}{% endif %}
-                        </span>
+</span>
                     </div>
                 </div>
                 <p class="sp-desc-text">
@@ -1129,7 +1129,7 @@
                         {% if sponsor.name == 'Emirates Global Airways' %}Travel Perks <i class="ti ti-arrow-up-right"></i>
                         {% elif sponsor.name == 'Microsoft for Education' %}Learn More <i class="ti ti-arrow-up-right"></i>
                         {% else %}Visit Partner <i class="ti ti-external-link"></i>{% endif %}
-                    </a>
+</a>
                 </div>
             </div>
             {% endfor %}
@@ -1150,7 +1150,7 @@
                 <div class="sp-actions-row">
                     <a href="{% url 'public_register' %}?role=Sponsor" class="btn-sp-action">
                         Travel Perks <i class="ti ti-arrow-up-right"></i>
-                    </a>
+</a>
                 </div>
             </div>
 
@@ -1169,7 +1169,7 @@
                 <div class="sp-actions-row">
                     <a href="{% url 'public_register' %}?role=Sponsor" class="btn-sp-action">
                         Learn More <i class="ti ti-arrow-up-right"></i>
-                    </a>
+</a>
                 </div>
             </div>
 
@@ -1188,7 +1188,7 @@
                 <div class="sp-actions-row">
                     <a href="{% url 'public_register' %}?role=Sponsor" class="btn-sp-action">
                         Book Diagnostic <i class="ti ti-arrow-up-right"></i>
-                    </a>
+</a>
                 </div>
             </div>
         {% endif %}
@@ -1216,7 +1216,7 @@
                 <i class="ti ti-broadcast"></i> Live Coverage &bull; Press Room
             </div>
             <div class="sp-actions-row">
-                <a href="{% url 'public_programme' %}" class="btn-sp-link" style="width: 100%; text-align: center;">Official Coverage &rarr;</a>
+                <a href="{% url 'public_programme' %}" class="btn-sp-link" style="width: 100%; text-align: center;">Official Coverage</a>
             </div>
         </div>
 
@@ -1233,7 +1233,7 @@
                 <i class="ti ti-check"></i> Free University Matching
             </div>
             <div class="sp-actions-row">
-                <a href="{% url 'public_exhibitors' %}" class="btn-sp-link" style="width: 100%; text-align: center;">Advisory Desk &rarr;</a>
+                <a href="{% url 'public_exhibitors' %}" class="btn-sp-link" style="width: 100%; text-align: center;">Advisory Desk</a>
             </div>
         </div>
 
@@ -1267,8 +1267,8 @@
             </div>
         </div>
         <a href="mailto:{{ site_config.email_partners|default:'partners@knovaexpo.com' }}?subject=Sponsorship%20Inquiry%20-%20KNOVA%202027" class="btn-cta-gold">
-            Become a Sponsor &rarr;
-        </a>
+            Become a Sponsor
+</a>
     </div>
 {% endif %}
 </div>

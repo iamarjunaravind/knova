@@ -883,11 +883,11 @@
 
       <div class="myexpo-hero-actions">
         <a href="{% url 'knova_challenge' %}" class="btn hero-btn-challenge">
-          <i class="ti ti-target"></i> KNOVA Challenge Hub &rarr;
-        </a>
+          <i class="ti ti-target"></i> KNOVA Challenge Hub
+</a>
         <a href="{% url 'public_expo_map' %}" class="btn hero-btn-map">
-          <i class="ti ti-map"></i> Expo Map &rarr;
-        </a>
+          <i class="ti ti-map"></i> Expo Map
+</a>
       </div>
     </div>
   </div>
@@ -908,8 +908,8 @@
           </div>
         </div>
         <a href="{% url 'dashboard_student_profile' %}?edit=1" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; font-weight: 700; font-size: 12.5px; padding: 8px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);">
-          <i class="ti ti-user-edit"></i> Fill All Details &rarr;
-        </a>
+          <i class="ti ti-user-edit"></i> Fill All Details
+</a>
       </div>
     {% endif %}
     
@@ -985,7 +985,7 @@
           <div class="id-card-actions">
             <button onclick="window.print()" class="btn-card-action btn-card-primary" title="Print or Save Badge as PDF" style="width: 100%; justify-content: center;">
               <i class="ti ti-printer"></i> Print ID Card
-            </button>
+</button>
           </div>
           {% else %}
             <!-- Locked State Card: Profile Incomplete -->
@@ -1051,8 +1051,8 @@
 
                 <!-- Complete Profile CTA Button -->
                 <a href="{% url 'dashboard_student_profile' %}?edit=1" class="btn-card-action btn-card-primary" style="width: 100%; justify-content: center; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; background: linear-gradient(135deg, #1768ff 0%, #0d58e8 100%); color: #ffffff; padding: 10px 14px; border-radius: 8px; font-weight: 750; font-size: 12px; box-shadow: 0 4px 14px rgba(23, 104, 255, 0.35);">
-                  <i class="ti ti-user-edit"></i> Fill All Details &rarr;
-                </a>
+                  <i class="ti ti-user-edit"></i> Fill All Details
+</a>
 
               </div>
             </div>
@@ -1070,8 +1070,8 @@
           <div style="font-size: 32px; font-weight: 900; margin-bottom: 4px;">{{ passport.total_points }} <span style="font-size: 14px; font-weight: 600; color: #1bd8df;">PTS</span></div>
           <p style="font-size: 12px; color: rgba(255,255,255,0.85); margin: 0 0 14px 0;">Rank: <strong>{{ passport.rank_title }}</strong></p>
           <a href="{% url 'knova_challenge' %}" class="btn" style="width: 100%; background: #1bd8df; color: #0a1936; font-weight: 800; font-size: 13px; padding: 10px; border-radius: 8px; text-decoration: none; text-align: center; display: block; box-sizing: border-box;">
-            Complete Missions &amp; Win Rewards &rarr;
-          </a>
+            Complete Missions &amp; Win Rewards
+</a>
         </div>
 
       </div>
@@ -1129,7 +1129,7 @@
             </div>
             <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 20px; border: 1px solid #a7f3d0; flex-shrink: 0;">
               {{ attended_seminars|length }} Punched
-            </span>
+</span>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -1170,7 +1170,7 @@
               <i class="ti ti-map-2"></i>
               <span>Interactive Floor Map</span>
               <i class="ti ti-arrow-right"></i>
-            </a>
+</a>
           </div>
 
           <div class="faz-grid">
@@ -1189,7 +1189,7 @@
                 <div class="faz-arrow">
                   <i class="ti ti-arrow-up-right"></i>
                 </div>
-              </a>
+</a>
             {% empty %}
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #1768ff;">
                 <div class="faz-icon-box"><i class="ti ti-school"></i></div>
@@ -1198,7 +1198,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Pavilions A &amp; B &bull; Booths 01–60</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #10b981;">
                 <div class="faz-icon-box"><i class="ti ti-users"></i></div>
                 <div class="faz-content">
@@ -1206,7 +1206,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Central Pavilion &bull; Desks C1–C10</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #f59e0b;">
                 <div class="faz-icon-box"><i class="ti ti-certificate"></i></div>
                 <div class="faz-content">
@@ -1214,7 +1214,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Hall 2 &bull; Stations 1–8</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #8b5cf6;">
                 <div class="faz-icon-box"><i class="ti ti-cpu"></i></div>
                 <div class="faz-content">
@@ -1222,7 +1222,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Future Hall &bull; Tech Stage T1</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #ec4899;">
                 <div class="faz-icon-box"><i class="ti ti-device-gamepad-2"></i></div>
                 <div class="faz-content">
@@ -1230,7 +1230,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Zone G &bull; Interactive Arcade</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
               <a href="{% url 'public_expo_map' %}" class="faz-card" style="--zone-color: #06b6d4;">
                 <div class="faz-icon-box"><i class="ti ti-gift"></i></div>
                 <div class="faz-content">
@@ -1238,7 +1238,7 @@
                   <div class="faz-zone-hall"><i class="ti ti-map-pin"></i> Main Concourse &bull; Exit Zone</div>
                 </div>
                 <div class="faz-arrow"><i class="ti ti-arrow-up-right"></i></div>
-              </a>
+</a>
             {% endfor %}
           </div>
 
@@ -1250,7 +1250,7 @@
             <a href="{% url 'public_expo_map' %}" class="faz-footer-link">
               <span>View Hall Directory</span>
               <i class="ti ti-external-link"></i>
-            </a>
+</a>
           </div>
         </div>
 
@@ -1282,7 +1282,7 @@ function punchSeminarAttendance(sessionId, btnElement) {
                 container.innerHTML = `
                     <span style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 12px;">
                         ✓ Attendance Punched (+25 pts)
-                    </span>
+</span>
                     <span style="font-size: 11px; color: #059669; font-weight: 700;">✓ Attendance verified!</span>
                 `;
             }

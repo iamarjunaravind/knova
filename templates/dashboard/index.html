@@ -36,16 +36,16 @@
   <div style="display: flex; gap: 7px; flex-wrap: wrap; align-items: center;">
     <a href="{% url 'dashboard_export_registrations' %}" class="btn" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 11px; border-radius: 7px; font-weight: 700; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
       <i data-feather="download" style="width: 12px; height: 12px;"></i> Export Data
-    </a>
+</a>
     <a href="{% url 'event_create' %}" class="btn" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 11px; border-radius: 7px; font-weight: 700; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
       <i data-feather="plus" style="width: 12px; height: 12px; color: #1768ff;"></i> New Expo
-    </a>
+</a>
     <a href="{% url 'exhibitor_create' %}" class="btn" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 6px 11px; border-radius: 7px; font-weight: 700; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
       <i data-feather="plus" style="width: 12px; height: 12px; color: #8b5cf6;"></i> New Exhibitor
-    </a>
+</a>
     <a href="/admin/" target="_blank" class="btn" style="background: linear-gradient(135deg, #1768ff 0%, #2563eb 100%); color: #ffffff; padding: 6px 12px; border-radius: 7px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(23,104,255,0.25);">
       <i data-feather="database" style="width: 12px; height: 12px;"></i> Django Console <i data-feather="external-link" style="width: 10px; height: 10px; opacity: 0.8;"></i>
-    </a>
+</a>
   </div>
 </div>
 
@@ -64,9 +64,9 @@
     </div>
     <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 11px;">
       <span style="color: #059669; font-weight: 700;">{{ total_checkins }} Checked In</span>
-      <span style="color: #94a3b8;">Manage &rarr;</span>
+      <span style="color: #94a3b8;">Manage</span>
     </div>
-  </a>
+</a>
 
   <!-- Metric 2: Exhibitor Booths & Universities -->
   <a href="{% url 'dashboard_exhibitors' %}" class="glass-card stat-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 13px 16px; border-left: 3.5px solid #8b5cf6; text-decoration: none; color: inherit; border-radius: 10px; background: #ffffff; transition: transform 0.15s, box-shadow 0.15s;">
@@ -81,9 +81,9 @@
     </div>
     <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 11px;">
       <span style="color: #7c3aed; font-weight: 700;">{{ total_universities }} Universities</span>
-      <span style="color: #94a3b8;">Floor &rarr;</span>
+      <span style="color: #94a3b8;">Floor</span>
     </div>
-  </a>
+</a>
 
   <!-- Metric 3: Expos & Keynote Seminars -->
   <a href="{% url 'dashboard_events' %}" class="glass-card stat-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 13px 16px; border-left: 3.5px solid #1768ff; text-decoration: none; color: inherit; border-radius: 10px; background: #ffffff; transition: transform 0.15s, box-shadow 0.15s;">
@@ -98,9 +98,9 @@
     </div>
     <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 11px;">
       <span style="color: #1768ff; font-weight: 700;">{{ total_sessions }} Keynotes &amp; Tracks</span>
-      <span style="color: #94a3b8;">Schedule &rarr;</span>
+      <span style="color: #94a3b8;">Schedule</span>
     </div>
-  </a>
+</a>
 
   <!-- Metric 4: Courses, Scholarships & Questions -->
   <a href="{% url 'dashboard_universities' %}" class="glass-card stat-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 13px 16px; border-left: 3.5px solid #f59e0b; text-decoration: none; color: inherit; border-radius: 10px; background: #ffffff; transition: transform 0.15s, box-shadow 0.15s;">
@@ -115,9 +115,9 @@
     </div>
     <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 11px;">
       <span style="color: #d97706; font-weight: 700;">{{ total_questions }} CBT Questions</span>
-      <span style="color: #94a3b8;">Catalog &rarr;</span>
+      <span style="color: #94a3b8;">Catalog</span>
     </div>
-  </a>
+</a>
 </div>
 
 <!-- ======================================================== -->
@@ -135,7 +135,7 @@
         </h3>
         <span style="background: #eff6ff; color: #1768ff; font-size: 11px; font-weight: 750; padding: 2px 8px; border-radius: 12px; border: 1px solid #bfdbfe;">
           {{ booth_footfall_data|length }} Exhibitors Tracked
-        </span>
+</span>
       </div>
       <p style="margin: 3px 0 0; font-size: 12px; color: #64748b;">Live visitor check-in counts, student footfall, and lead ratings per allocated booth</p>
     </div>
@@ -144,16 +144,16 @@
     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
       <span style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 11.5px; font-weight: 750; padding: 5px 11px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px;">
         <i data-feather="user-check" style="width: 13px; height: 13px; color: #10b981;"></i> {{ total_booth_visits }} Total Visits
-      </span>
+</span>
       <span style="background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-size: 11.5px; font-weight: 750; padding: 5px 11px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px;">
         <i data-feather="clock" style="width: 13px; height: 13px; color: #1768ff;"></i> {{ today_booth_visits }} Today
-      </span>
+</span>
       <span style="background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; font-size: 11.5px; font-weight: 750; padding: 5px 11px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px;">
         <i data-feather="layers" style="width: 13px; height: 13px; color: #7c3aed;"></i> {{ active_booths_count }} Allocated
-      </span>
+</span>
       <a href="{% url 'dashboard_exhibitors' %}" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 12px; font-weight: 750; padding: 5px 11px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-        Manage Booths &rarr;
-      </a>
+        Manage Booths
+</a>
     </div>
   </div>
 
@@ -191,7 +191,7 @@
             <div style="display: flex; align-items: center; gap: 7px;">
               <span style="font-size: 12px; font-weight: 850; background: #eff6ff; color: #1768ff; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px;">
                 {{ b.booth_number }}
-              </span>
+</span>
               <span style="font-size: 11.5px; color: #64748b; font-weight: 600;">{{ b.booth_hall }}</span>
             </div>
           </td>
@@ -214,7 +214,7 @@
           <td style="padding: 10px 12px; text-align: center;">
             <span style="display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 800; {% if b.total_visits > 0 %}background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;{% else %}background: #f1f5f9; color: #94a3b8;{% endif %}">
               {{ b.total_visits }} Visits
-            </span>
+</span>
           </td>
 
           <!-- Today's Visits -->
@@ -269,10 +269,10 @@
             </script>
             <button type="button" onclick="openBoothModal('{{ b.name|escapejs }}', '{{ b.booth_number|escapejs }}', {{ b.total_visits }}, 'booth-data-{{ forloop.counter }}')" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1768ff; font-size: 11px; font-weight: 750; padding: 4px 9px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
               <i data-feather="eye" style="width: 11px; height: 11px;"></i> Details
-            </button>
+</button>
             <a href="{{ b.leads_url }}" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 11px; font-weight: 750; padding: 4px 9px; border-radius: 6px; text-decoration: none; margin-left: 4px; display: inline-flex; align-items: center; gap: 3px;">
-              Visitors &rarr;
-            </a>
+              Visitors
+</a>
           </td>
 
         </tr>
@@ -397,10 +397,10 @@ function filterBoothTable() {
       <div style="display: flex; gap: 6px; align-items: center;">
         <a href="{% url 'registration_create' %}" class="btn" style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 750; padding: 4px 9px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
           <i data-feather="plus" style="width: 11px; height: 11px;"></i> Add
-        </a>
+</a>
         <a href="{% url 'dashboard_registrations' %}" style="font-size: 11.5px; font-weight: 750; color: #1768ff; text-decoration: none;">
-          View All ({{ total_registrations }}) &rarr;
-        </a>
+          View All ({{ total_registrations }})
+</a>
       </div>
     </div>
 
@@ -424,7 +424,7 @@ function filterBoothTable() {
             <td style="padding: 8px 10px; font-size: 12px;">
               <span style="display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10.5px; font-weight: 750; {% if reg.role == 'Student' %}background: #ecfdf5; color: #059669;{% elif reg.role == 'Parent' %}background: #eff6ff; color: #2563eb;{% else %}background: #fef3c7; color: #d97706;{% endif %}">
                 {{ reg.role }}
-              </span>
+</span>
             </td>
             <td style="padding: 8px 10px; font-size: 12px; color: #64748b;">{{ reg.event_location.city|default:"Dubai" }}</td>
             <td style="padding: 8px 10px; text-align: right; white-space: nowrap;">
@@ -452,10 +452,10 @@ function filterBoothTable() {
       <div style="display: flex; gap: 6px; align-items: center;">
         <a href="{% url 'exhibitor_create' %}" class="btn" style="background: #8b5cf6; color: #ffffff; font-size: 11px; font-weight: 750; padding: 4px 9px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
           <i data-feather="plus" style="width: 11px; height: 11px;"></i> Add
-        </a>
+</a>
         <a href="{% url 'dashboard_exhibitors' %}" style="font-size: 11.5px; font-weight: 750; color: #8b5cf6; text-decoration: none;">
-          View All ({{ total_exhibitors }}) &rarr;
-        </a>
+          View All ({{ total_exhibitors }})
+</a>
       </div>
     </div>
 
@@ -506,8 +506,8 @@ function filterBoothTable() {
         <span style="font-size: 11.5px; color: #64748b;">Scheduled masterclasses</span>
       </div>
       <a href="{% url 'dashboard_seminars' %}" style="font-size: 11.5px; font-weight: 750; color: #1768ff; text-decoration: none;">
-        View All ({{ total_sessions }}) &rarr;
-      </a>
+        View All ({{ total_sessions }})
+</a>
     </div>
     <div style="overflow-x: auto;">
       <table style="width: 100%; text-align: left; border-collapse: collapse;">
@@ -548,8 +548,8 @@ function filterBoothTable() {
         <span style="font-size: 11.5px; color: #64748b;">GCC flagship locations</span>
       </div>
       <a href="{% url 'dashboard_events' %}" style="font-size: 11.5px; font-weight: 750; color: #f59e0b; text-decoration: none;">
-        View All ({{ total_events }}) &rarr;
-      </a>
+        View All ({{ total_events }})
+</a>
     </div>
     <div style="overflow-x: auto;">
       <table style="width: 100%; text-align: left; border-collapse: collapse;">
@@ -616,12 +616,12 @@ function filterBoothTable() {
 
           <i data-feather="camera" style="width:15px; height:15px;"></i> Open Booth Scanner
 
-        </a>
+</a>
 
         <a href="{% url 'university_staff_dashboard' %}" class="btn" style="background:#fff; border:1px solid #cbd5e1; color:#0a1936; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; text-decoration:none;">
 
-          Full Dashboard &rarr;
-        </a>
+          Full Dashboard
+</a>
 
       </div>
 
@@ -635,7 +635,7 @@ function filterBoothTable() {
 
     <span style="font-size:32px; font-weight:800; color:#0a1936;">{{ attended_students_count|default:0 }}</span>
 
-    <a href="{% url 'university_attended_students' %}" style="font-size:11.5px; color:#10b981; font-weight:700; text-decoration:none;">View Full Student Profiles &rarr;</a>
+    <a href="{% url 'university_attended_students' %}" style="font-size:11.5px; color:#10b981; font-weight:700; text-decoration:none;">View Full Student Profiles</a>
 
   </div>
 
@@ -671,7 +671,7 @@ function filterBoothTable() {
 
       </div>
 
-      <a href="{% url 'university_attended_students' %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none;">View All Roster &rarr;</a>
+      <a href="{% url 'university_attended_students' %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none;">View All Roster</a>
 
     </div>
 
@@ -751,7 +751,7 @@ function filterBoothTable() {
 
                   Open Booth Scanner
 
-                </a>
+</a>
 
               </div>
 
@@ -793,7 +793,7 @@ function filterBoothTable() {
 
         Launch Camera Scanner
 
-      </a>
+</a>
 
     </div>
 
@@ -801,19 +801,19 @@ function filterBoothTable() {
 
       <a href="{% url 'university_attended_students' %}" class="btn" style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-weight:700; padding:10px; border-radius:8px; text-decoration:none; text-align:center;">
 
-        View Attended Students Roster &rarr;
-      </a>
+        View Attended Students Roster
+</a>
 
       <a href="{% url 'university_staff_dashboard' %}" class="btn" style="background:#f1f5f9; color:#0a1936; font-weight:700; padding:10px; border-radius:8px; text-decoration:none; text-align:center;">
 
         Manage Courses & Degrees
 
-      </a>
+</a>
 
       <a href="{% url 'university_detail' university.slug %}" target="_blank" class="btn" style="background:#fff; border:1px solid #cbd5e1; color:#64748b; font-weight:600; padding:10px; border-radius:8px; text-decoration:none; text-align:center;">
 
-        View Live Public Page &rarr;
-      </a>
+        View Live Public Page
+</a>
 
     </div>
 
@@ -863,7 +863,7 @@ function filterBoothTable() {
 
       <i data-feather="user-plus" style="width:16px; height:16px;"></i> Connect
 
-    </button>
+</button>
 
   </form>
 
@@ -907,7 +907,7 @@ function filterBoothTable() {
 
             Active Student
 
-          </span>
+</span>
 
           {% if active_passport %}
 
@@ -915,7 +915,7 @@ function filterBoothTable() {
 
             <i data-feather="award" style="width:12px; height:12px;"></i> {{ active_passport.rank_title }}
 
-          </span>
+</span>
 
           {% endif %}
 
@@ -935,7 +935,7 @@ function filterBoothTable() {
 
             {{ active_student.school_college|default:"High School Senior" }}
 
-          </span>
+</span>
 
           <span style="color:#cbd5e1;">&bull;</span>
 
@@ -945,7 +945,7 @@ function filterBoothTable() {
 
             Targeting: <strong style="color:#334155;">{{ active_student.preferred_degree|default:"Undergraduate" }}</strong>
 
-          </span>
+</span>
 
           {% if active_student.preferred_country %}
 
@@ -957,7 +957,7 @@ function filterBoothTable() {
 
             {{ active_student.preferred_country }}
 
-          </span>
+</span>
 
           {% endif %}
 
@@ -975,13 +975,13 @@ function filterBoothTable() {
 
         <i data-feather="maximize" style="width:15px; height:15px;"></i> Child's Expo QR Pass
 
-      </a>
+</a>
 
       <a href="{% url 'dashboard_parent_messages' %}" class="btn" style="background:#f1f5f9; color:#334155; font-weight:700; padding:10px 16px; border-radius:10px; border:1px solid #cbd5e1; display:inline-flex; align-items:center; gap:6px; text-decoration:none; transition:all 0.2s;">
 
         <i data-feather="message-circle" style="width:15px; height:15px;"></i> Message Reps
 
-      </a>
+</a>
 
     </div>
 
@@ -1011,7 +1011,7 @@ function filterBoothTable() {
 
           {% if st.id == active_student.id %}&#10003;{% endif %}
 
-        </button>
+</button>
 
       </form>
 
@@ -1049,12 +1049,12 @@ function filterBoothTable() {
 
       <div style="font-size:12px; font-weight:650; color:#d97706; margin-top:3px;">
 
-        Rank: {{ active_passport.rank_title|default:"Explorer" }} &rarr;
+        Rank: {{ active_passport.rank_title|default:"Explorer" }}
       </div>
 
     </div>
 
-  </a>
+</a>
 
   <!-- Shortlisted Universities -->
 
@@ -1102,11 +1102,11 @@ function filterBoothTable() {
 
       <div style="font-size:26px; font-weight:850; color:#0a1936; line-height:1.2;">{{ student_schedule|length }}</div>
 
-      <div style="font-size:12px; font-weight:650; color:#059669; margin-top:3px;">Keynotes & Sessions &rarr;</div>
+      <div style="font-size:12px; font-weight:650; color:#059669; margin-top:3px;">Keynotes & Sessions</div>
 
     </div>
 
-  </a>
+</a>
 
   <!-- Application Tracker -->
 
@@ -1128,11 +1128,11 @@ function filterBoothTable() {
 
       <div style="font-size:26px; font-weight:850; color:#0a1936; line-height:1.2;">{{ student_applications|length }}</div>
 
-      <div style="font-size:12px; font-weight:650; color:#7c3aed; margin-top:3px;">Tracked applications &rarr;</div>
+      <div style="font-size:12px; font-weight:650; color:#7c3aed; margin-top:3px;">Tracked applications</div>
 
     </div>
 
-  </a>
+</a>
 
 </div>
 
@@ -1178,8 +1178,8 @@ function filterBoothTable() {
 
         <a href="{% url 'dashboard_applications' %}" style="font-size:12.5px; font-weight:750; color:#7c3aed; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
 
-          Manage Applications &rarr;
-        </a>
+          Manage Applications
+</a>
 
       </div>
 
@@ -1249,7 +1249,7 @@ function filterBoothTable() {
 
               <td style="padding:12px 14px; text-align:right;">
 
-                <a href="{% url 'dashboard_applications' %}" style="color:#1768ff; font-weight:700; text-decoration:none; font-size:12.5px;">View Progress &rarr;</a>
+                <a href="{% url 'dashboard_applications' %}" style="color:#1768ff; font-weight:700; text-decoration:none; font-size:12.5px;">View Progress</a>
 
               </td>
 
@@ -1303,7 +1303,7 @@ function filterBoothTable() {
 
           + Add
 
-        </button>
+</button>
 
       </div>
 
@@ -1349,13 +1349,13 @@ function filterBoothTable() {
 
                 Active
 
-              </span>
+</span>
 
               <a href="{% url 'dashboard_student_profile' %}?edit=1" title="Edit Student Profile" style="display:inline-flex; align-items:center; gap:3px; background:#eff6ff; color:#1768ff; border:1px solid #bfdbfe; padding:2px 8px; border-radius:12px; font-size:10.5px; font-weight:750; text-decoration:none;">
 
                 <i data-feather="edit-2" style="width:11px; height:11px;"></i> Edit
 
-              </a>
+</a>
 
             {% else %}
 
@@ -1369,7 +1369,7 @@ function filterBoothTable() {
 
                   Select
 
-                </button>
+</button>
 
               </form>
 
@@ -1379,7 +1379,7 @@ function filterBoothTable() {
 
               <i data-feather="x" style="width:14px; height:14px;"></i>
 
-            </a>
+</a>
 
           </div>
 
@@ -1409,7 +1409,7 @@ function filterBoothTable() {
 
             <i data-feather="link" style="width:13px; height:13px;"></i> Connect
 
-          </button>
+</button>
 
         </div>
 
@@ -1475,8 +1475,8 @@ function filterBoothTable() {
 
           <a href="{% url 'university_detail' uni.slug %}" target="_blank" style="color:#1768ff; font-size:11.5px; font-weight:750; text-decoration:none; padding:4px 8px; border-radius:6px; background:#eff6ff;">
 
-            Explore &rarr;
-          </a>
+            Explore
+</a>
 
         </div>
 
@@ -1549,13 +1549,13 @@ function filterBoothTable() {
 
           Scholarships
 
-        </a>
+</a>
 
         <a href="{% url 'my_expo' %}" class="btn" style="flex:1; background:#1768ff; color:#ffffff; font-weight:700; font-size:12px; padding:8px; border-radius:8px; border:none; text-decoration:none; text-align:center;">
 
           Expo Hub
 
-        </a>
+</a>
 
       </div>
 
@@ -1579,7 +1579,7 @@ function filterBoothTable() {
 
       <i data-feather="x" style="width:20px; height:20px;"></i>
 
-    </button>
+</button>
 
     <div style="width:48px; height:48px; border-radius:14px; background:#eff6ff; color:#1768ff; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
 
@@ -1617,13 +1617,13 @@ function filterBoothTable() {
 
           Cancel
 
-        </button>
+</button>
 
         <button type="submit" style="background:#1768ff; color:#ffffff; font-weight:700; font-size:13.5px; padding:10px 22px; border-radius:10px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
 
           <i data-feather="link" style="width:15px; height:15px;"></i> Connect Student
 
-        </button>
+</button>
 
       </div>
 
@@ -1702,14 +1702,14 @@ window.addEventListener('click', function(e) {
       {% if allocated_booth %}
         <span style="background:#f8fafc; border:1px solid #cbd5e1; color:#0f172a; font-size:12.5px; font-weight:750; padding:8px 14px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
           <i data-feather="map-pin" style="width:14px; height:14px; color:#1768ff;"></i> {{ allocated_booth.booth_number|default:"Booth" }}{% if allocated_booth.floor_hall %}, {{ allocated_booth.floor_hall }}{% endif %}
-        </span>
+</span>
       {% endif %}
       <a href="{% url 'dashboard_exhibitor_scanner' %}" style="display:inline-flex; align-items:center; gap:6px; background:#10b981; color:#ffffff; font-size:12.5px; font-weight:750; padding:8px 15px; border-radius:8px; text-decoration:none; box-shadow:0 3px 10px rgba(16,185,129,0.25);">
         <i data-feather="maximize" style="width:14px; height:14px;"></i> Booth Punch Scanner
-      </a>
+</a>
       <a href="{% url 'dashboard_exhibitor_leads' %}" style="display:inline-flex; align-items:center; gap:6px; background:#1768ff; color:#ffffff; font-size:12.5px; font-weight:750; padding:8px 15px; border-radius:8px; text-decoration:none; box-shadow:0 3px 10px rgba(23,104,255,0.25);">
         <i data-feather="users" style="width:14px; height:14px;"></i> Attended Students Roster
-      </a>
+</a>
     </div>
   </div>
 </div>
@@ -1739,7 +1739,7 @@ window.addEventListener('click', function(e) {
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9;">
         <span style="font-size:11.5px; color:#10b981; font-weight:650;">Verified Booth Check-ins</span>
-        <a href="{% url 'dashboard_exhibitor_leads' %}" style="font-size:12px; color:#1768ff; font-weight:750; text-decoration:none;">View Roster &rarr;</a>
+        <a href="{% url 'dashboard_exhibitor_leads' %}" style="font-size:12px; color:#1768ff; font-weight:750; text-decoration:none;">View Roster</a>
       </div>
     </div>
 
@@ -1757,7 +1757,7 @@ window.addEventListener('click', function(e) {
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9;">
         <span style="font-size:11.5px; color:#10b981; font-weight:650; display:inline-flex; align-items:center; gap:4px;">
           <span style="width:6px; height:6px; border-radius:50%; background:#10b981;"></span> Live Footfall
-        </span>
+</span>
         <span style="font-size:11.5px; color:#64748b; font-weight:600;">Day-of-Event</span>
       </div>
     </div>
@@ -1792,7 +1792,7 @@ window.addEventListener('click', function(e) {
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9;">
         <span style="font-size:11.5px; color:#b45309; font-weight:600;">{{ hot_count|default:0 }} Hot &bull; {{ warm_count|default:0 }} Warm</span>
-        <a href="{% url 'dashboard_exhibitor_leads' %}" style="font-size:12px; color:#f59e0b; font-weight:750; text-decoration:none;">Filter &rarr;</a>
+        <a href="{% url 'dashboard_exhibitor_leads' %}" style="font-size:12px; color:#f59e0b; font-weight:750; text-decoration:none;">Filter</a>
       </div>
     </div>
 
@@ -1846,7 +1846,7 @@ window.addEventListener('click', function(e) {
     {% if university and university.slug %}
     <a href="{% url 'university_detail' university.slug %}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none;">
       <i data-feather="external-link" style="width: 14px; height: 14px; color: #1768ff;"></i> View Live University Page
-    </a>
+</a>
     {% endif %}
   </div>
 
@@ -1857,7 +1857,7 @@ window.addEventListener('click', function(e) {
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span style="font-size: 11px; font-weight: 800; color: #3b82f6; text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
             <i data-feather="edit-3" style="width: 14px; height: 14px;"></i> Step 1: Profile Details
-          </span>
+</span>
           {% if university.profile.short_description %}
             <span style="font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: 10px;">Configured</span>
           {% else %}
@@ -1868,8 +1868,8 @@ window.addEventListener('click', function(e) {
         <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.4;">Add campus facilities, location, admission info, logo, and cover image.</p>
       </div>
       <a href="{% url 'university_staff_edit' %}" class="btn" style="margin-top: 12px; background: #1768ff; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 7px; text-decoration: none; text-align: center; display: block;">
-        Edit University Profile &rarr;
-      </a>
+        Edit University Profile
+</a>
     </div>
 
     <!-- Step 2: Add Courses & Degrees -->
@@ -1878,7 +1878,7 @@ window.addEventListener('click', function(e) {
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span style="font-size: 11px; font-weight: 800; color: #8b5cf6; text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
             <i data-feather="book-open" style="width: 14px; height: 14px;"></i> Step 2: Academic Programs
-          </span>
+</span>
           <span style="font-size: 10.5px; font-weight: 700; background: #f3e8ff; color: #7e22ce; padding: 2px 7px; border-radius: 10px;">{{ courses|length }} Active</span>
         </div>
         <h5 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 750; color: #0f172a;">Courses & Degrees</h5>
@@ -1886,7 +1886,7 @@ window.addEventListener('click', function(e) {
       </div>
       <button onclick="document.getElementById('addCourseModalIndex').style.display='flex'" style="margin-top: 12px; background: #8b5cf6; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 7px; border: none; cursor: pointer; text-align: center; display: block; width: 100%;">
         + Add Academic Course
-      </button>
+</button>
     </div>
 
     <!-- Step 3: Add Scholarships -->
@@ -1895,7 +1895,7 @@ window.addEventListener('click', function(e) {
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <span style="font-size: 11px; font-weight: 800; color: #f59e0b; text-transform: uppercase; display: flex; align-items: center; gap: 5px;">
             <i data-feather="award" style="width: 14px; height: 14px;"></i> Step 3: Financial Aid
-          </span>
+</span>
           <span style="font-size: 10.5px; font-weight: 700; background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 10px;">{{ scholarships|length }} Active</span>
         </div>
         <h5 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 750; color: #0f172a;">Scholarships & Grants</h5>
@@ -1903,7 +1903,7 @@ window.addEventListener('click', function(e) {
       </div>
       <button onclick="document.getElementById('addScholarshipModalIndex').style.display='flex'" style="margin-top: 12px; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 7px; border: none; cursor: pointer; text-align: center; display: block; width: 100%;">
         + Add Scholarship Grant
-      </button>
+</button>
     </div>
   </div>
 </div>
@@ -1923,7 +1923,7 @@ window.addEventListener('click', function(e) {
     <div style="display:flex; gap:10px;">
       <button onclick="document.getElementById('addCourseModalIndex').style.display='flex'" class="btn btn-primary" style="background:#1768ff; font-weight:700; font-size:13px; padding:9px 18px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 4px 12px rgba(23,104,255,0.25);">
         <i data-feather="plus" style="width:16px; height:16px;"></i> Add Program
-      </button>
+</button>
     </div>
   </div>
 
@@ -1946,7 +1946,7 @@ window.addEventListener('click', function(e) {
             {% if course.scholarship_available %}
             <span style="display:inline-flex; align-items:center; gap:4px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; font-size:11px; font-weight:700; padding:2px 7px; border-radius:12px; margin-top:4px;">
               <i data-feather="award" style="width:11px; height:11px;"></i> Scholarship Eligible
-            </span>
+</span>
             {% endif %}
           </td>
           <td style="padding:14px; font-size:13px; color:#334155;">
@@ -1976,13 +1976,13 @@ window.addEventListener('click', function(e) {
                       style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;"
                       title="Edit Course">
                 <i data-feather="edit-2" style="width:13px; height:13px;"></i> Edit
-              </button>
+</button>
               <form action="{% url 'university_course_delete' course.pk %}" method="POST" onsubmit="return confirm('Remove program {{ course.name|escapejs }}?');" style="display:inline; margin:0;">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.path }}">
                 <button type="submit" style="background:#fee2e2; border:1px solid #fecaca; color:#dc2626; cursor:pointer; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:4px;" title="Delete Course">
                   <i data-feather="trash-2" style="width:13px; height:13px;"></i> Delete
-                </button>
+</button>
               </form>
             </div>
           </td>
@@ -1997,7 +1997,7 @@ window.addEventListener('click', function(e) {
             <p style="margin:6px 0 16px; font-size:13px; color:#64748b;">Add degree programs, masters, or PhD courses to appear on the official Expo directory and your public page.</p>
             <button onclick="document.getElementById('addCourseModalIndex').style.display='flex'" class="btn btn-primary" style="background:#1768ff; font-size:13px; font-weight:700; padding:9px 18px; border-radius:8px; border:none; cursor:pointer;">
               + Add First Course Program
-            </button>
+</button>
           </td>
         </tr>
         {% endfor %}
@@ -2083,7 +2083,7 @@ window.addEventListener('click', function(e) {
         <button type="button" onclick="document.getElementById('addCourseModalIndex').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn btn-primary" style="background:#1768ff; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(23,104,255,0.25);">
           Save & Publish Program
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -2102,7 +2102,7 @@ window.addEventListener('click', function(e) {
     <div style="display:flex; gap:10px;">
       <button onclick="document.getElementById('addScholarshipModalIndex').style.display='flex'" class="btn" style="background:#f59e0b; color:#fff; font-weight:700; font-size:13px; padding:9px 18px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 4px 12px rgba(245,158,11,0.25);">
         <i data-feather="plus" style="width:16px; height:16px;"></i> Add Scholarship
-      </button>
+</button>
     </div>
   </div>
 
@@ -2125,7 +2125,7 @@ window.addEventListener('click', function(e) {
             <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
               <span style="background:{% if sch.coverage_type == 'Full' %}#ecfdf5; color:#059669; border:1px solid #a7f3d0;{% elif sch.coverage_type == 'Partial' %}#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;{% else %}#fef3c7; color:#b45309; border:1px solid #fde68a;{% endif %} font-size:11px; font-weight:700; padding:2px 8px; border-radius:12px;">
                 {{ sch.get_coverage_type_display|default:sch.coverage_type }}
-              </span>
+</span>
               {% if sch.category %}
               <span style="font-size:11.5px; color:#64748b;">{{ sch.category }}</span>
               {% endif %}
@@ -2159,13 +2159,13 @@ window.addEventListener('click', function(e) {
                       style="background:#fffbeb; border:1px solid #fde68a; color:#b45309; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;"
                       title="Edit Scholarship">
                 <i data-feather="edit-2" style="width:13px; height:13px;"></i> Edit
-              </button>
+</button>
               <form action="{% url 'university_scholarship_delete' sch.pk %}" method="POST" onsubmit="return confirm('Remove scholarship award {{ sch.name|escapejs }}?');" style="display:inline; margin:0;">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.path }}">
                 <button type="submit" style="background:#fee2e2; border:1px solid #fecaca; color:#dc2626; cursor:pointer; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:4px;" title="Delete Scholarship">
                   <i data-feather="trash-2" style="width:13px; height:13px;"></i> Delete
-                </button>
+</button>
               </form>
             </div>
           </td>
@@ -2180,7 +2180,7 @@ window.addEventListener('click', function(e) {
             <p style="margin:6px 0 16px; font-size:13px; color:#64748b;">List merit waivers, research grants, or partial tuition aid to attract top global applicants and expo attendees.</p>
             <button onclick="document.getElementById('addScholarshipModalIndex').style.display='flex'" class="btn" style="background:#f59e0b; color:#fff; font-size:13px; font-weight:700; padding:9px 18px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.25);">
               + Add First Scholarship Award
-            </button>
+</button>
           </td>
         </tr>
         {% endfor %}
@@ -2274,7 +2274,7 @@ window.addEventListener('click', function(e) {
         <button type="button" onclick="document.getElementById('addScholarshipModalIndex').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn" style="background:#f59e0b; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.25);">
           Save & Publish Scholarship
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -2375,10 +2375,10 @@ window.addEventListener('click', function(e) {
         <h2 style="margin: 0; font-size: 20px; font-weight: 850; color: #0f172a;">Welcome, {{ profile.name }}!</h2>
         <span style="font-size: 11px; font-weight: 800; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
           ★ {{ profile.category|default:"Official Sponsor" }}
-        </span>
+</span>
         <span style="font-size: 10.5px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 3px 8px; border-radius: 10px;">
           ✓ Verified Partner
-        </span>
+</span>
       </div>
       <p style="margin: 4px 0 0; font-size: 12.5px; color: #64748b;">
         Executive Partner Portal for <strong style="color: #0f172a;">{{ event.name|default:"Dubai International Higher Education Expo 2027" }}</strong> &bull; {{ event.city|default:"Dubai" }}
@@ -2389,10 +2389,10 @@ window.addEventListener('click', function(e) {
   <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
     <span style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
       <i data-feather="eye" style="width: 13px; height: 13px; color: #10b981;"></i> View Only Analytics
-    </span>
+</span>
     <span style="display: inline-flex; align-items: center; gap: 5px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 750;">
       <i data-feather="calendar" style="width: 13px; height: 13px;"></i> {{ event.start_date|date:"M d" }} - {{ event.end_date|date:"M d, Y" }}
-    </span>
+</span>
   </div>
 </div>
 
@@ -2503,25 +2503,25 @@ window.addEventListener('click', function(e) {
   <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="sponsorNavTabs">
     <button type="button" onclick="switchSponsorSection('tab-seminars', this)" class="sponsor-nav-btn active" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #1768ff; color: #ffffff; box-shadow: 0 1px 3px rgba(23,104,255,0.25); transition: all 0.15s ease;">
       <i data-feather="calendar" style="width: 13px; height: 13px;"></i> Seminars &amp; Keynotes ({{ total_sessions }})
-    </button>
+</button>
     <button type="button" onclick="switchSponsorSection('tab-programs', this)" class="sponsor-nav-btn" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; transition: all 0.15s ease;">
       <i data-feather="book-open" style="width: 13px; height: 13px;"></i> Academic Programs ({{ total_courses }})
-    </button>
+</button>
     <button type="button" onclick="switchSponsorSection('tab-booths', this)" class="sponsor-nav-btn" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; transition: all 0.15s ease;">
       <i data-feather="briefcase" style="width: 13px; height: 13px;"></i> Booth Visits &amp; Exhibitors ({{ total_exhibitors }})
-    </button>
+</button>
     <button type="button" onclick="switchSponsorSection('tab-demographics', this)" class="sponsor-nav-btn" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; transition: all 0.15s ease;">
       <i data-feather="pie-chart" style="width: 13px; height: 13px;"></i> Audience Demographics &amp; Reach
-    </button>
+</button>
     <button type="button" onclick="switchSponsorSection('tab-venues', this)" class="sponsor-nav-btn" style="padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 750; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: #475569; transition: all 0.15s ease;">
       <i data-feather="map-pin" style="width: 13px; height: 13px;"></i> Flagship Expos ({{ upcoming_events|length }})
-    </button>
+</button>
   </div>
 
   <div>
     <span style="font-size: 11.5px; font-weight: 750; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px;">
       Live Analytics Verified
-    </span>
+</span>
   </div>
 </div>
 
@@ -2544,7 +2544,7 @@ window.addEventListener('click', function(e) {
       <div>
         <span style="font-size: 11px; font-weight: 750; background: #eff6ff; color: #1768ff; padding: 4px 10px; border-radius: 12px; border: 1px solid #bfdbfe; display: inline-flex; align-items: center; gap: 4px;">
           <i data-feather="lock" style="width: 10px; height: 10px;"></i> View Only &bull; {{ sessions|length }} Scheduled Tracks
-        </span>
+</span>
       </div>
     </div>
 
@@ -2566,7 +2566,7 @@ window.addEventListener('click', function(e) {
               <div style="display: flex; align-items: center; gap: 7px; margin-bottom: 3px;">
                 <span style="display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 800; background: #eff6ff; color: #1768ff; border: 1px solid #bfdbfe;">
                   KEYNOTE
-                </span>
+</span>
                 <span style="font-weight: 800; color: #0f172a; font-size: 13px;">{{ s.title }}</span>
               </div>
               {% if s.description %}
@@ -2606,7 +2606,7 @@ window.addEventListener('click', function(e) {
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                 <i data-feather="check-circle" style="width: 12px; height: 12px;"></i>
                 {{ s.attendances_count|default:"0" }} Checked In
-              </span>
+</span>
             </td>
           </tr>
           {% empty %}
@@ -2641,7 +2641,7 @@ window.addEventListener('click', function(e) {
       <div>
         <span style="font-size: 11px; font-weight: 750; background: #f0f9ff; color: #0284c7; padding: 4px 10px; border-radius: 12px; border: 1px solid #bae6fd; display: inline-flex; align-items: center; gap: 4px;">
           <i data-feather="lock" style="width: 10px; height: 10px;"></i> View Only &bull; {{ courses|length }} Majors
-        </span>
+</span>
       </div>
     </div>
 
@@ -2676,7 +2676,7 @@ window.addEventListener('click', function(e) {
             <td style="padding: 12px 16px; vertical-align: middle;">
               <span style="display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 750; background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;">
                 {{ crs.stream|default:crs.category|default:"All Disciplines" }}
-              </span>
+</span>
             </td>
 
             <td style="padding: 12px 16px; vertical-align: middle; color: #64748b; font-size: 11.5px;">
@@ -2691,7 +2691,7 @@ window.addEventListener('click', function(e) {
               {% if crs.scholarship_available %}
                 <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                   <i data-feather="award" style="width: 10px; height: 10px;"></i> Aid Eligible
-                </span>
+</span>
               {% else %}
                 <span style="color: #94a3b8; font-size: 11px;">Standard Scheme</span>
               {% endif %}
@@ -2729,7 +2729,7 @@ window.addEventListener('click', function(e) {
       <div>
         <span style="font-size: 11px; font-weight: 750; background: #fffbeb; color: #d97706; padding: 4px 10px; border-radius: 12px; border: 1px solid #fde68a; display: inline-flex; align-items: center; gap: 4px;">
           <i data-feather="lock" style="width: 10px; height: 10px;"></i> View Only &bull; {{ exhibitors|length }} Exhibitors
-        </span>
+</span>
       </div>
     </div>
 
@@ -2750,14 +2750,14 @@ window.addEventListener('click', function(e) {
             <td style="padding: 12px 16px; vertical-align: middle;">
               <div style="font-weight: 800; color: #0f172a; font-size: 13px;">{{ exh.company_name }}</div>
               {% if exh.website %}
-                <a href="{{ exh.website }}" target="_blank" style="font-size: 11px; color: #1768ff; text-decoration: none;">{{ exh.website }} &rarr;</a>
+                <a href="{{ exh.website }}" target="_blank" style="font-size: 11px; color: #1768ff; text-decoration: none;">{{ exh.website }}</a>
               {% endif %}
             </td>
 
             <td style="padding: 12px 16px; vertical-align: middle;">
               <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 750; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
                 {{ exh.booth_number|default:"Booth A-Floor" }}
-              </span>
+</span>
             </td>
 
             <td style="padding: 12px 16px; vertical-align: middle; color: #64748b; font-size: 11.5px;">
@@ -2769,13 +2769,13 @@ window.addEventListener('click', function(e) {
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                 <i data-feather="check" style="width: 10px; height: 10px;"></i>
                 {{ exh.visits_count|default:"0" }} Visits Recorded
-              </span>
+</span>
             </td>
 
             <td style="padding: 12px 16px; vertical-align: middle; text-align: right; white-space: nowrap;">
               <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 750; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
                 <i data-feather="check-circle" style="width: 11px; height: 11px;"></i> Verified
-              </span>
+</span>
             </td>
           </tr>
           {% empty %}
@@ -2808,7 +2808,7 @@ window.addEventListener('click', function(e) {
         </div>
         <span style="font-size: 12px; font-weight: 800; color: #10b981; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 10px;">
           {{ total_registrations }} Registered
-        </span>
+</span>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 14px;">
@@ -2818,7 +2818,7 @@ window.addEventListener('click', function(e) {
             <span style="color: #0f172a; display: flex; align-items: center; gap: 6px;">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #1768ff; display: inline-block;"></span>
               Prospective Students
-            </span>
+</span>
             <span style="color: #64748b;">{{ student_count }} ({{ student_pct }}%)</span>
           </div>
           <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 5px; overflow: hidden;">
@@ -2832,7 +2832,7 @@ window.addEventListener('click', function(e) {
             <span style="color: #0f172a; display: flex; align-items: center; gap: 6px;">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
               Parents &amp; Family Guardians
-            </span>
+</span>
             <span style="color: #64748b;">{{ parent_count }} ({{ parent_pct }}%)</span>
           </div>
           <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 5px; overflow: hidden;">
@@ -2846,7 +2846,7 @@ window.addEventListener('click', function(e) {
             <span style="color: #0f172a; display: flex; align-items: center; gap: 6px;">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #8b5cf6; display: inline-block;"></span>
               University Delegates &amp; Academics
-            </span>
+</span>
             <span style="color: #64748b;">{{ academic_count }} ({{ academic_pct }}%)</span>
           </div>
           <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 5px; overflow: hidden;">
@@ -2860,7 +2860,7 @@ window.addEventListener('click', function(e) {
             <span style="color: #0f172a; display: flex; align-items: center; gap: 6px;">
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
               Other Registered Professionals
-            </span>
+</span>
             <span style="color: #64748b;">{{ other_count }} ({{ other_pct }}%)</span>
           </div>
           <div style="width: 100%; height: 8px; background: #f1f5f9; border-radius: 5px; overflow: hidden;">
@@ -2881,7 +2881,7 @@ window.addEventListener('click', function(e) {
         </div>
         <span style="font-size: 12px; font-weight: 800; color: #1768ff; background: #eff6ff; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 10px;">
           {{ total_visits }} Total Touchpoints
-        </span>
+</span>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -2928,7 +2928,7 @@ window.addEventListener('click', function(e) {
       </div>
       <span style="font-size: 11.5px; font-weight: 750; background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 8px;">
         {{ upcoming_events|length }} Expos Active
-      </span>
+</span>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px;">
@@ -3016,8 +3016,8 @@ function switchSponsorSection(sectionId, btn) {
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <a href="{% url 'seminar_attendance_roster' %}{% if assigned_session %}?session_id={{ assigned_session.id }}{% endif %}" class="btn" style="background:#fff; border:1px solid #cbd5e1; color:#0a1936; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-          <i data-feather="users" style="width:14px; height:14px;"></i> View Full Roster &rarr;
-        </a>
+          <i data-feather="users" style="width:14px; height:14px;"></i> View Full Roster
+</a>
       </div>
     </div>
   </div>
@@ -3027,7 +3027,7 @@ function switchSponsorSection(sectionId, btn) {
     <span style="font-size:36px; font-weight:800; color:#0a1936; line-height:1;" id="statTotalAttendees">{{ total_attendees }}</span>
     <span style="font-size:11.5px; color:#10b981; font-weight:600; display:flex; align-items:center; gap:4px;">
       <i data-feather="check-circle" style="width:13px; height:13px;"></i> Verified Attendees
-    </span>
+</span>
   </div>
 
   <div class="glass-card stat-card" style="display:flex; flex-direction:column; justify-content:center; gap:6px; border-left: 4px solid #8b5cf6; padding: 20px;">
@@ -3035,7 +3035,7 @@ function switchSponsorSection(sectionId, btn) {
     <span style="font-size:20px; font-weight:800; color:#0a1936;">Active & Ready</span>
     <span style="font-size:11.5px; color:#8b5cf6; font-weight:600; display:flex; align-items:center; gap:4px;">
       <i data-feather="clock" style="width:13px; height:13px;"></i> {{ assigned_session.start_time|time:"g:i A" }} - {{ assigned_session.end_time|time:"g:i A" }}
-    </span>
+</span>
   </div>
 </div>
 
@@ -3048,7 +3048,7 @@ function switchSponsorSection(sectionId, btn) {
       <h3 style="margin:0; font-size:18px; font-weight:800; color:#0a1936; display:flex; align-items:center; gap:8px;">
         <span style="width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; display:inline-flex; align-items:center; justify-content:center;">
           <i data-feather="check-square" style="width:16px; height:16px;"></i>
-        </span>
+</span>
         Punch Visitors / Students Attendance
       </h3>
       <p style="margin:4px 0 0 40px; font-size:13px; color:#64748b;">
@@ -3058,7 +3058,7 @@ function switchSponsorSection(sectionId, btn) {
     <div style="display:flex; gap:8px;">
       <button type="button" id="btnToggleCamera" onclick="toggleDashboardCamera()" style="background:#1768ff; color:#fff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(23,104,255,0.25); transition:all 0.2s;">
         <i data-feather="camera" style="width:15px; height:15px;"></i> <span id="cameraBtnText">Start Camera Scanner</span>
-      </button>
+</button>
     </div>
   </div>
 
@@ -3078,7 +3078,7 @@ function switchSponsorSection(sectionId, btn) {
             <input type="text" id="dashAttendeeCode" placeholder="e.g. KNOVA-CBT-0023, student@knova.com, or QR scan..." required style="flex:1; padding:12px 16px; border-radius:8px; border:1.5px solid #cbd5e1; font-size:14px; font-weight:600; color:#0a1936; outline:none; transition:border 0.2s;" onfocus="this.style.borderColor='#1768ff'" onblur="this.style.borderColor='#cbd5e1'">
             <button type="submit" id="btnSubmitDashPunch" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:700; font-size:13.5px; padding:12px 22px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; flex-shrink:0; box-shadow:0 2px 8px rgba(16,185,129,0.3); transition:all 0.2s;">
               <i data-feather="check" style="width:16px; height:16px;"></i> Punch Attendance
-            </button>
+</button>
           </div>
         </div>
       </form>
@@ -3092,7 +3092,7 @@ function switchSponsorSection(sectionId, btn) {
         <div style="position:absolute; bottom:10px; left:0; right:0; text-align:center; pointer-events:none;">
           <span style="background:rgba(0,0,0,0.65); color:#fff; font-size:12px; font-weight:600; padding:4px 12px; border-radius:20px;">
             Point camera at attendee QR code
-          </span>
+</span>
         </div>
       </div>
     </div>
@@ -3123,7 +3123,7 @@ function switchSponsorSection(sectionId, btn) {
           </div>
           <span style="background:#dcfce7; color:#15803d; font-size:11px; font-weight:800; padding:4px 10px; border-radius:20px; text-transform:uppercase;">
             Verified &check;
-          </span>
+</span>
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:12px; margin-top:14px; background:#fff; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
@@ -3148,7 +3148,7 @@ function switchSponsorSection(sectionId, btn) {
       </h3>
       <p style="margin:2px 0 0; font-size:12px; color:#64748b;">Live verified attendee stream for sessions in {{ hall_name }}</p>
     </div>
-    <a href="{% url 'seminar_attendance_roster' %}{% if assigned_session %}?session_id={{ assigned_session.id }}{% endif %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none;">View Full Roster &rarr;</a>
+    <a href="{% url 'seminar_attendance_roster' %}{% if assigned_session %}?session_id={{ assigned_session.id }}{% endif %}" style="font-size:12px; font-weight:700; color:#1768ff; text-decoration:none;">View Full Roster</a>
   </div>
 
   <div style="overflow-x: auto;">
@@ -3179,7 +3179,7 @@ function switchSponsorSection(sectionId, btn) {
               {% if att.punch_method == 'QR Scanner' %}background:#eff6ff; color:#1768ff;
               {% else %}background:#ecfdf5; color:#059669;{% endif %}">
               {{ att.punch_method }}
-            </span>
+</span>
           </td>
           <td style="padding:12px; text-align:right; font-size:11.5px; color:#64748b;">
             {{ att.attended_at|date:"g:i A, M d" }}
@@ -3389,7 +3389,7 @@ function prependDashTableAttendee(s, method) {
     <td style="padding:12px;">
       <span style="display:inline-block; padding:3px 8px; border-radius:12px; font-size:11px; font-weight:700; background:#ecfdf5; color:#059669;">
         ${method || 'Punch'}
-      </span>
+</span>
     </td>
     <td style="padding:12px; text-align:right; font-size:11.5px; color:#64748b;">
       ${s.attended_at}
@@ -3428,7 +3428,7 @@ function prependDashTableAttendee(s, method) {
         <span style="display:inline-flex; align-items:center; gap:5px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:20px; margin-top:4px;">
           <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
           Station Ready for Scans
-        </span>
+</span>
       </div>
     </div>
   </div>
@@ -3461,10 +3461,10 @@ function prependDashTableAttendee(s, method) {
     <div style="display:flex; gap:8px;">
       <a href="{% url 'expert_attendance_scanner' %}" class="btn" style="background:#f5f3ff; color:#7c3aed; border:1px solid #ddd6fe; font-size:12.5px; font-weight:700; padding:8px 14px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
         <i data-feather="maximize" style="width:14px; height:14px;"></i> Full Screen Scanner
-      </a>
+</a>
       <a href="{% url 'expert_consultation_roster' %}" class="btn" style="background:#fff; color:#475569; border:1px solid #cbd5e1; font-size:12.5px; font-weight:700; padding:8px 14px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
         <i data-feather="list" style="width:14px; height:14px;"></i> View Full Roster
-      </a>
+</a>
     </div>
   </div>
 
@@ -3489,7 +3489,7 @@ function prependDashTableAttendee(s, method) {
       <div style="display:flex; gap:8px; margin-top:12px; justify-content:center;">
         <button type="button" id="btnToggleExpertCam" onclick="toggleExpertDashboardCam()" class="btn" style="background:#8b5cf6; color:#fff; font-weight:700; font-size:12px; padding:8px 16px; border-radius:8px; border:none; cursor:pointer;">
           <i data-feather="video" style="width:13px; height:13px; vertical-align:-2px;"></i> Start Camera Scanner
-        </button>
+</button>
       </div>
     </div>
 
@@ -3504,7 +3504,7 @@ function prependDashTableAttendee(s, method) {
                onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#cbd5e1'">
         <button type="submit" id="btnExpertIndexPunch" class="btn" style="background:#8b5cf6; color:#fff; font-weight:700; font-size:13px; padding:12px 20px; border-radius:10px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; box-shadow:0 4px 12px rgba(139,92,246,0.25);">
           <i data-feather="check-circle" style="width:15px; height:15px;"></i> Punch (+40 XP)
-        </button>
+</button>
       </form>
 
       <!-- Feedback Alert Box -->
@@ -3521,7 +3521,7 @@ function prependDashTableAttendee(s, method) {
           <div style="text-align:right;">
             <span id="lastPunchXPBadge" style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:11px; font-weight:700; padding:3px 8px; border-radius:10px;">
               &#10004; +40 XP Awarded
-            </span>
+</span>
             <div style="font-size:11px; color:#64748b; margin-top:2px;" id="lastPunchTime">Just now</div>
           </div>
         </div>
@@ -3567,7 +3567,7 @@ function prependDashTableAttendee(s, method) {
           <td style="padding:12px 16px;">
             <span style="padding:2px 8px; border-radius:6px; background:#f1f5f9; color:#334155; font-size:11.5px; font-weight:700; font-family:monospace; border:1px solid #cbd5e1;">
               {{ c.badge_id|default:"N/A" }}
-            </span>
+</span>
           </td>
           <td style="padding:12px 16px; font-size:12px; color:#64748b;">
             {{ c.punch_method|default:"QR Scanner" }}
@@ -3575,7 +3575,7 @@ function prependDashTableAttendee(s, method) {
           <td style="padding:12px 16px;">
             <span style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px;">
               &#10004; Mission 4 Verified (+40 XP)
-            </span>
+</span>
           </td>
           <td style="padding:12px 24px; text-align:right; font-size:12px; color:#64748b;">
             {{ c.attended_at|date:"g:i A, M d" }}
@@ -3742,13 +3742,13 @@ function addExpertRowToTable(data, method) {
     <td style="padding:12px 16px;">
       <span style="padding:2px 8px; border-radius:6px; background:#f1f5f9; color:#334155; font-size:11.5px; font-weight:700; font-family:monospace; border:1px solid #cbd5e1;">
         ${data.badge_id}
-      </span>
+</span>
     </td>
     <td style="padding:12px 16px; font-size:12px; color:#64748b;">${method}</td>
     <td style="padding:12px 16px;">
       <span style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px;">
         &#10004; Mission 4 Verified (+40 XP)
-      </span>
+</span>
     </td>
     <td style="padding:12px 24px; text-align:right; font-size:12px; color:#64748b;">${timeStr}</td>
   `;
@@ -3854,7 +3854,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" onclick="document.getElementById('editCourseModal').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn btn-primary" style="background:#1768ff; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(23,104,255,0.25);">
           Save Changes
-        </button>
+</button>
       </div>
     </form>
   </div>
@@ -3945,7 +3945,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" onclick="document.getElementById('editScholarshipModal').style.display='none'" class="btn" style="background:#f1f5f9; color:#64748b; font-weight:700; padding:10px 20px; border-radius:8px; border:none; cursor:pointer;">Cancel</button>
         <button type="submit" class="btn" style="background:#f59e0b; color:#fff; font-weight:700; padding:10px 24px; border-radius:8px; border:none; cursor:pointer; box-shadow:0 4px 12px rgba(245,158,11,0.25);">
           Save Changes
-        </button>
+</button>
       </div>
     </form>
   </div>

@@ -1923,7 +1923,7 @@
 
             <i class="ti ti-id"></i> STUDENT PASSPORT
 
-          </span>
+</span>
 
           <span class="dash-crumb-sep">|</span>
 
@@ -1938,14 +1938,14 @@
           {% if passport.is_elite_pass %}
           <span class="dash-live-badge" id="livePassBadge" onclick="openEliteIdCardModal()" style="cursor: pointer; background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%); border: 1.5px solid #c4b5fd; color: #ffffff; box-shadow: 0 0 16px rgba(124, 58, 237, 0.45);" title="Click to view your Official Elite ID Card!">
             <span class="dash-live-dot" style="background: #fbbf24; box-shadow: 0 0 8px #fbbf24;"></span> &#x1F451; ELITE PASS &bull; UNLIMITED BOOTHS
-          </span>
+</span>
           <button type="button" onclick="openEliteIdCardModal()" class="btn-view-elite-card-header" style="background: linear-gradient(135deg, #7c3aed, #d97706); color: #fff; border: 1.5px solid #fbbf24; border-radius: 20px; padding: 4px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);">
             <i class="ti ti-id-badge-2"></i> View Elite ID Card
-          </button>
+</button>
           {% else %}
           <span class="dash-live-badge" id="livePassBadge" title="Complete the Aptitude Test (35+ marks) to complete the KNOVA Challenge & unlock Elite Pass!">
             <span class="dash-live-dot"></span> STANDARD PASS &bull; 3 BOOTHS MAX
-          </span>
+</span>
           {% endif %}
 
         </h1>
@@ -2297,8 +2297,8 @@
           </div>
         </div>
         <button type="button" style="padding: 8px 16px; border-radius: 8px; border: none; background: #d97706; color: #ffffff; font-size: 12px; font-weight: 750; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);">
-          View Pre-Expo Tasks &rarr;
-        </button>
+          View Pre-Expo Tasks
+</button>
       </div>
       {% endif %}
 
@@ -2328,7 +2328,7 @@
 
                   <span class="flow-step-circle-num">1</span> STEP 01 OF 06 &bull; BOOTH CHECK-IN
 
-                </span>
+</span>
 
                 <span class="points-tag">+10 pts / visit</span>
 
@@ -2356,31 +2356,31 @@
                   / 3 Visited (Standard Limit)
                 {% endif %}
                 <i class="ti ti-eye" style="font-size:12px; color:#1768ff;"></i>
-              </span>
+</span>
             </div>
 
             <div id="cardMission1Action">
               {% if passport.is_elite_pass %}
                 <span class="status-pill status-ready" style="background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe;" id="uniVisitedStatus">
                   &#10004; Unlimited (Elite)
-                </span>
+</span>
                 <button type="button" onclick="openBadgeQrModal()" class="btn-card-action" style="background: linear-gradient(135deg, #7c3aed, #6366f1);" id="cardMission1Btn">
                   <i class="ti ti-qrcode"></i> View QR
-                </button>
+</button>
               {% elif passport.universities_visited_count >= 3 %}
                 <span class="status-pill status-ready" id="uniVisitedStatus">
                   &#10004; 3/3 Visited
-                </span>
+</span>
                 <button type="button" onclick="openBadgeQrModal()" class="btn-card-action btn-completed" id="cardMission1Btn" title="View your Badge QR code">
                   <i class="ti ti-qrcode"></i> View QR
-                </button>
+</button>
               {% else %}
                 <span class="status-pill status-ready" id="uniVisitedStatus">
                   {{ passport.universities_visited_count }}/3 Visited
-                </span>
+</span>
                 <button type="button" onclick="openBadgeQrModal()" class="btn-card-action" id="cardMission1Btn">
                   <i class="ti ti-qrcode"></i> View QR
-                </button>
+</button>
               {% endif %}
             </div>
           </div>
@@ -2398,7 +2398,7 @@
 
                   <span class="flow-step-circle-num">2</span> STEP 02 OF 06 &bull; EXAM ASSESSMENT
 
-                </span>
+</span>
 
                 <span class="points-tag">+30 pts</span>
 
@@ -2434,7 +2434,7 @@
 
                   {% endif %}
 
-                </span>
+</span>
 
               </div>
 
@@ -2443,11 +2443,11 @@
                 {% if latest_exam_attempt %}
                 <a id="cardMission2Btn" href="{% url 'dashboard_exam_result' latest_exam_attempt.id %}" class="btn-card-action btn-completed">
                   <i class="ti ti-check"></i> View Result
-                </a>
+</a>
                 {% else %}
                 <a id="cardMission2Btn" href="{% url 'online_exam_portal' %}" class="btn-card-action btn-completed">
                   <i class="ti ti-check"></i> View Result
-                </a>
+</a>
                 {% endif %}
 
               {% else %}
@@ -2458,25 +2458,25 @@
 
                   <i class="ti ti-lock"></i> Student Exam (View Only)
 
-                </span>
+</span>
 
                 {% elif failed_exam %}
 
                 <div style="display: flex; gap: 6px; align-items: center;">
                   <a href="{% url 'dashboard_exam_result' failed_exam.id %}" class="btn-card-action" style="background: #f8fafc; color: #64748b; border: 1px solid #cbd5e1; font-size: 11px; padding: 6px 10px;" title="View score analysis">
                     <i class="ti ti-eye"></i> View Result
-                  </a>
+</a>
                   <a id="cardMission2Btn" href="{% url 'dashboard_take_exam' failed_exam.registration.exam.id %}?retake=1" class="btn-card-action" style="background: #ea580c; font-size: 12px; padding: 6px 12px;">
-                    <i class="ti ti-rotate"></i> Retake (&ge; 35%) &rarr;
-                  </a>
+                    <i class="ti ti-rotate"></i> Retake (&ge; 35%)
+</a>
                 </div>
 
                 {% else %}
 
                 <a id="cardMission2Btn" href="{% url 'online_exam_portal' %}" class="btn-card-action" style="background: #7c3aed;">
 
-                  <i class="ti ti-pencil"></i> Start Exam &rarr;
-                </a>
+                  <i class="ti ti-pencil"></i> Start Exam
+</a>
 
                 {% endif %}
 
@@ -2498,7 +2498,7 @@
 
                   <span class="flow-step-circle-num">3</span> STEP 03 OF 06 &bull; AUDITORIUM KEYNOTE
 
-                </span>
+</span>
 
                 <span class="points-tag">+20 pts</span>
 
@@ -2535,16 +2535,16 @@
               {% if passport.seminars_attended_count >= 1 %}
                 <span class="btn-card-action btn-completed" id="cardMission3Btn" style="cursor: default;">
                   <i class="ti ti-check"></i> Punched by Coordinator (+20)
-                </span>
+</span>
               {% else %}
                 {% if role == 'parent' or is_parent or request.user.parent_profile %}
                 <span id="cardMission3Btn" class="btn-card-action" style="background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; cursor: default; font-size: 11.5px;" title="Keynote attendance is punched for the student attendee.">
                   <i class="ti ti-lock"></i> Student Keynote (View Only)
-                </span>
+</span>
                 {% else %}
                 <button type="button" onclick="openSeminarQrModal()" class="btn-card-action" style="background: #4f46e5;" id="cardMission3Btn">
                   <i class="ti ti-qrcode"></i> Show Badge to Coordinator
-                </button>
+</button>
                 {% endif %}
               {% endif %}
 
@@ -2564,7 +2564,7 @@
 
                   <span class="flow-step-circle-num">4</span> STEP 04 OF 06 &bull; EXPERT COUNSELLING
 
-                </span>
+</span>
 
                 <span class="points-tag">+40 pts</span>
 
@@ -2596,7 +2596,7 @@
 
                   {% endif %}
 
-                </span>
+</span>
 
               </div>
 
@@ -2604,16 +2604,16 @@
                 {% if passport.expert_meeting_completed or passport.counselling_completed %}
                   <button type="button" onclick="openExpertQrModal()" class="btn-card-action btn-completed" id="cardMission4Btn">
                     <i class="ti ti-check"></i> Punched by Counsellor (+40)
-                  </button>
+</button>
                 {% else %}
                   {% if role == 'parent' or is_parent or request.user.parent_profile %}
                   <span id="cardMission4Btn" class="btn-card-action" style="background: #faf5ff; color: #9333ea; border: 1px solid #e9d5ff; cursor: default; font-size: 11.5px;" title="Counselling sessions are attended by the student attendee.">
                     <i class="ti ti-lock"></i> Student Session (View Only)
-                  </span>
+</span>
                   {% else %}
                   <button type="button" onclick="openExpertQrModal()" class="btn-card-action" style="background: #9333ea;" id="cardMission4Btn">
                     <i class="ti ti-qrcode"></i> Show QR to Counsellor
-                  </button>
+</button>
                   {% endif %}
                 {% endif %}
               </div>
@@ -2634,7 +2634,7 @@
 
                   <span class="flow-step-circle-num">5</span> STEP 05 OF 06 &bull; TECH &amp; AI ARENA
 
-                </span>
+</span>
 
                 <span class="points-tag">+30 pts</span>
 
@@ -2666,7 +2666,7 @@
 
                   {% endif %}
 
-                </span>
+</span>
 
               </div>
 
@@ -2676,7 +2676,7 @@
 
                   <i class="ti ti-check"></i> Solved (+30)
 
-                </button>
+</button>
 
               {% else %}
 
@@ -2686,7 +2686,7 @@
 
                   <i class="ti ti-lock"></i> Student Quiz (View Only)
 
-                </span>
+</span>
 
                 {% else %}
 
@@ -2694,7 +2694,7 @@
 
                   <i class="ti ti-device-desktop"></i> Take Quiz (+30)
 
-                </button>
+</button>
 
                 {% endif %}
 
@@ -2716,7 +2716,7 @@
 
                   <span class="flow-step-circle-num">6</span> STEP 06 OF 06 &bull; LOGIC PUZZLE
 
-                </span>
+</span>
 
                 <span class="points-tag">+50 pts</span>
 
@@ -2748,7 +2748,7 @@
 
                   {% endif %}
 
-                </span>
+</span>
 
               </div>
 
@@ -2758,7 +2758,7 @@
 
                   <i class="ti ti-check"></i> Mastered (+50)
 
-                </button>
+</button>
 
               {% else %}
 
@@ -2768,7 +2768,7 @@
 
                   <i class="ti ti-lock"></i> Student Puzzle (View Only)
 
-                </span>
+</span>
 
                 {% else %}
 
@@ -2776,7 +2776,7 @@
 
                   <i class="ti ti-player-play"></i> Play Puzzle (+50)
 
-                </button>
+</button>
 
                 {% endif %}
 
@@ -2943,7 +2943,7 @@
             <span>Visited Universities</span>
             <span style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 12px;" id="modalVisitedBadge">
               <span id="modalVisitedCountNum">{{ visited_institutions|length|default:passport.universities_visited_count }}</span> of 3 Visited
-            </span>
+</span>
           </h3>
           <p style="margin: 0; font-size: 12.5px; color: #64748b;">
             Official booth punches recorded during your expo visits.
@@ -2963,7 +2963,7 @@
       </div>
       <span style="background: #7c3aed; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">
         Unlimited Access
-      </span>
+</span>
     </div>
     {% elif passport.universities_visited_count >= 3 %}
     <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
@@ -2974,7 +2974,7 @@
       </div>
       <span style="background: #f59e0b; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; white-space: nowrap;">
         3 / 3 Visited
-      </span>
+</span>
     </div>
     {% else %}
     <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
@@ -3000,7 +3000,7 @@
       <div style="text-align: right;">
         <span style="font-size: 12px; font-weight: 800; color: #1768ff; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 10px;">
           +10 XP / Booth
-        </span>
+</span>
       </div>
     </div>
 
@@ -3019,12 +3019,12 @@
             <div style="font-size: 12px; color: #64748b; display: flex; align-items: center; gap: 8px; margin-top: 3px; flex-wrap: wrap;">
               <span style="display: inline-flex; align-items: center; gap: 3px; color: #059669; font-weight: 700;">
                 <i class="ti ti-clock" style="font-size: 12px;"></i> {{ inst.timestamp }}
-              </span>
+</span>
               {% if inst.booth_number %}
               <span style="color: #cbd5e1;">&bull;</span>
               <span style="background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-weight: 600; color: #475569;">
                 Booth {{ inst.booth_number }}
-              </span>
+</span>
               {% endif %}
             </div>
           </div>
@@ -3032,12 +3032,12 @@
         <div style="text-align: right; flex-shrink: 0;">
           <span style="background: #ecfdf5; color: #059669; border: 1px solid #bbf7d0; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; display: inline-block;">
             {{ inst.points|default:"+20 XP" }}
-          </span>
+</span>
           {% if inst.slug %}
           <div style="margin-top: 4px;">
             <a href="{% url 'university_detail' inst.slug %}" target="_blank" style="font-size: 11.5px; color: #1768ff; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 2px;">
-              Details &rarr;
-            </a>
+              Details
+</a>
           </div>
           {% endif %}
         </div>
@@ -3072,7 +3072,7 @@
             </div>
             <span style="font-size: 11px; font-weight: 700; color: #94a3b8; background: #f1f5f9; padding: 2px 7px; border-radius: 6px;">
               Pending
-            </span>
+</span>
           </div>
           {% endif %}
         {% endfor %}
@@ -3083,10 +3083,10 @@
     <div style="display: flex; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 14px;">
       <button type="button" onclick="closeModal('visitedUniversitiesModal'); openBadgeQrModal();" class="btn-action-primary" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; font-size: 13px;">
         <i class="ti ti-qrcode"></i> <span>Show My Badge QR</span>
-      </button>
+</button>
       <button type="button" onclick="closeModal('visitedUniversitiesModal')" class="btn-quick-action btn-quick-ghost" style="padding: 9px 18px; font-size: 13px;">
         Close
-      </button>
+</button>
     </div>
 
   </div>
@@ -3156,8 +3156,8 @@
 
       <a href="{% url 'online_exam_portal' %}" class="btn-action-primary" style="width: auto; padding: 8px 18px;">
 
-        <i class="ti ti-pencil"></i> Launch Exam Portal Now &rarr;
-      </a>
+        <i class="ti ti-pencil"></i> Launch Exam Portal Now
+</a>
 
     </div>
 
@@ -3398,13 +3398,13 @@
 
             💡 Hint
 
-          </button>
+</button>
 
           <button type="button" onclick="restartCurrentPuzzleLevel()" class="btn-quick-action btn-quick-ghost" style="flex: 1; justify-content: center; padding: 8px 10px; font-size: 12px; font-weight: 700;">
 
             🔄 Restart Level
 
-          </button>
+</button>
 
         </div>
 
@@ -3516,13 +3516,13 @@
 
               3 Levels Required (Complete All):
 
-            </span>
+</span>
 
             <span id="puzzleLevelProgressBadge" style="font-size: 10.5px; font-weight: 800; color: #0f172a; background: #e2e8f0; padding: 2px 8px; border-radius: 10px;">
 
               Level 1 / 3
 
-            </span>
+</span>
 
           </div>
 
@@ -3532,19 +3532,19 @@
 
               🌱 Level 1: Easy
 
-            </button>
+</button>
 
             <button type="button" id="btnLevel2" onclick="selectPuzzleLevel(2)" style="flex: 1; background: #f8fafc; color: #64748b; border: 1px dashed #cbd5e1; font-size: 11px; font-weight: 800; border-radius: 8px; padding: 8px 6px; cursor: not-allowed; transition: all 0.15s; opacity: 0.65;">
 
               🔒 Level 2: Normal
 
-            </button>
+</button>
 
             <button type="button" id="btnLevel3" onclick="selectPuzzleLevel(3)" style="flex: 1; background: #f8fafc; color: #64748b; border: 1px dashed #cbd5e1; font-size: 11px; font-weight: 800; border-radius: 8px; padding: 8px 6px; cursor: not-allowed; transition: all 0.15s; opacity: 0.65;">
 
               🔒 Level 3: Hard
 
-            </button>
+</button>
 
           </div>
 
@@ -3558,7 +3558,7 @@
 
             Arrange 1-8 to Synchronize (+50 Pts)
 
-          </button>
+</button>
 
         </div>
 
@@ -3692,10 +3692,10 @@
     <div style="display: flex; gap: 10px; justify-content: center; margin-top: 14px; width: 100%;">
       <button type="button" onclick="window.print()" style="flex: 1; background: #1768ff; color: #ffffff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 14px rgba(23, 104, 255, 0.28); transition: background 0.15s ease;" onmouseover="this.style.background='#0d54d9';" onmouseout="this.style.background='#1768ff';">
         <i class="ti ti-printer"></i> Print / Save (PDF)
-      </button>
+</button>
       <button type="button" onclick="closeEliteIdCardModal()" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 650; cursor: pointer; transition: background 0.15s ease;" onmouseover="this.style.background='#f8fafc';" onmouseout="this.style.background='#ffffff';">
         Close
-      </button>
+</button>
     </div>
 
   </div>
@@ -3829,7 +3829,7 @@
     <div style="display: flex; justify-content: center;">
       <button type="button" onclick="closeModal('seminarQrModal')" class="btn-quick-action btn-quick-ghost" style="width: 100%;">
         Close
-      </button>
+</button>
     </div>
 
   </div>
@@ -3899,7 +3899,7 @@
     <div style="display: flex; justify-content: center;">
       <button type="button" onclick="closeModal('expertQrModal')" class="btn-quick-action btn-quick-ghost" style="min-width: 130px; font-weight: 700;">
         Close
-      </button>
+</button>
     </div>
 
   </div>
@@ -4026,11 +4026,11 @@
           {% if passport.aptitude_test_completed %}
             <span class="pre-expo-badge-completed">
               <i class="ti ti-check"></i> Completed
-            </span>
+</span>
           {% else %}
             <a href="{% url 'online_exam_portal' %}" target="_blank" onclick="closeModal('preExpoAlertModal')" class="pre-expo-btn pre-expo-btn-purple">
-              <span>Start Exam</span> &rarr;
-            </a>
+              <span>Start Exam</span>
+</a>
           {% endif %}
         </div>
       </div>
@@ -4053,11 +4053,11 @@
           {% if passport.tech_challenge_completed %}
             <span class="pre-expo-badge-completed">
               <i class="ti ti-check"></i> Completed
-            </span>
+</span>
           {% else %}
             <button type="button" onclick="closeModal('preExpoAlertModal'); openTechQuizModal();" class="pre-expo-btn pre-expo-btn-teal">
-              <span>Take Quiz</span> &rarr;
-            </button>
+              <span>Take Quiz</span>
+</button>
           {% endif %}
         </div>
       </div>
@@ -4080,11 +4080,11 @@
           {% if passport.puzzle_completed %}
             <span class="pre-expo-badge-completed">
               <i class="ti ti-check"></i> Completed
-            </span>
+</span>
           {% else %}
             <button type="button" onclick="closeModal('preExpoAlertModal'); openPuzzleModal();" class="pre-expo-btn pre-expo-btn-orange">
-              <span>Play Puzzle</span> &rarr;
-            </button>
+              <span>Play Puzzle</span>
+</button>
           {% endif %}
         </div>
       </div>
@@ -4100,11 +4100,11 @@
       <div style="display: flex; gap: 8px;">
         <button type="button" onclick="closeModal('preExpoAlertModal')" style="padding: 9px 18px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='#ffffff'">
           Dismiss
-        </button>
+</button>
         <button type="button" onclick="startNextPreExpoTask()" style="padding: 9px 20px; border-radius: 10px; border: none; background: #1768ff; color: #ffffff; font-size: 12.5px; font-weight: 750; cursor: pointer; box-shadow: 0 4px 12px rgba(23, 104, 255, 0.25); display: inline-flex; align-items: center; gap: 6px;">
           <span>Start Next Task</span>
           <i class="ti ti-arrow-right"></i>
-        </button>
+</button>
       </div>
     </div>
 
@@ -4250,7 +4250,7 @@
       } else {
         modalTask2.style.borderColor = '#fed7aa';
         modalTask2.style.background = '#fffaf5';
-        modalTask2Status.innerHTML = '<a href="/exam/" target="_blank" onclick="closeModal(\'preExpoAlertModal\')" class="pre-expo-btn pre-expo-btn-purple"><span>Start Exam</span> &rarr;</a>';
+        modalTask2Status.innerHTML = '<a href="/exam/" target="_blank" onclick="closeModal(\'preExpoAlertModal\')" class="pre-expo-btn pre-expo-btn-purple"><span>Start Exam</span></a>';
       }
     }
 
@@ -4265,7 +4265,7 @@
       } else {
         modalTask5.style.borderColor = '#fed7aa';
         modalTask5.style.background = '#fffaf5';
-        modalTask5Status.innerHTML = '<button type="button" onclick="closeModal(\'preExpoAlertModal\'); openTechQuizModal();" class="pre-expo-btn pre-expo-btn-teal"><span>Take Quiz</span> &rarr;</button>';
+        modalTask5Status.innerHTML = '<button type="button" onclick="closeModal(\'preExpoAlertModal\'); openTechQuizModal();" class="pre-expo-btn pre-expo-btn-teal"><span>Take Quiz</span></button>';
       }
     }
 
@@ -4280,7 +4280,7 @@
       } else {
         modalTask6.style.borderColor = '#fed7aa';
         modalTask6.style.background = '#fffaf5';
-        modalTask6Status.innerHTML = '<button type="button" onclick="closeModal(\'preExpoAlertModal\'); openPuzzleModal();" class="pre-expo-btn pre-expo-btn-orange"><span>Play Puzzle</span> &rarr;</button>';
+        modalTask6Status.innerHTML = '<button type="button" onclick="closeModal(\'preExpoAlertModal\'); openPuzzleModal();" class="pre-expo-btn pre-expo-btn-orange"><span>Play Puzzle</span></button>';
       }
     }
 
@@ -4306,7 +4306,7 @@
           </div>
           <span style="font-size:11.5px; font-weight:800; color:#166534; background:#bbf7d0; padding:6px 14px; border-radius:20px; display:inline-flex; align-items:center; gap:5px;">
             <i class="ti ti-bolt"></i> Fast-Track Ready
-          </span>
+</span>
         `;
       } else {
         const pendingCount = (!isM2 ? 1 : 0) + (!isM5 ? 1 : 0) + (!isM6 ? 1 : 0);
@@ -4328,8 +4328,8 @@
             </div>
           </div>
           <button type="button" style="padding:8px 16px; border-radius:8px; border:none; background:#d97706; color:#ffffff; font-size:12px; font-weight:750; cursor:pointer; white-space:nowrap; box-shadow:0 2px 8px rgba(217,119,6,0.25);">
-            View Pre-Expo Tasks &rarr;
-          </button>
+            View Pre-Expo Tasks
+</button>
         `;
       }
     }
@@ -5065,7 +5065,7 @@
           btnContainer.innerHTML = `
             <a id="cardMission2Btn" href="${examResultUrl}" class="btn-card-action btn-completed">
               <i class="ti ti-check"></i> View Result
-            </a>`;
+</a>`;
         } else if (btn2) {
           btn2.className = 'btn-card-action btn-completed';
           btn2.style.background = '';
@@ -5081,12 +5081,12 @@
             btnContainer.innerHTML = `
               <span id="cardMission2Btn" class="btn-card-action" style="background: #f3e8ff; color: #7c3aed; border: 1px solid #d8b4fe; cursor: default; font-size: 11.5px;" title="Exams can only be taken by the student attendee. Parents have view-only access.">
                 <i class="ti ti-lock"></i> Student Exam (View Only)
-              </span>`;
+</span>`;
           } else {
             btnContainer.innerHTML = `
               <a id="cardMission2Btn" href="/dashboard/exam/" class="btn-card-action" style="background: #7c3aed;">
-                <i class="ti ti-pencil"></i> Start Exam &rarr;
-              </a>`;
+                <i class="ti ti-pencil"></i> Start Exam
+</a>`;
           }
         } else if (btn2) {
           if (isParent) {
@@ -5099,7 +5099,7 @@
           } else {
             btn2.className = 'btn-card-action';
             btn2.style.background = '#7c3aed';
-            btn2.innerHTML = '<i class="ti ti-pencil"></i> Start Exam &rarr;';
+            btn2.innerHTML = '<i class="ti ti-pencil"></i> Start Exam';
           }
         }
 

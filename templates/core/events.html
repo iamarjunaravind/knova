@@ -1130,7 +1130,7 @@
                     {{ site_config.events_page_title|safe|default:"Regional &amp; Global Education Expo" }}
                     <span class="dash-live-badge">
                         {{ site_config.events_hero_badge|default:"2027" }}
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.events_page_subtitle|default:"Discover leading universities, explore academic opportunities, connect with education experts and take the next step towards your future." }}
@@ -1171,7 +1171,7 @@
                     >
                     <button type="button" class="clear-btn" id="eventClearBtn" onclick="clearEventSearch()" title="Clear search" style="display: none;">
                         <i class="ti ti-x"></i>
-                    </button>
+</button>
 
                     <!-- Suggestions Dropdown -->
                     <div class="search-suggestions-dropdown" id="eventSuggestionsBox" style="display: none;">
@@ -1184,10 +1184,10 @@
                 </div>
                 <button type="button" class="btn-apply-filters" id="eventSearchBtn" onclick="filterEventsLive(document.getElementById('eventSearchInput').value)">
                     <i class="ti ti-search"></i> Search
-                </button>
+</button>
                 <a href="{% url 'public_register' %}" class="btn-map-companion" style="text-decoration: none;">
                     <i class="ti ti-ticket"></i> {{ site_config.events_card_btn_register|default:"Register for Expo" }}
-                </a>
+</a>
             </div>
 
             <!-- Row 2: City Quick Filters & Actions -->
@@ -1195,29 +1195,29 @@
                 <div class="city-chips-list">
                     <span style="font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px;">
                         <i class="ti ti-map-pin"></i> Cities:
-                    </span>
+</span>
                     <button type="button" class="city-chip-btn active" onclick="filterCity('all', this)">
                         All GCC Expos
-                    </button>
+</button>
                     <button type="button" class="city-chip-btn" onclick="filterCity('bahrain', this)">
                         Bahrain
-                    </button>
+</button>
                     <button type="button" class="city-chip-btn" onclick="filterCity('doha', this)">
                         Doha
-                    </button>
+</button>
                     <button type="button" class="city-chip-btn" onclick="filterCity('khobar', this)">
                         Al Khobar
-                    </button>
+</button>
                 </div>
 
                 <div class="filter-links-right">
                     <a href="{% url 'public_expo_map' %}" class="btn-quick-cta btn-quick-map">
                         <i class="ti ti-map-2"></i> {{ site_config.events_btn_map_text|default:"Hall Map & Zones" }}
-                    </a>
+</a>
                     {% if request.user.is_authenticated %}
                     <a href="{% url 'my_expo' %}" class="btn-quick-cta btn-quick-pass">
                         <i class="ti ti-compass"></i> {{ site_config.events_btn_myexpo_text|default:"My Expo Hub" }}
-                    </a>
+</a>
                     {% endif %}
                 </div>
             </div>
@@ -1236,15 +1236,15 @@
                 {% if featured_event.is_ended %}
                 <span class="featured-badge-overlay" style="background:#dc2626; color:#ffffff;">
                     <i class="ti ti-clock-off"></i> EVENT ENDED
-                </span>
+</span>
                 {% else %}
                 <span class="featured-badge-overlay">
                     <i class="ti ti-flame"></i> {{ site_config.events_featured_badge|default:"CONFIRMED 2027" }}
-                </span>
+</span>
                 {% endif %}
                 <span class="featured-city-overlay">
                     <i class="ti ti-map-pin"></i> {{ featured_event.city }}
-                </span>
+</span>
             </div>
 
             <div class="featured-card-content">
@@ -1275,18 +1275,18 @@
                         {% if featured_event.is_ended %}
                         <span class="btn-f-primary" style="background:#94a3b8; border-color:#94a3b8; cursor:not-allowed; pointer-events:none;">
                             <i class="ti ti-clock-off"></i> Event Ended
-                        </span>
+</span>
                         {% else %}
                         <a href="{% if request.user.is_authenticated %}{% url 'my_expo' %}{% else %}{% url 'public_register' %}{% endif %}" class="btn-f-primary">
-                            <i class="ti ti-ticket"></i> {{ site_config.events_featured_btn1_text|default:"Register for Expo" }} &rarr;
-                        </a>
+                            <i class="ti ti-ticket"></i> {{ site_config.events_featured_btn1_text|default:"Register for Expo" }}
+</a>
                         {% endif %}
                         <a href="{% url 'public_expo_map' %}" class="btn-f-secondary">
                             <i class="ti ti-map"></i> {{ site_config.events_featured_btn2_text|default:"View Hall Map" }}
-                        </a>
+</a>
                         <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ featured_event.name|urlencode }}&dates=20271025T070000Z/20271026T160000Z&details=KNOVA+Global+Education+Expo&location={{ featured_event.venue|urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-f-secondary" title="Add to Google Calendar">
                             <i class="ti ti-calendar-plus"></i> {{ site_config.events_featured_btn3_text|default:"Add to Calendar" }}
-                        </a>
+</a>
                     </div>
                 </div>
             </div>
@@ -1300,7 +1300,7 @@
         <h2><i class="ti ti-compass"></i> {{ site_config.events_calendar_heading|default:"GCC City Tour Calendar" }}</h2>
         <span style="font-size: 12px; color: #64748b;">
             {{ site_config.events_calendar_subtitle|default:"Confirmed multi-city higher education exhibitions and keynote auditoriums across the Gulf region." }}
-        </span>
+</span>
     </div>
 
     <!-- 4-Column Compact Tour Events Grid -->
@@ -1346,7 +1346,7 @@
                 <div class="tour-specs-matrix" style="display: flex; align-items: center; justify-content: center; min-height: 82px; padding: 12px 0;">
                     <span style="display: inline-flex; align-items: center; gap: 7px; background: rgba(23, 104, 255, 0.08); border: 1px solid rgba(23, 104, 255, 0.22); color: #1768ff; font-size: 13px; font-weight: 800; padding: 8px 20px; border-radius: 20px; letter-spacing: 0.3px;">
                         <i class="ti ti-clock"></i> Announcing Soon
-                    </span>
+</span>
                 </div>
                 {% endif %}
 
@@ -1355,15 +1355,15 @@
                     {% if event.is_ended %}
                     <span class="btn-tour-primary" style="background:#94a3b8; border-color:#94a3b8; cursor:not-allowed; pointer-events:none;">
                         <i class="ti ti-clock-off"></i> Event Ended
-                    </span>
+</span>
                     {% else %}
                     <a href="{% if request.user.is_authenticated %}{% url 'my_expo' %}{% else %}{% url 'public_register' %}{% endif %}" class="btn-tour-primary">
                         <i class="ti ti-ticket"></i> {{ site_config.events_card_btn_register|default:"Register for Expo" }}
-                    </a>
+</a>
                     {% endif %}
                     <a href="{% url 'public_expo_map' %}" class="btn-tour-secondary" title="View floor layout">
                         <i class="ti ti-map"></i> {{ site_config.events_card_btn_map|default:"Floor Plan" }}
-                    </a>
+</a>
                 </div>
             </div>
         </div>

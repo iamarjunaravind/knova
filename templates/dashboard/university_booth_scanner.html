@@ -195,7 +195,7 @@
         <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0a1936;">Booth Visitor Attendance Punch Scanner</h2>
         <span class="scanner-booth-badge">
           {{ booth.booth_number|default:"Booth Assigned" }} &bull; {{ booth.hall_name|default:"Expo Floor" }}
-        </span>
+</span>
       </div>
       <p style="margin: 4px 0 0; font-size: 13.5px; color: #64748b;">
         Punch visitor/student attendance at <strong>{{ university.name }}</strong> booth. Punching attendance immediately unlocks the student's full academic dossier & documents.
@@ -206,10 +206,10 @@
   <div class="scanner-header-actions">
     <a href="{% url 'university_attended_students' %}" class="btn" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
       <i data-feather="users" style="width: 15px; height: 15px;"></i> View Attended Roster ({{ total_punched }})
-    </a>
+</a>
     <a href="{% url 'university_staff_dashboard' %}" class="btn" style="background: #fff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 8px; text-decoration: none;">
-      &larr; Back to Dashboard
-    </a>
+ Back to Dashboard
+</a>
   </div>
 </div>
 
@@ -228,7 +228,7 @@
         <div style="display: flex; gap: 8px;">
           <button id="btnToggleCamera" onclick="toggleCamera()" class="btn" style="background: #1768ff; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
             <i data-feather="video" style="width: 14px; height: 14px;"></i> <span id="cameraBtnText">Start Camera</span>
-          </button>
+</button>
         </div>
       </div>
 
@@ -267,7 +267,7 @@
               onfocus="this.style.borderColor='#1768ff'" onblur="this.style.borderColor='#cbd5e1'">
             <button type="submit" id="btnSubmitPunch" class="btn" style="background: #1768ff; color: #fff; font-weight: 700; font-size: 13.5px; padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(23,104,255,0.25);">
               <i data-feather="check-circle" style="width: 16px; height: 16px;"></i> Punch Attendance
-            </button>
+</button>
           </div>
         </div>
 
@@ -298,7 +298,7 @@
             {% for s in recent_students|slice:":6" %}
             <button type="button" onclick="quickPunch('{{ s.registration_id|default:s.email }}')" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 6px; cursor: pointer;">
               + {{ s.full_name }} ({{ s.registration_id|default:s.email|slice:":14" }})
-            </button>
+</button>
             {% endfor %}
           </div>
         </div>
@@ -322,12 +322,12 @@
             <h3 id="stuName" style="margin: 0; font-size: 17px; font-weight: 800; color: #0a1936; word-break: break-word;">Student Name</h3>
             <span id="stuBadgePill" style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-top: 2px; word-break: break-word;">
               Badge Verified
-            </span>
+</span>
           </div>
         </div>
         <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 750; padding: 3px 9px; border-radius: 20px; white-space: nowrap;">
           ✓ Attendance Punched
-        </span>
+</span>
       </div>
 
       <!-- Contact Info -->
@@ -354,7 +354,7 @@
       <div style="background: #ffffff; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
         <span style="color: #1768ff; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">
           🎓 Academic Record & Qualifications
-        </span>
+</span>
         <div class="scanner-responsive-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
           <div><span style="color: #64748b;">Current Education:</span> <strong id="stuEdu">Undergraduate</strong></div>
           <div><span style="color: #64748b;">Grades / GPA:</span> <strong id="stuGrades">3.8 GPA</strong></div>
@@ -367,7 +367,7 @@
       <div style="background: #ffffff; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
         <span style="color: #8b5cf6; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">
           🎯 Program & Admission Preferences
-        </span>
+</span>
         <div class="scanner-responsive-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
           <div><span style="color: #64748b;">Desired Degree:</span> <strong id="stuDegree">Master's</strong></div>
           <div><span style="color: #64748b;">Preferred Field:</span> <strong id="stuProgram">Computer Science</strong></div>
@@ -380,7 +380,7 @@
       <div style="background: #ffffff; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
         <span style="color: #f59e0b; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">
           📁 Student Academic Documents
-        </span>
+</span>
         <div id="stuDocsList" style="font-size: 12px; color: #64748b;">
           No documents uploaded yet.
         </div>
@@ -389,8 +389,8 @@
       <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #64748b; flex-wrap: wrap; gap: 8px;">
         <span>Punched: <strong id="stuPunchTime">Just now</strong></span>
         <a id="stuMsgBtn" href="#" class="btn" style="background: #1768ff; color: #fff; font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 6px; text-decoration: none;">
-          Send Direct Message &rarr;
-        </a>
+          Send Direct Message
+</a>
       </div>
     </div>
 
@@ -413,7 +413,7 @@
         </h4>
         <span style="font-size: 11.5px; font-weight: 700; color: #10b981; background: #ecfdf5; padding: 2px 8px; border-radius: 12px;">
           {{ total_punched }} Punched
-        </span>
+</span>
       </div>
 
       <div id="recentPunchesList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;">
@@ -636,7 +636,7 @@ function renderStudentCard(s) {
     s.documents.forEach(d => {
       docsHtml += `<a href="${d.url}" target="_blank" style="color: #1768ff; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 4px;">
         📄 ${d.title} <span style="color: #94a3b8; font-size: 11px;">(${d.uploaded_at})</span>
-      </a>`;
+</a>`;
     });
     docsHtml += '</div>';
     docsContainer.innerHTML = docsHtml;

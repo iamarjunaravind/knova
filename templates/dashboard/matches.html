@@ -314,7 +314,7 @@
                     style="display:inline-flex; align-items:center; gap:6px; background:{% if match.is_booked %}#ecfdf5{% else %}#1768ff{% endif %}; color:{% if match.is_booked %}#059669{% else %}#ffffff{% endif %}; border:1px solid {% if match.is_booked %}#a7f3d0{% else %}#1768ff{% endif %}; padding:7px 18px; border-radius:8px; font-weight:750; font-size:13px; cursor:pointer; transition:all 0.15s ease; box-shadow:{% if match.is_booked %}none{% else %}0 2px 8px rgba(23,104,255,0.22){% endif %};"
                     onclick="bookMatchCourse(this, '{{ match.course.university.id }}', '{{ match.course.name|escapejs }}')">
                 {% if match.is_booked %}<i class="ti ti-check"></i> Booked{% else %}<i class="ti ti-calendar-event"></i> Book Course{% endif %}
-            </button>
+</button>
         </div>
     </div>
     {% empty %}

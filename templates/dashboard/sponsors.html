@@ -19,14 +19,14 @@
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
     <a href="{% url 'dashboard_export_generic' 'sponsor' %}?format=excel" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#ecfdf5; border:1px solid #a7f3d0; color:#059669;">
       <i data-feather="file" style="width:14px; height:14px;"></i> Excel
-    </a>
+</a>
     <a href="{% url 'dashboard_export_generic' 'sponsor' %}?format=csv" class="btn btn-outline-secondary" style="height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:12.5px; border-radius:8px; padding:0 14px; text-decoration:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8;">
       <i data-feather="file-text" style="width:14px; height:14px;"></i> CSV
-    </a>
+</a>
     {% if not request.user|has_role:'sponsor' %}
     <a href="{% url 'sponsor_create' %}" style="background:#1768ff; border:1px solid #1768ff; color:#ffffff; height:38px; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:13px; border-radius:8px; padding:0 16px; text-decoration:none; box-shadow:0 2px 6px rgba(23, 104, 255, 0.25);">
       <i data-feather="plus" style="width:14px; height:14px;"></i> Add New Sponsor
-    </a>
+</a>
     {% endif %}
   </div>
 </div>
@@ -102,12 +102,12 @@
 
     <button type="submit" style="background: #1768ff; color: #ffffff; border: none; padding: 0 16px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(23,104,255,0.25); height: 36px; white-space: nowrap;">
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
-    </button>
+</button>
 
     {% if category or start_date or end_date or sort_by != 'name' %}
     <a href="{% url 'dashboard_sponsors' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
-    </a>
+</a>
     {% endif %}
   </form>
 </div>
@@ -174,7 +174,7 @@
                 {% if sp.website %}
                 <a href="{{ sp.website }}" target="_blank" rel="noopener" style="font-size: 11.5px; color: #1768ff; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-weight: 550;">
                   <i data-feather="external-link" style="width: 12px; height: 12px;"></i> {{ sp.website|truncatechars:32 }}
-                </a>
+</a>
                 {% else %}
                 <span style="font-size: 11.5px; color: #94a3b8;">Official Partner</span>
                 {% endif %}
@@ -187,27 +187,27 @@
             {% if sp.category == 'Platinum' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #1e293b; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="shield" style="width: 12px; height: 12px; color: #64748b;"></i> Platinum
-              </span>
+</span>
             {% elif sp.category == 'Gold' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fffbeb; border: 1.5px solid #fde68a; color: #b45309; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="award" style="width: 12px; height: 12px; color: #d97706;"></i> Gold
-              </span>
+</span>
             {% elif sp.category == 'Silver' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #f1f5f9; border: 1.5px solid #e2e8f0; color: #475569; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="star" style="width: 12px; height: 12px; color: #94a3b8;"></i> Silver
-              </span>
+</span>
             {% elif sp.category == 'Bronze' %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fff7ed; border: 1.5px solid #fed7aa; color: #c2410c; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="bookmark" style="width: 12px; height: 12px; color: #ea580c;"></i> Bronze
-              </span>
+</span>
             {% elif sp.category %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e40af; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="tag" style="width: 12px; height: 12px; color: #3b82f6;"></i> {{ sp.category }}
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;">
                 General Partner
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -229,11 +229,11 @@
             {% if sp.is_verified %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="check" style="width: 12px; height: 12px;"></i> Verified
-              </span>
+</span>
             {% else %}
               <span style="display: inline-flex; align-items: center; gap: 5px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
                 <i data-feather="clock" style="width: 12px; height: 12px;"></i> Pending
-              </span>
+</span>
             {% endif %}
           </td>
 
@@ -247,12 +247,12 @@
               <!-- Edit Sponsor -->
               <a href="{% url 'sponsor_update' sp.pk %}" title="Edit Sponsor Details" style="background: #ffffff; border: 1px solid #cbd5e1; color: #334155; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#f1f5f9';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="edit-2" style="width: 12px; height: 12px;"></i> Edit
-              </a>
+</a>
 
               <!-- Delete Sponsor -->
               <a href="{% url 'sponsor_delete' sp.pk %}" title="Delete Sponsor" style="background: #ffffff; border: 1px solid #fed7aa; color: #ea580c; padding: 5px 9px; border-radius: 6px; font-weight: 750; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s ease;" onmouseover="this.style.background='#fff7ed';" onmouseout="this.style.background='#ffffff';">
                 <i data-feather="trash-2" style="width: 12px; height: 12px;"></i> Delete
-              </a>
+</a>
 
             </div>
           </td>
@@ -268,7 +268,7 @@
             <p style="font-size: 12.5px; color: #64748b; margin: 0 0 16px 0;">No sponsor records match your selected filter criteria.</p>
             <a href="{% url 'dashboard_sponsors' %}" style="display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 16px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none;">
               Reset Filters
-            </a>
+</a>
           </td>
         </tr>
         {% endfor %}

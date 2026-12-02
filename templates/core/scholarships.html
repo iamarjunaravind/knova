@@ -1031,7 +1031,7 @@
                 <div class="dash-breadcrumb-bar">
                     <span class="dash-badge-pill">
                         <i class="ti ti-award"></i> FINANCIAL AID
-                    </span>
+</span>
                     <span class="dash-crumb-sep">/</span>
                     <span class="dash-crumb-text">Global Scholarships</span>
                 </div>
@@ -1039,7 +1039,7 @@
                     {{ site_config.scholarships_page_title|safe|default:"Global Scholarships <span class='gradient-text'>&amp; Grants</span>" }}
                     <span class="dash-live-badge">
                         <span class="dash-live-dot"></span> 2026/27 AWARDS
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.scholarships_page_subtitle|default:"Browse, filter, and compare verified merit awards, full-tuition waivers, and global institutional grants." }}
@@ -1115,7 +1115,7 @@
                         >
                         <button type="button" class="clear-btn" id="schClearBtn" onclick="clearSchSearch()" title="Clear search" style="{% if not q %}display:none;{% endif %}">
                             <i class="ti ti-x"></i>
-                        </button>
+</button>
 
                         <!-- Autocomplete Suggestions Dropdown -->
                         <div class="search-suggestions-dropdown" id="schSuggestionsBox" style="display: none;">
@@ -1129,7 +1129,7 @@
                     </div>
                     <button type="submit" class="btn-apply-filters" id="schSubmitBtn">
                         <i class="ti ti-search"></i> Search
-                    </button>
+</button>
                 </div>
 
                 <!-- Row 2: Five Curated Dropdowns -->
@@ -1212,36 +1212,36 @@
                         <span class="popular-label"><i class="ti ti-sparkles"></i> Popular:</span>
                         <a href="{% url 'public_scholarships' %}" class="popular-chip {% if not q and not selected_coverage and not selected_field and not selected_level and not selected_country %}active{% endif %}">
                             All
-                        </a>
+</a>
                         <a href="?coverage=Full" class="popular-chip {% if selected_coverage == 'Full' %}active{% endif %}">
                             100% Full Rides
-                        </a>
+</a>
                         <a href="?field=Computer+Science+%26+AI" class="popular-chip {% if selected_field == 'Computer Science & AI' %}active{% endif %}">
                             Computer Science &amp; AI
-                        </a>
+</a>
                         <a href="?field=Engineering+%26+Technology" class="popular-chip {% if selected_field == 'Engineering & Technology' %}active{% endif %}">
                             Engineering
-                        </a>
+</a>
                         <a href="?field=Business+%26+Finance" class="popular-chip {% if selected_field == 'Business & Finance' %}active{% endif %}">
                             Business &amp; Finance
-                        </a>
+</a>
                         <a href="?level=Undergraduate" class="popular-chip {% if selected_level == 'Undergraduate' %}active{% endif %}">
                             Undergraduate
-                        </a>
+</a>
                         <a href="?level=Postgraduate" class="popular-chip {% if selected_level == 'Postgraduate' %}active{% endif %}">
                             Postgraduate
-                        </a>
+</a>
                     </div>
 
                     <div class="filter-actions-right">
                         {% if q or selected_country or selected_university or selected_field or selected_level or selected_coverage or selected_deadline or selected_sort %}
                         <a href="{% url 'public_scholarships' %}" class="reset-filters-link">
                             <i class="ti ti-rotate-clockwise"></i> Reset Filters
-                        </a>
+</a>
                         {% endif %}
                         <a href="{% url 'scholarship_exam_booking' %}" class="popular-chip" style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); font-weight: 700;">
                             <i class="ti ti-calendar-check"></i> Book Exam Slot
-                        </a>
+</a>
                     </div>
                 </div>
             </form>
@@ -1274,7 +1274,7 @@
                 <div class="uni-meta">
                     <a href="{% url 'university_detail' scholarship.university.slug %}" class="uni-name-text" title="{{ scholarship.university.name }}">
                         {{ scholarship.university.name }}
-                    </a>
+</a>
                     <div class="uni-location-text">
                         <i class="ti ti-map-pin"></i>
                         <span>{{ scholarship.university.profile.location_state_country|default:"Global Campus" }}</span>
@@ -1282,7 +1282,7 @@
                 </div>
                 <button class="card-bookmark-btn" onclick="toggleBookmark(this, '{{ scholarship.id }}')" title="Shortlist Scholarship" aria-label="Bookmark">
                     <i class="ti ti-bookmark"></i>
-                </button>
+</button>
             </div>
 
             <!-- Scholarship Title -->
@@ -1294,7 +1294,7 @@
             <div class="sch-tags-row">
                 <span class="category-chip">
                     {{ scholarship.field_of_study|default:"General Merit" }}
-                </span>
+</span>
                 {% if scholarship.coverage_type == 'Full' or '100%' in scholarship.amount %}
                 <span class="coverage-chip coverage-full">100% Full Tuition</span>
                 {% elif scholarship.coverage_type == 'Partial' or 'Waiver' in scholarship.amount %}
@@ -1318,7 +1318,7 @@
                         {% else %}
                             Rolling
                         {% endif %}
-                    </span>
+</span>
                 </div>
                 <div class="spec-item">
                     <span class="spec-lbl"><i class="ti ti-percentage"></i> Coverage</span>
@@ -1352,20 +1352,20 @@
                     {% if has_qualified_exam_score %}
                     <a href="{% url 'scholarship_exam_booking' %}?scholarship_id={{ scholarship.id }}" class="btn-sch-primary">
                         <i class="ti ti-bolt"></i> Apply &bull; Book
-                    </a>
+</a>
                     {% else %}
                     <a href="{% url 'dashboard_scholarships' %}" class="btn-sch-primary" style="background: #f59e0b; border-color: #f59e0b;" title="Earn 35+ marks in the Aptitude Test to unlock">
                         <i class="ti ti-lock"></i> 35+ Marks to Apply
-                    </a>
+</a>
                     {% endif %}
                 {% else %}
                 <a href="{% url 'portal_login' %}?next={% url 'dashboard_scholarships' %}" class="btn-sch-primary">
                     <i class="ti ti-lock"></i> Score 35+ to Apply
-                </a>
+</a>
                 {% endif %}
                 <a href="{% url 'university_detail' scholarship.university.slug %}" class="btn-sch-secondary" title="View University Profile">
                     Uni <i class="ti ti-arrow-up-right"></i>
-                </a>
+</a>
             </div>
         </div>
         {% empty %}
@@ -1375,7 +1375,7 @@
             <p style="color: #64748b; font-size: 13.5px; max-width: 480px; margin: 0 auto 18px auto;">No scholarships matched your current filters. Try searching with different keywords or clearing your filters.</p>
             <a href="{% url 'public_scholarships' %}" class="btn-apply-filters" style="text-decoration: none; display: inline-flex;">
                 <i class="ti ti-rotate-clockwise"></i> Clear All Filters
-            </a>
+</a>
         </div>
         {% endfor %}
     </div>
@@ -1389,7 +1389,7 @@
 
         <span style="padding: 7px 14px; background: #1768ff; color: #fff; border-radius: 8px; font-weight: 800; font-size: 12px;">
             Page {{ scholarships.number }} of {{ scholarships.paginator.num_pages }}
-        </span>
+</span>
 
         {% if scholarships.has_next %}
             <a href="?page={{ scholarships.next_page_number }}{% if q %}&q={{ q }}{% endif %}{% if selected_country %}&country={{ selected_country }}{% endif %}{% if selected_university %}&university={{ selected_university }}{% endif %}{% if selected_field %}&field={{ selected_field }}{% endif %}{% if selected_level %}&level={{ selected_level }}{% endif %}{% if selected_coverage %}&coverage={{ selected_coverage }}{% endif %}{% if selected_sort %}&sort_by={{ selected_sort }}{% endif %}" style="padding: 7px 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0a1936; font-weight: 700; font-size: 12px; text-decoration: none;">Next &raquo;</a>

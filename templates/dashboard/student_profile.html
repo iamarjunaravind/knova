@@ -479,11 +479,11 @@
       <div class="profile-hero-actions">
         <button type="button" class="btn-hero-action btn-hero-edit" id="btnToggleEdit" onclick="toggleEditMode()">
           <i data-feather="edit-2" style="width: 14px; height: 14px;"></i> <span id="btnEditText">{% if edit_mode %}View Profile{% else %}Edit Profile{% endif %}</span>
-        </button>
+</button>
 
         <a href="{% url 'dashboard_index' %}" class="btn-hero-action btn-hero-badge">
           <i data-feather="compass" style="width: 14px; height: 14px;"></i> My Expo Hub
-        </a>
+</a>
       </div>
     </div>
   </div>
@@ -501,8 +501,8 @@
         </div>
       </div>
       <a href="{% url 'dashboard_index' %}" style="background: #10b981; color: #ffffff; font-weight: 700; font-size: 12.5px; padding: 8px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-        <i data-feather="credit-card" style="width: 14px; height: 14px;"></i> View Student ID Card &rarr;
-      </a>
+        <i data-feather="credit-card" style="width: 14px; height: 14px;"></i> View Student ID Card
+</a>
     </div>
   {% else %}
     <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 14px; padding: 16px 20px; margin-bottom: 22px;">
@@ -517,8 +517,8 @@
           </div>
         </div>
         <button type="button" onclick="toggleEditMode(true)" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; font-weight: 750; font-size: 12.5px; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-          <i data-feather="edit-3" style="width: 14px; height: 14px;"></i> Complete Missing Details &rarr;
-        </button>
+          <i data-feather="edit-3" style="width: 14px; height: 14px;"></i> Complete Missing Details
+</button>
       </div>
       <!-- Progress bar -->
       <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 9999px; overflow: hidden;">
@@ -556,7 +556,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:750; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Edit
-            </button>
+</button>
           </div>
 
           <div class="info-fields-grid">
@@ -612,7 +612,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:750; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Edit
-            </button>
+</button>
           </div>
 
           <div class="info-fields-grid">
@@ -666,7 +666,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:750; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Edit
-            </button>
+</button>
           </div>
 
           <div class="info-fields-grid">
@@ -686,7 +686,7 @@
                 {% else %}
                   <span class="muted">Not specified</span>
                 {% endif %}
-              </span>
+</span>
             </div>
             <div class="info-field-item">
               <span class="info-field-label">Interested in Career Counselling?</span>
@@ -698,7 +698,7 @@
                 {% else %}
                   <span class="muted">Not specified</span>
                 {% endif %}
-              </span>
+</span>
             </div>
             <div class="info-field-item" style="grid-column: span 2;">
               <span class="info-field-label">Have You Shortlisted Universities?</span>
@@ -710,7 +710,7 @@
                 {% else %}
                   <span class="muted">Not specified</span>
                 {% endif %}
-              </span>
+</span>
             </div>
             <div class="info-field-item" style="grid-column: span 2;">
               <span class="info-field-label">Preferred Course / Field of Study</span>
@@ -736,7 +736,7 @@
             </h3>
             <button type="button" onclick="toggleEditMode()" style="background:none; border:none; color:#1768ff; font-size:12.5px; font-weight:750; cursor:pointer; display:flex; align-items:center; gap:4px;">
               <i data-feather="edit" style="width:13px; height:13px;"></i> Edit
-            </button>
+</button>
           </div>
 
           <div class="info-fields-grid">
@@ -798,7 +798,7 @@
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <a href="{% url 'dashboard_index' %}" class="btn-save-profile" style="justify-content: center; text-decoration: none; font-size: 12.5px;">
               <i data-feather="external-link" style="width: 14px; height: 14px;"></i> Open in Expo Hub
-            </a>
+</a>
           </div>
         </div>
 
@@ -846,15 +846,15 @@
             <a href="{% url 'dashboard_matches' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="zap" style="width:14px; height:14px; color:#1768ff;"></i> AI University Matches</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
             <a href="{% url 'dashboard_scholarships' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="award" style="width:14px; height:14px; color:#10b981;"></i> Scholarships Hub</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
             <a href="{% url 'knova_challenge' %}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; color:#0f172a; text-decoration:none; font-size:12.5px; font-weight:650; transition:background 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f8fafc'">
               <span style="display:flex; align-items:center; gap:8px;"><i data-feather="target" style="width:14px; height:14px; color:#f59e0b;"></i> KNOVA Challenge</span>
               <i data-feather="chevron-right" style="width:14px; height:14px; color:#94a3b8;"></i>
-            </a>
+</a>
           </div>
         </div>
 
@@ -875,7 +875,7 @@
         </h3>
         <button type="button" onclick="toggleEditMode()" class="btn-cancel-edit" style="padding: 6px 12px; font-size: 12px;">
           <i data-feather="x" style="width: 12px; height: 12px;"></i> Close Form
-        </button>
+</button>
       </div>
 
       <form method="POST" action="{% url 'dashboard_student_profile' %}" id="profileForm">
@@ -1387,7 +1387,7 @@
           <button type="button" class="btn-cancel-edit" onclick="toggleEditMode()">Cancel</button>
           <button type="submit" class="btn-save-profile">
             <i data-feather="check" style="width: 15px; height: 15px;"></i> Save &amp; Update Profile
-          </button>
+</button>
         </div>
       </form>
     </div>

@@ -185,7 +185,7 @@
         <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0a1936;">Seminar Hall Attendance Punch Scanner</h2>
         <span class="scanner-booth-badge">
           {{ hall_name }}
-        </span>
+</span>
       </div>
       <p style="margin: 4px 0 0; font-size: 13.5px; color: #64748b;">
         Scan student visitor badges to verify attendance for keynote presentations & panel workshops. Awards <strong>+25 pts</strong> per session.
@@ -196,10 +196,10 @@
   <div class="scanner-header-actions">
     <a href="{% url 'seminar_attendance_roster' %}" class="btn" style="background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
       <i data-feather="users" style="width: 15px; height: 15px;"></i> View Attendance Roster
-    </a>
+</a>
     <a href="{% url 'dashboard_index' %}" class="btn" style="background: #fff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 8px; text-decoration: none;">
-      &larr; Dashboard
-    </a>
+ Dashboard
+</a>
   </div>
 </div>
 
@@ -227,7 +227,7 @@
       <div><strong>Date:</strong> {{ selected_session.date|date:"M d, Y" }}</div>
       <span style="background: #ecfdf5; color: #059669; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 20px;">
         {{ total_punched_for_session }} Checked In
-      </span>
+</span>
     </div>
     {% endif %}
   </form>
@@ -247,7 +247,7 @@
         </h3>
         <button id="btnToggleCamera" onclick="toggleCamera()" class="btn" style="background: #1768ff; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
           <i data-feather="video" style="width: 14px; height: 14px;"></i> <span id="cameraBtnText">Start Camera</span>
-        </button>
+</button>
       </div>
 
       <!-- Viewfinder -->
@@ -284,7 +284,7 @@
               onfocus="this.style.borderColor='#1768ff'" onblur="this.style.borderColor='#cbd5e1'">
             <button type="submit" id="btnSubmitPunch" class="btn" style="background: #10b981; color: #fff; font-weight: 700; font-size: 13.5px; padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(16,185,129,0.25);">
               <i data-feather="check-circle" style="width: 16px; height: 16px;"></i> Punch Seminar
-            </button>
+</button>
           </div>
         </div>
 
@@ -316,7 +316,7 @@
         </div>
         <span style="background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px;">
           ✓ Attendance Verified
-        </span>
+</span>
       </div>
 
       <div style="background: #ffffff; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px; font-size: 12.5px;">
@@ -362,7 +362,7 @@
         </h4>
         <span style="font-size: 11.5px; font-weight: 700; color: #10b981; background: #ecfdf5; padding: 2px 8px; border-radius: 12px;">
           {{ total_punched_for_session }} Checked-in
-        </span>
+</span>
       </div>
 
       <div id="recentSeminarPunchesList" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;">

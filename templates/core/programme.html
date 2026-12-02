@@ -433,7 +433,7 @@
                 <div class="dash-breadcrumb-bar">
                     <span class="dash-badge-pill">
                         <i class="ti ti-calendar-event"></i> SCHEDULE
-                    </span>
+</span>
                     <span class="dash-crumb-sep">/</span>
                     <span class="dash-crumb-text">Expo Programme</span>
                 </div>
@@ -441,7 +441,7 @@
                     {{ site_config.programme_page_title|safe|default:"Expo Programme <span class='gradient-text'>&amp; Masterclass Schedule</span>" }}
                     <span class="dash-live-badge">
                         <span class="dash-live-dot"></span> CONFIRMED TIMELINE
-                    </span>
+</span>
                 </h1>
                 <p class="dash-subtitle-text">
                     {{ site_config.programme_page_subtitle|default:"Keynote lectures, university admissions masterclasses, and on-spot scholarship assessment slots." }}
@@ -508,10 +508,10 @@
             <div style="display: flex; gap: 8px;">
                 <a href="{% static 'assets/KNOVA_2027_FLOORPLAN.pdf' %}" target="_blank" class="btn-download-pdf">
                     <i class="ti ti-download"></i> Download Full Agenda (PDF)
-                </a>
+</a>
                 <a href="{% url 'public_register' %}" class="btn-download-pdf" style="background: #1768ff; color: #fff; border-color: #1768ff;">
                     <i class="ti ti-ticket"></i> Register for Expo
-                </a>
+</a>
             </div>
         </div>
 {% endif %}
@@ -537,7 +537,7 @@
             <div>
                 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ session.title|urlencode }}&details={{ session.hall_name|urlencode }}" target="_blank" class="btn-session-remind">
                     <i class="ti ti-calendar-plus"></i> Add to Cal
-                </a>
+</a>
             </div>
         </div>
         {% empty %}
@@ -547,7 +547,7 @@
             <p style="color: #64748b; font-size: 13.5px; max-width: 480px; margin: 0 auto 16px auto;">The conference schedule and keynote masterclasses will appear here once published in the database.</p>
             <a href="{% url 'public_register' %}" class="btn-session-remind" style="text-decoration: none; display: inline-flex; height: 38px; padding: 0 20px; background: #1768ff; color: #fff; border-color: #1768ff; border-radius: 8px;">
                 Register for Live Alerts
-            </a>
+</a>
         </div>
         {% endfor %}
     </div>
@@ -566,7 +566,7 @@
         </div>
         <a href="{% url 'public_register' %}" style="background: #ffffff; color: #091e42; font-weight: 800; font-size: 13.5px; padding: 12px 24px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
             {{ site_config.programme_cta_btn_text|default:"Register for Expo" }} <i class="ti ti-arrow-right"></i>
-        </a>
+</a>
     </div>
 </div>
 {% endif %}

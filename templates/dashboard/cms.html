@@ -792,10 +792,10 @@
     <div class="cms-header-actions">
       <a href="/" target="_blank" class="cms-btn-secondary">
         <i data-feather="external-link" style="width: 14px; height: 14px;"></i> View Live Site
-      </a>
+</a>
       <button type="button" class="cms-btn-primary" onclick="submitActiveCmsForm()">
         <i data-feather="save" style="width: 14px; height: 14px;"></i> Save All Changes
-      </button>
+</button>
     </div>
   </div>
 
@@ -803,25 +803,25 @@
   <div class="cms-nav-tabs">
     <button type="button" class="cms-nav-tab {% if active_tab == 'sections' %}active{% endif %}" data-tab="sections" onclick="switchCmsTab('sections', this)">
       <i data-feather="layers"></i> Section Visibility
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'homepage' %}active{% endif %}" data-tab="homepage" onclick="switchCmsTab('homepage', this)">
       <i data-feather="home"></i> Homepage
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'about' %}active{% endif %}" data-tab="about" onclick="switchCmsTab('about', this)">
       <i data-feather="info"></i> About Page
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'events' %}active{% endif %}" data-tab="events" onclick="switchCmsTab('events', this)">
       <i data-feather="calendar"></i> Events Page
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'services' %}active{% endif %}" data-tab="services" onclick="switchCmsTab('services', this)">
       <i data-feather="grid"></i> Pages &amp; Modules
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'navbar' %}active{% endif %}" data-tab="navbar" onclick="switchCmsTab('navbar', this)">
       <i data-feather="navigation"></i> Navbar Links
-    </button>
+</button>
     <button type="button" class="cms-nav-tab {% if active_tab == 'footer' %}active{% endif %}" data-tab="footer" onclick="switchCmsTab('footer', this)">
       <i data-feather="compass"></i> Footer &amp; Social
-    </button>
+</button>
   </div>
 
   <!-- Toast Notification -->
@@ -1923,7 +1923,7 @@
           <div class="cms-card-header-right">
             <button type="button" class="btn btn-primary" onclick="openAddSectionModal()" style="display:inline-flex; align-items:center; gap:6px;">
             <i data-feather="plus" style="width:16px; height:16px;"></i> Add New Section
-          </button>
+</button>
           </div>
         </div>
 
@@ -1938,7 +1938,7 @@
                     <span style="font-size:10.5px; font-weight:700; background:#f1f5f9; color:#475569; padding:2px 8px; border-radius:9999px;">Order: {{ sec.order }}</span>
                     <span class="toggle-status-pill {% if sec.is_active %}status-visible{% else %}status-hidden{% endif %}" id="custom-pill-{{ sec.id }}">
                       {% if sec.is_active %}Visible{% else %}Hidden{% endif %}
-                    </span>
+</span>
                   </div>
                   <div style="font-size:12.5px; color:#64748b;">
                     <strong>Title:</strong> {{ sec.title }} {% if sec.badge %}&bull; <em>Badge:</em> {{ sec.badge }}{% endif %}
@@ -1954,7 +1954,7 @@
                   <!-- Delete button -->
                   <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDeleteSection({{ sec.id }}, '{{ sec.name|escapejs }}')" style="display:inline-flex; align-items:center; gap:4px;">
                     <i data-feather="trash-2" style="width:14px; height:14px;"></i> Remove
-                  </button>
+</button>
                 </div>
               </div>
             {% endfor %}
@@ -2338,10 +2338,10 @@
         <div class="cms-filter-actions">
           <button type="button" class="btn-cms-action" onclick="toggleAllSections(true)" title="Expand all sections">
             <i data-feather="chevrons-down" style="width:14px; height:14px;"></i> Expand All
-          </button>
+</button>
           <button type="button" class="btn-cms-action" onclick="toggleAllSections(false)" title="Collapse all sections">
             <i data-feather="chevrons-up" style="width:14px; height:14px;"></i> Collapse All
-          </button>
+</button>
         </div>
       </div>
 
@@ -2361,7 +2361,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -2476,7 +2476,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -2612,7 +2612,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -2669,7 +2669,7 @@
         </div>
         <div class="form-group" style="margin-bottom:16px;">
           <label class="form-label">Main Section CTA Button Text</label>
-          <input type="text" name="why_btn_text" class="form-control" value="{{ config.why_btn_text }}" placeholder="Learn More About KNOVA &rarr;">
+          <input type="text" name="why_btn_text" class="form-control" value="{{ config.why_btn_text }}" placeholder="Learn More About KNOVA">
         </div>
 
         <h4 style="font-size:13px; font-weight:800; color:#334155; margin:16px 0 10px 0;">4 Distinct Colored Cards in Why KNOVA:</h4>
@@ -2748,12 +2748,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/events/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="calendar"></i> Manage Events &rarr;
-            </a>
+              <i data-feather="calendar"></i> Manage Events
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -2793,7 +2793,7 @@
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Top Right Button Label</label>
-              <input type="text" name="events_view_all_text" class="form-control" value="{{ config.events_view_all_text }}" placeholder="View All Locations &rarr;">
+              <input type="text" name="events_view_all_text" class="form-control" value="{{ config.events_view_all_text }}" placeholder="View All Locations">
             </div>
             <div class="form-group">
               <label class="form-label">Top Right Destination Link</label>
@@ -2868,7 +2868,7 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Primary Action Button Text</label>
-                <input type="text" name="event_btn_text" class="form-control" value="{{ config.event_btn_text }}" placeholder="View My Expo Pass &rarr;">
+                <input type="text" name="event_btn_text" class="form-control" value="{{ config.event_btn_text }}" placeholder="View My Expo Pass">
               </div>
               <div class="form-group">
                 <label class="form-label">Primary Action Button Link</label>
@@ -2943,7 +2943,7 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" style="color:#cbd5e1;">CTA Button Label</label>
-                <input type="text" name="tour_btn_text" class="form-control" value="{{ config.tour_btn_text }}" placeholder="Pre-Register For Alerts &rarr;" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:#ffffff;">
+                <input type="text" name="tour_btn_text" class="form-control" value="{{ config.tour_btn_text }}" placeholder="Pre-Register For Alerts" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:#ffffff;">
               </div>
               <div class="form-group">
                 <label class="form-label" style="color:#cbd5e1;">CTA Button Destination</label>
@@ -2973,7 +2973,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3045,7 +3045,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Action Button Label</label>
-              <input type="text" name="how_card_btn" class="form-control" value="{{ config.how_card_btn }}" placeholder="View Event Details &rarr;">
+              <input type="text" name="how_card_btn" class="form-control" value="{{ config.how_card_btn }}" placeholder="View Event Details">
             </div>
           </div>
         </div>
@@ -3084,12 +3084,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/exhibitors/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="users"></i> Manage Exhibitors &rarr;
-            </a>
+              <i data-feather="users"></i> Manage Exhibitors
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3155,12 +3155,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/courses/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="book"></i> Manage Courses &rarr;
-            </a>
+              <i data-feather="book"></i> Manage Courses
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3226,12 +3226,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/scholarships/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="award"></i> Manage Scholarships &rarr;
-            </a>
+              <i data-feather="award"></i> Manage Scholarships
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3311,12 +3311,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/speakers/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="mic"></i> Manage Speakers &rarr;
-            </a>
+              <i data-feather="mic"></i> Manage Speakers
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3377,12 +3377,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/programme/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="calendar"></i> Manage Programme &rarr;
-            </a>
+              <i data-feather="calendar"></i> Manage Programme
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3440,12 +3440,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/sponsors/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="award"></i> Manage Sponsors &rarr;
-            </a>
+              <i data-feather="award"></i> Manage Sponsors
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3528,12 +3528,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/booths/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="map"></i> Manage Floor Map &rarr;
-            </a>
+              <i data-feather="map"></i> Manage Floor Map
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3578,12 +3578,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/challenge/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="external-link"></i> Preview Challenge &rarr;
-            </a>
+              <i data-feather="external-link"></i> Preview Challenge
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3624,12 +3624,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/register/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="external-link"></i> Preview Registration &rarr;
-            </a>
+              <i data-feather="external-link"></i> Preview Registration
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3689,7 +3689,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3769,7 +3769,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3811,7 +3811,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Action Button Text</label>
-            <input type="text" name="experience_card_btn" class="form-control" value="{{ config.experience_card_btn }}" placeholder="Explore Expo &rarr;">
+            <input type="text" name="experience_card_btn" class="form-control" value="{{ config.experience_card_btn }}" placeholder="Explore Expo">
           </div>
         </div>
 
@@ -3843,12 +3843,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/faq/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="help-circle"></i> Manage Q&A &rarr;
-            </a>
+              <i data-feather="help-circle"></i> Manage Q&A
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -3894,7 +3894,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Button 2 Label</label>
-              <input type="text" name="faq_support_btn2" class="form-control" value="{{ config.faq_support_btn2 }}" placeholder="About Expo &rarr;">
+              <input type="text" name="faq_support_btn2" class="form-control" value="{{ config.faq_support_btn2 }}" placeholder="About Expo">
             </div>
           </div>
         </div>
@@ -4010,10 +4010,10 @@
         <div class="cms-filter-actions">
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-about', 'aboutSectionDropdown', true)" title="Expand all sections">
             <i data-feather="chevrons-down" style="width:14px; height:14px;"></i> Expand All
-          </button>
+</button>
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-about', 'aboutSectionDropdown', false)" title="Collapse all sections">
             <i data-feather="chevrons-up" style="width:14px; height:14px;"></i> Collapse All
-          </button>
+</button>
         </div>
       </div>
 
@@ -4033,7 +4033,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4083,7 +4083,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4150,7 +4150,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4239,7 +4239,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4304,7 +4304,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4361,7 +4361,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4418,7 +4418,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4479,7 +4479,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4532,10 +4532,10 @@
         <div class="cms-filter-actions">
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-events', 'eventsSectionDropdown', true)" title="Expand all sections">
             <i data-feather="chevrons-down" style="width:14px; height:14px;"></i> Expand All
-          </button>
+</button>
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-events', 'eventsSectionDropdown', false)" title="Collapse all sections">
             <i data-feather="chevrons-up" style="width:14px; height:14px;"></i> Collapse All
-          </button>
+</button>
         </div>
       </div>
 
@@ -4555,7 +4555,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4620,12 +4620,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/events/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="calendar"></i> Manage Events &rarr;
-            </a>
+              <i data-feather="calendar"></i> Manage Events
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4674,12 +4674,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/events/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="calendar"></i> Manage Events &rarr;
-            </a>
+              <i data-feather="calendar"></i> Manage Events
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4720,12 +4720,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/booths/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="map"></i> Manage Zones &rarr;
-            </a>
+              <i data-feather="map"></i> Manage Zones
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4795,10 +4795,10 @@
         <div class="cms-filter-actions">
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-services', 'servicesSectionDropdown', true)" title="Expand all sections">
             <i data-feather="chevrons-down" style="width:14px; height:14px;"></i> Expand All
-          </button>
+</button>
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-services', 'servicesSectionDropdown', false)" title="Collapse all sections">
             <i data-feather="chevrons-up" style="width:14px; height:14px;"></i> Collapse All
-          </button>
+</button>
         </div>
       </div>
 
@@ -4833,19 +4833,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/exhibitors/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="users"></i> Manage Exhibitors &rarr;
-            </a>
+              <i data-feather="users"></i> Manage Exhibitors
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -4917,7 +4917,7 @@
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -4925,13 +4925,13 @@
             <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px;">
               <a href="/university/kannur-university/" target="_blank" class="btn btn-sm btn-outline-primary" style="display:inline-flex; align-items:center; gap:5px;">
                 <i data-feather="external-link" style="width:13px; height:13px;"></i> View Sample University Page
-              </a>
+</a>
               <a href="/dashboard/universities/" target="_blank" class="btn btn-sm btn-outline-secondary" style="display:inline-flex; align-items:center; gap:5px;">
                 <i data-feather="grid" style="width:13px; height:13px;"></i> Manage All Universities
-              </a>
+</a>
               <a href="/dashboard/universities/new/" target="_blank" class="btn btn-sm btn-outline-success" style="display:inline-flex; align-items:center; gap:5px;">
                 <i data-feather="plus-circle" style="width:13px; height:13px;"></i> Add New University
-              </a>
+</a>
             </div>
 
             <!-- Header Badge & KPI Labels -->
@@ -5114,19 +5114,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/scholarships/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="award"></i> Manage Scholarships &rarr;
-            </a>
+              <i data-feather="award"></i> Manage Scholarships
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5200,19 +5200,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/speakers/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="mic"></i> Manage Speakers &rarr;
-            </a>
+              <i data-feather="mic"></i> Manage Speakers
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5267,19 +5267,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/programme/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="calendar"></i> Manage Programme &rarr;
-            </a>
+              <i data-feather="calendar"></i> Manage Programme
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5334,19 +5334,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/sponsors/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="award"></i> Manage Sponsors &rarr;
-            </a>
+              <i data-feather="award"></i> Manage Sponsors
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5427,12 +5427,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/booths/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="map"></i> Manage Floor Map &rarr;
-            </a>
+              <i data-feather="map"></i> Manage Floor Map
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -5459,7 +5459,7 @@
           </div>
 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5502,19 +5502,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/dashboard/courses/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="book"></i> Manage Courses &rarr;
-            </a>
+              <i data-feather="book"></i> Manage Courses
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5583,19 +5583,19 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/challenge/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="external-link"></i> Preview Challenge &rarr;
-            </a>
+              <i data-feather="external-link"></i> Preview Challenge
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5637,12 +5637,12 @@
           </div>
           <div class="cms-card-header-right">
             <a href="/register/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="external-link"></i> Preview Registration &rarr;
-            </a>
+              <i data-feather="external-link"></i> Preview Registration
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -5668,7 +5668,7 @@
           </div>
 <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div class="form-row">
@@ -5712,22 +5712,22 @@ Connect with leading universities, explore scholarships and discover the possibi
           </div>
           <div class="cms-card-header-right">
             <a href="/privacy-policy/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="shield"></i> View Privacy &rarr;
-            </a>
+              <i data-feather="shield"></i> View Privacy
+</a>
             <a href="/terms/" target="_blank" onclick="event.stopPropagation()" class="cms-card-action-btn">
-              <i data-feather="file-text"></i> View Terms &rarr;
-            </a>
+              <i data-feather="file-text"></i> View Terms
+</a>
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
 
           <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:12px; font-weight:700; color:#475569;"><i data-feather="sliders" style="width:13px; height:13px; vertical-align:middle; margin-right:4px;"></i> Section Visibility &amp; Layout:</span>
-            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab &rarr;</a>
+            <a href="javascript:void(0)" onclick="switchCmsTab('sections')" style="font-size:12px; color:#2563eb; font-weight:700; text-decoration:none;">Configure in Section Visibility Tab</a>
           </div>
 
           <div style="border-bottom:1px solid #e2e8f0; padding-bottom:18px; margin-bottom:18px;">
@@ -5786,7 +5786,7 @@ Connect with leading universities, explore scholarships and discover the possibi
         </div>
         <a href="/portal/admin/core/siteconfiguration/1/change/" target="_blank" class="cms-banner-action">
           <i data-feather="external-link"></i> Open in Django Admin
-        </a>
+</a>
       </div>
 
       <!-- Section Jump & Filter Dropdown Bar -->
@@ -5808,10 +5808,10 @@ Connect with leading universities, explore scholarships and discover the possibi
         <div class="cms-filter-actions">
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-footer', 'footerSectionDropdown', true)" title="Expand all sections">
             <i data-feather="chevrons-down" style="width:14px; height:14px;"></i> Expand All
-          </button>
+</button>
           <button type="button" class="btn-cms-action" onclick="toggleTabSections('cmsTabContent-footer', 'footerSectionDropdown', false)" title="Collapse all sections">
             <i data-feather="chevrons-up" style="width:14px; height:14px;"></i> Collapse All
-          </button>
+</button>
         </div>
       </div>
 
@@ -5831,7 +5831,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -5862,7 +5862,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Collapse</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -5997,7 +5997,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Collapse</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -6132,7 +6132,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Collapse</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -6293,7 +6293,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -6358,8 +6358,8 @@ Connect with leading universities, explore scholarships and discover the possibi
               </div>
             </div>
             <a href="{% url 'dashboard_chatbot_faq' %}" style="background: #1768ff; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 750; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(23,104,255,0.25);">
-              <i data-feather="edit-3" style="width: 13px; height: 13px;"></i> Manage Questions &amp; Answers &rarr;
-            </a>
+              <i data-feather="edit-3" style="width: 13px; height: 13px;"></i> Manage Questions &amp; Answers
+</a>
           </div>
         </div>
       </div>
@@ -6380,7 +6380,7 @@ Connect with leading universities, explore scholarships and discover the possibi
             <span class="cms-card-toggle-pill">
               <span class="cms-toggle-text">Expand</span>
               <i data-feather="chevron-down"></i>
-            </span>
+</span>
           </div>
         </div>
         <div class="cms-card-body">
@@ -6392,7 +6392,7 @@ Connect with leading universities, explore scholarships and discover the possibi
               <div class="cms-link-slot-header">
                 <span class="cms-link-badge" style="color: #1877f2; background: #eff6ff; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="facebook" style="width:12px; height:12px;"></i> FACEBOOK
-                </span>
+</span>
               </div>
               <div class="cms-link-slot-grid">
                 <div class="form-group" style="margin-bottom: 0;">
@@ -6411,7 +6411,7 @@ Connect with leading universities, explore scholarships and discover the possibi
               <div class="cms-link-slot-header">
                 <span class="cms-link-badge" style="color: #0f172a; background: #f1f5f9; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="twitter" style="width:12px; height:12px;"></i> TWITTER / X
-                </span>
+</span>
               </div>
               <div class="cms-link-slot-grid">
                 <div class="form-group" style="margin-bottom: 0;">
@@ -6430,7 +6430,7 @@ Connect with leading universities, explore scholarships and discover the possibi
               <div class="cms-link-slot-header">
                 <span class="cms-link-badge" style="color: #0a66c2; background: #eff6ff; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="linkedin" style="width:12px; height:12px;"></i> LINKEDIN
-                </span>
+</span>
               </div>
               <div class="cms-link-slot-grid">
                 <div class="form-group" style="margin-bottom: 0;">
@@ -6449,7 +6449,7 @@ Connect with leading universities, explore scholarships and discover the possibi
               <div class="cms-link-slot-header">
                 <span class="cms-link-badge" style="color: #e1306c; background: #fdf2f8; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="instagram" style="width:12px; height:12px;"></i> INSTAGRAM
-                </span>
+</span>
               </div>
               <div class="cms-link-slot-grid">
                 <div class="form-group" style="margin-bottom: 0;">
@@ -6468,7 +6468,7 @@ Connect with leading universities, explore scholarships and discover the possibi
               <div class="cms-link-slot-header">
                 <span class="cms-link-badge" style="color: #ef4444; background: #fef2f2; display: inline-flex; align-items: center; gap: 4px;">
                   <i data-feather="video" style="width:12px; height:12px;"></i> YOUTUBE
-                </span>
+</span>
               </div>
               <div class="cms-link-slot-grid">
                 <div class="form-group" style="margin-bottom: 0;">
@@ -6495,7 +6495,7 @@ Connect with leading universities, explore scholarships and discover the possibi
       </div>
       <button type="submit" class="btn btn-primary" style="padding:10px 24px; font-weight:800; border-radius:8px;">
         Save Changes
-      </button>
+</button>
     
 
   </form>

@@ -42,11 +42,11 @@
         <span style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #1768ff; border: 1px solid #bfdbfe; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px;">
             <i data-feather="clock" style="width: 14px; height: 14px;"></i>
             {{ schedule_items|length }} Session{{ schedule_items|length|pluralize }} Scheduled
-        </span>
+</span>
         <span style="display: inline-flex; align-items: center; gap: 6px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 9999px;">
             <i data-feather="shield-check" style="width: 14px; height: 14px;"></i>
             Conflict Detection Active
-        </span>
+</span>
     </div>
 </div>
 
@@ -61,7 +61,7 @@
             </h3>
             <span style="font-size: 12.5px; color: var(--text-muted); font-weight: 500;">
                 Chronological Order
-            </span>
+</span>
         </div>
         
         <div style="position: relative; padding-left: 24px; border-left: 2px dashed #cbd5e1; margin-left: 10px;">
@@ -83,10 +83,10 @@
                                 {% else %}
                                     {{ item.time|date:"g:i A" }}
                                 {% endif %}
-                            </span>
+</span>
                             <span style="font-size: 12px; font-weight: 600; color: #64748b; background: #f8fafc; padding: 3px 8px; border-radius: 6px; border: 1px solid #e2e8f0;">
                                 {{ item.time|date:"M j, Y" }}
-                            </span>
+</span>
                         </div>
                         
                         <!-- Remove Action Button -->
@@ -96,7 +96,7 @@
                             <input type="hidden" name="session_id" value="{{ item.related_id }}">
                             <button type="submit" class="btn" style="background: none; border: 1px solid #fecaca; color: #dc2626; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='none'">
                                 <i data-feather="trash-2" style="width: 13px; height: 13px;"></i> Remove
-                            </button>
+</button>
                         </form>
                     </div>
 
@@ -115,12 +115,12 @@
                         <span style="display: inline-flex; align-items: center; gap: 5px;">
                             <i data-feather="map-pin" style="width: 14px; height: 14px; color: #1768ff;"></i>
                             <strong>Hall:</strong> {{ item.session.hall_name }} ({{ item.session.event_location.city }})
-                        </span>
+</span>
                         {% if item.session.speaker %}
                         <span style="display: inline-flex; align-items: center; gap: 5px;">
                             <i data-feather="user" style="width: 14px; height: 14px; color: #059669;"></i>
                             <strong>Speaker:</strong> {{ item.session.speaker.name }} ({{ item.session.speaker.organization }})
-                        </span>
+</span>
                         {% endif %}
                     </div>
 
@@ -135,12 +135,12 @@
                         {% if item.session.id in attended_session_ids %}
                         <span style="background: #ecfdf5; color: #059669; border: 1.5px solid #a7f3d0; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px;">
                             <i data-feather="check-circle" style="width: 14px; height: 14px;"></i> Attendance Punched (+25 pts)
-                        </span>
+</span>
                         <span style="font-size: 11.5px; color: #64748b; font-weight: 600;">Verified Attendee on Expo Ledger</span>
                         {% else %}
                         <span style="font-size: 12px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
                             <i data-feather="shield" style="width: 14px; height: 14px; color: #6366f1;"></i> Present your badge to the Seminar Representative in {{ item.session.hall_name }} to punch
-                        </span>
+</span>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -159,7 +159,7 @@
                 </p>
                 <a href="#browseSessions" class="btn btn-primary" style="font-size: 12.5px; font-weight: 700; padding: 8px 18px; border-radius: 8px; text-decoration: none;">
                     <i data-feather="plus-circle" style="width: 14px; height: 14px; margin-right: 4px;"></i> Browse Available Sessions
-                </a>
+</a>
             </div>
             {% endfor %}
         </div>
@@ -182,11 +182,11 @@
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                     <a href="?" style="font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-decoration: none; border: 1.2px solid {% if not selected_location_id %}#1768ff; background: #1768ff; color: #fff;{% else %}#e2e8f0; background: #fff; color: #64748b;{% endif %}">
                         All Cities
-                    </a>
+</a>
                     {% for loc in locations %}
                     <a href="?location={{ loc.id }}" style="font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-decoration: none; border: 1.2px solid {% if selected_location_id == loc.id %}#1768ff; background: #1768ff; color: #fff;{% else %}#e2e8f0; background: #fff; color: #64748b;{% endif %}">
                         {{ loc.city }}
-                    </a>
+</a>
                     {% endfor %}
                 </div>
             </div>
@@ -207,7 +207,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px 16px; font-size: 13px; font-weight: 750; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
                     <i data-feather="plus" style="width: 16px; height: 16px;"></i> Add to Schedule
-                </button>
+</button>
             </form>
         </div>
 
@@ -220,7 +220,7 @@
                 </h3>
                 <span style="font-size: 11.5px; font-weight: 700; color: #64748b;">
                     {{ available_sessions|length }} Sessions
-                </span>
+</span>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 12px; max-height: 520px; overflow-y: auto; padding-right: 4px;">
@@ -229,10 +229,10 @@
                     <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
                         <span style="font-size: 11px; font-weight: 800; color: #1768ff; background: #eff6ff; padding: 2px 7px; border-radius: 5px;">
                             {{ session.event_location.city }} • {{ session.start_time|time:"g:i A" }} – {{ session.end_time|time:"g:i A" }}
-                        </span>
+</span>
                         <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">
                             {{ session.hall_name }}
-                        </span>
+</span>
                     </div>
 
                     <h5 style="margin: 0 0 6px 0; font-size: 13.5px; font-weight: 750; color: #0a1936; line-height: 1.35;">
@@ -250,14 +250,14 @@
                         {% if session.id in added_session_ids %}
                         <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 750; color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 6px;">
                             <i data-feather="check" style="width: 13px; height: 13px;"></i> Added to Itinerary
-                        </span>
+</span>
                         {% else %}
                         <form method="POST" style="margin: 0;">
                             {% csrf_token %}
                             <input type="hidden" name="session_id" value="{{ session.id }}">
                             <button type="submit" class="btn" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1768ff; font-size: 11.5px; font-weight: 750; padding: 5px 12px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;" onmouseover="this.style.background='#1768ff'; this.style.color='#fff'" onmouseout="this.style.background='#eff6ff'; this.style.color='#1768ff'">
                                 <i data-feather="plus" style="width: 13px; height: 13px;"></i> Add to Schedule
-                            </button>
+</button>
                         </form>
                         {% endif %}
                     </div>
@@ -304,7 +304,7 @@ function punchSeminarAttendance(sessionId, btnElement) {
                 container.innerHTML = `
                     <span style="background: #ecfdf5; color: #059669; border: 1.5px solid #a7f3d0; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; animation: fadeIn 0.3s ease;">
                         <i data-feather="check-circle" style="width: 14px; height: 14px;"></i> Attendance Punched (+25 pts)
-                    </span>
+</span>
                     <span style="font-size: 11.5px; color: #059669; font-weight: 700;">✓ Attendance verified! Challenge Passport updated.</span>
                 `;
                 if (window.feather) feather.replace();
