@@ -1,73 +1,218 @@
 {% extends base_template|default:'dashboard/base.html' %}
 
-{% block title %}Registration Details | KNOVA{% endblock %}
+{% block title %}Candidate Details — {{ reg.full_name }} | KNOVA{% endblock %}
 {% block nav_registrations %}active{% endblock %}
-{% block page_title %}User Details{% endblock %}
+{% block page_title %}Candidate Complete Profile{% endblock %}
 
 {% block content %}
-<div class="glass-card" style="max-width: 800px; margin: 0 auto;">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; border-bottom: 1px solid var(--card-border); padding-bottom: 20px;">
-    <h3 style="margin:0; color:var(--text-main);">Registration Information</h3>
-    <a href="{% url 'dashboard_registrations' %}" class="btn" style="background:#f1f5f9; color:#475569; text-decoration:none; padding:8px 16px; border-radius:6px; font-size:14px; font-weight:600;">Back to List</a>
-  </div>
+<div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
 
-  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-    <div>
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Full Name</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.full_name }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Email Address</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.email }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Phone Number</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.phone|default:"Not Provided" }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Role</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">
-        <span style="background:var(--primary); color:#fff; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600;">{{ reg.role }}</span>
-      </p>
+  <!-- 1. Registration Summary Card -->
+  <div class="glass-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; border-bottom:1px solid #e2e8f0; padding-bottom:16px;">
+      <div>
+        <h3 style="margin:0; font-size:19px; font-weight:850; color:#0f172a;">{{ reg.full_name }}</h3>
+        <div style="font-size:12.5px; color:#64748b; margin-top:3px;">
+          Complete Registration &amp; Candidate Profile Information
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <a href="{% url 'dashboard_registrations' %}" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700;">&larr; Back to List</a>
+        <a href="{% url 'registration_update' reg.pk %}" class="btn btn-primary" style="padding:8px 16px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none;">Edit Registration</a>
+        <a href="{% url 'registration_delete' reg.pk %}" style="background:#fef2f2; color:#ef4444; border:1px solid #fca5a5; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none;">Delete</a>
+      </div>
     </div>
 
-    <div>
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Registration ID</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.registration_id|default:"N/A" }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Registered At</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.registered_at|date:"M d, Y H:i" }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Event Location</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.event_location.city|default:"Not Assigned" }}</p>
-
-      <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Check-in Status</p>
-      <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">
-        {% if reg.is_checked_in %}
-          <span style="color:#10b981; font-weight:600;"><i data-feather="check-circle" style="width:16px; height:16px; vertical-align:middle; margin-right:4px;"></i> Checked In</span>
-        {% else %}
-          <span style="color:#ef4444; font-weight:600;"><i data-feather="x-circle" style="width:16px; height:16px; vertical-align:middle; margin-right:4px;"></i> Not Checked In</span>
-        {% endif %}
-      </p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:18px; font-size:13.5px;">
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Full Name</div>
+        <div style="color:#0f172a; font-weight:750; margin-top:3px;">{{ reg.full_name }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Email Address</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.email }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Phone Number</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.phone|default:"Not Provided" }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Role</div>
+        <div style="margin-top:3px;"><span style="background:#1768ff; color:#ffffff; padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:700;">{{ reg.role }}</span></div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Registration ID</div>
+        <div style="font-family:monospace; color:#0f172a; font-weight:750; margin-top:3px;">{{ reg.registration_id|default:"N/A" }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Registered At</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.registered_at|date:"M d, Y H:i" }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Event Location</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{% if reg.event_location %}{{ reg.event_location.name }} ({{ reg.event_location.city }}){% else %}Not Assigned{% endif %}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Registration Status</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.status|default:"Confirmed" }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Check-in Status</div>
+        <div style="margin-top:3px;">
+          {% if reg.is_checked_in %}
+            <span style="color:#059669; font-weight:750;">Checked In{% if reg.checked_in_at %} ({{ reg.checked_in_at|date:"M d, H:i" }}){% endif %}</span>
+          {% else %}
+            <span style="color:#ef4444; font-weight:700;">Not Checked In</span>
+          {% endif %}
+        </div>
+      </div>
+      {% if reg.preferred_country %}
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Country (Registration)</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.preferred_country }}</div>
+      </div>
+      {% endif %}
+      {% if reg.preferred_program %}
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Program (Registration)</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.preferred_program }}</div>
+      </div>
+      {% endif %}
+      {% if reg.budget_range %}
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Budget Range</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.budget_range }}</div>
+      </div>
+      {% endif %}
+      {% if reg.interested_in %}
+      <div>
+        <div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Interested In</div>
+        <div style="color:#0f172a; font-weight:650; margin-top:3px;">{{ reg.interested_in }}</div>
+      </div>
+      {% endif %}
     </div>
   </div>
-  
-  {% if reg.role == 'Student' %}
-  <div style="margin-top:20px; border-top: 1px solid var(--card-border); padding-top: 20px;">
-    <h4 style="margin: 0 0 16px 0; color:var(--text-main);">Matchmaking Preferences</h4>
-    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-      <div>
-        <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Preferred Country</p>
-        <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.preferred_country|default:"Any" }}</p>
+
+  <!-- 2. Student Profile Details -->
+  {% if student_profile %}
+  <div class="glass-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:24px;">
+    <h3 style="margin:0 0 18px 0; font-size:16px; font-weight:850; color:#0f172a; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+      Student Profile &amp; Academic Details
+    </h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; font-size:13.5px;">
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Mobile</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.mobile|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">WhatsApp Number</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.whatsapp_number|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Gender</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.gender|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Date of Birth</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.date_of_birth|date:"M d, Y"|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Nationality</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.nationality|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Country of Residence</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.country_of_residence|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">City</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.city|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Address</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.address|default:"—" }}</div></div>
+
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Current Education</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.current_education|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">School / College</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.school_college|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Curriculum</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.curriculum|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Current Grade</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.current_grade|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Class / Graduation Year</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.class_year|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Academic Stream</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.academic_stream|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Grades / Percentage</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.grades|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">English Proficiency</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.english_proficiency|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Work Experience</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.work_experience|default:"—" }}</div></div>
+
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Degree</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.preferred_degree|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Destinations</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.preferred_destinations|default:student_profile.preferred_country|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Courses</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.preferred_courses|default:student_profile.preferred_program|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Intake Year</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.intake_year|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Annual Budget</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.budget_range|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Scholarships / Counselling</div><div style="font-weight:650; margin-top:2px;">Scholarships: {% if student_profile.interested_in_scholarships %}Yes{% else %}No{% endif %} &bull; Counselling: {% if student_profile.interested_in_counselling %}Yes{% else %}No{% endif %}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Attending With</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.attending_with|default:"—" }} ({{ student_profile.accompanying_members_count|default:"0" }} accompanying)</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Heard About KNOVA</div><div style="font-weight:650; margin-top:2px;">{{ student_profile.hear_about_knova|default:"—" }}</div></div>
+      {% if student_profile.hobbies %}
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Hobbies</div><div style="color:#334155; margin-top:2px;">{{ student_profile.hobbies }}</div></div>
+      {% endif %}
+      {% if student_profile.interests %}
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Interests</div><div style="color:#334155; margin-top:2px;">{{ student_profile.interests }}</div></div>
+      {% endif %}
+      {% if student_profile.shortlisted_universities_text %}
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Shortlisted Universities</div><div style="color:#334155; margin-top:2px;">{{ student_profile.shortlisted_universities_text }}</div></div>
+      {% endif %}
+    </div>
+
+    {% if student_documents %}
+    <div style="margin-top:18px; padding-top:14px; border-top:1px solid #f1f5f9;">
+      <div style="font-size:11.5px; font-weight:800; color:#475569; text-transform:uppercase; margin-bottom:8px;">Uploaded Documents ({{ student_documents|length }})</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        {% for doc in student_documents %}
+        <a href="{{ doc.file.url }}" target="_blank" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; text-decoration:none;">
+          {{ doc.title|default:doc.doc_type|default:"Document" }}
+        </a>
+        {% endfor %}
       </div>
-      <div>
-        <p style="margin: 0 0 4px 0; font-size:12px; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Preferred Program</p>
-        <p style="margin: 0 0 20px 0; font-size:16px; color:var(--text-main); font-weight:500;">{{ reg.preferred_program|default:"Any" }}</p>
-      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- 3. Parent Profile & Questionnaire Details -->
+  {% if parent_profile %}
+  <div class="glass-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:24px;">
+    <h3 style="margin:0 0 18px 0; font-size:16px; font-weight:850; color:#0f172a; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+      Parent Profile &amp; Questionnaire Details
+    </h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; font-size:13.5px;">
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Mobile</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.mobile|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Nationality</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.nationality|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Country of Residence</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.country_of_residence|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Current Occupation</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.occupation|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Children Registering</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.children_count|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Estimated Annual Budget</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.annual_budget|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Financing Plan</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.financing_plan|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Primarily Exploring</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.exploring_program|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Study Destination</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.preferred_destination|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Preferred Expo Visit Date</div><div style="font-weight:650; margin-top:2px;">{{ parent_profile.preferred_visit_date|default:"—" }}</div></div>
+    </div>
+
+    {% if linked_students %}
+    <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1f5f9;">
+      <div style="font-size:11.5px; font-weight:800; color:#475569; text-transform:uppercase; margin-bottom:8px;">Linked Students ({{ linked_students|length }})</div>
+      {% for st in linked_students %}
+      <span style="display:inline-block; background:#f8fafc; border:1px solid #e2e8f0; padding:5px 10px; border-radius:6px; font-size:12.5px; font-weight:650; margin-right:6px;">
+        {{ st.user.get_full_name|default:st.user.username }} ({{ st.user.email }})
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- 4. Exhibitor Profile Details -->
+  {% if exhibitor_profile %}
+  <div class="glass-card" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; border-bottom:1px solid #f1f5f9; padding-bottom:12px;">
+      <h3 style="margin:0; font-size:16px; font-weight:850; color:#0f172a;">Exhibitor &amp; Institution Details</h3>
+      <a href="{% url 'exhibitor_detail' exhibitor_profile.pk %}" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:750; text-decoration:none;">
+        Open Full Exhibitor Review &amp; Mail &rarr;
+      </a>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; font-size:13.5px;">
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Institution / Company</div><div style="font-weight:700; margin-top:2px;">{{ exhibitor_profile.company_name }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Verification Status</div><div style="font-weight:700; margin-top:2px;">{% if exhibitor_profile.is_verified %}<span style="color:#059669;">Verified</span>{% else %}<span style="color:#d97706;">Pending Verification</span>{% endif %}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Country</div><div style="font-weight:650; margin-top:2px;">{{ exhibitor_profile.country|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Tuition Range</div><div style="font-weight:650; margin-top:2px;">{{ exhibitor_profile.get_tuition_range_display|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Website</div><div style="font-weight:650; margin-top:2px;">{{ exhibitor_profile.website|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Booth Allocation</div><div style="font-weight:650; margin-top:2px;">{% if exhibitor_profile.booth %}{{ exhibitor_profile.booth.booth_number }} ({{ exhibitor_profile.booth.hall }}){% else %}Not Allocated{% endif %}</div></div>
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Offered Programs</div><div style="color:#334155; margin-top:2px;">{{ exhibitor_profile.offered_programs|default:"—" }}</div></div>
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Profile Description</div><div style="color:#334155; margin-top:2px;">{{ exhibitor_profile.profile_description|default:"—" }}</div></div>
+      {% if uni_profile %}
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">University Type</div><div style="font-weight:650; margin-top:2px;">{{ uni_profile.university_type|default:"—" }}</div></div>
+      <div><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">Accreditation</div><div style="font-weight:650; margin-top:2px;">{{ uni_profile.accreditation|default:"—" }}</div></div>
+      {% if uni_profile.about %}
+      <div style="grid-column: 1 / -1;"><div style="font-size:11px; color:#64748b; font-weight:750; text-transform:uppercase;">About Institution</div><div style="color:#334155; margin-top:2px;">{{ uni_profile.about }}</div></div>
+      {% endif %}
+      {% endif %}
     </div>
   </div>
   {% endif %}
 
-  <div style="margin-top:20px; border-top: 1px solid var(--card-border); padding-top: 20px; text-align:right;">
-    <a href="{% url 'registration_update' reg.pk %}" class="btn btn-primary" style="padding:10px 20px; margin-right:10px;">Edit Registration</a>
-    <a href="{% url 'registration_delete' reg.pk %}" class="btn" style="background:#fef2f2; color:#ef4444; border:1px solid #fca5a5; padding:10px 20px;">Delete Registration</a>
-  </div>
 </div>
 {% endblock %}

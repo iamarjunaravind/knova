@@ -4530,13 +4530,51 @@ def toggle_verification(request, model_name, pk):
 
 def registration_view(request, pk):
     from django.shortcuts import render, get_object_or_404, redirect
+    from django.contrib.auth.models import User
+    from django.db.models import Q
     from .models import Registration
     if not request.user.is_superuser:
         return redirect('dashboard')
-    registration = get_object_or_404(Registration, pk=pk)
+    registration = get_object_or_404(Registration.objects.select_related('event_location'), pk=pk)
+
+    candidate_user = None
+    if registration.email:
+        candidate_user = User.objects.filter(
+            Q(email__iexact=registration.email) | Q(username__iexact=registration.email)
+        ).first()
+
+    student_profile = None
+    student_documents = []
+    parent_profile = None
+    linked_students = []
+    exhibitor_profile = None
+    uni_profile = None
+
+    if candidate_user:
+        if hasattr(candidate_user, 'student_profile'):
+            student_profile = candidate_user.student_profile
+            student_documents = list(student_profile.documents.all())
+        if hasattr(candidate_user, 'parent_profile'):
+            parent_profile = candidate_user.parent_profile
+            linked_students = list(parent_profile.linked_students.select_related('user').all())
+        if hasattr(candidate_user, 'exhibitor_profile'):
+            exhibitor_profile = candidate_user.exhibitor_profile
+            if exhibitor_profile.university:
+                try:
+                    uni_profile = exhibitor_profile.university.profile
+                except Exception:
+                    uni_profile = None
+
     context = {
         'role': 'admin',
-        'reg': registration
+        'reg': registration,
+        'candidate_user': candidate_user,
+        'student_profile': student_profile,
+        'student_documents': student_documents,
+        'parent_profile': parent_profile,
+        'linked_students': linked_students,
+        'exhibitor_profile': exhibitor_profile,
+        'uni_profile': uni_profile,
     }
 
     return render(request, 'dashboard/registration_detail.html', context)
