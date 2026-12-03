@@ -1,4 +1,5 @@
 {% extends base_template|default:'dashboard/base.html' %}
+{% load static %}
 {% block nav_badge %}active{% endblock %}
 {% block page_category %}Attendee Pass{% endblock %}
 {% block page_title %}Digital Expo Badge{% endblock %}
@@ -25,61 +26,31 @@
     position: relative;
     width: 100%;
     max-width: 330px;
-    background: #ffffff;
-    border-radius: 16px;
+    background: #2d115e url("{% static 'assets/badge_bg.jpg' %}") center top / 100% 100% no-repeat;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 14px 40px -8px rgba(23, 104, 255, 0.16), 0 4px 16px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 18px 46px -8px rgba(45, 17, 94, 0.35), 0 4px 16px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
     flex-direction: column;
     margin: 0 auto;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .id-card-wrapper:hover {
     transform: translateY(-2px);
-    box-shadow: 0 20px 48px -8px rgba(23, 104, 255, 0.22), 0 6px 20px rgba(15, 23, 42, 0.10);
-  }
-
-  /* Physical Lanyard Punch Slot */
-  .id-card-lanyard-slot {
-    width: 100%;
-    background: #f8fafc;
-    border-bottom: 1px dashed #cbd5e1;
-    padding: 8px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .lanyard-hole {
-    width: 50px;
-    height: 9px;
-    background: #e2e8f0;
-    border: 1px solid #94a3b8;
-    border-radius: 9999px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
-  }
-
-  /* Top Banner Strip */
-  .id-card-top-bar {
-    background: #1768ff;
-    color: #ffffff;
-    text-align: center;
-    padding: 11px 16px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
-    font-weight: 850;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
+    box-shadow: 0 22px 52px -8px rgba(45, 17, 94, 0.45), 0 6px 20px rgba(15, 23, 42, 0.20);
   }
 
   /* Main ID Card Content Body */
   .id-card-body {
-    padding: 26px 24px 10px 24px;
+    padding: 76px 24px 26px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: #ffffff;
+    background: transparent;
     position: relative;
     z-index: 2;
   }
@@ -88,21 +59,23 @@
   .id-card-brand {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    align-self: flex-start;
+    text-align: left;
     line-height: 1.05;
-    margin-bottom: 22px;
+    margin-bottom: 54px;
   }
   .id-card-brand .brand-knova {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 750;
-    color: #4b5563;
+    color: #ffffff;
     letter-spacing: -0.5px;
     line-height: 1.05;
   }
   .id-card-brand .brand-year {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 850;
-    color: #1768ff;
+    color: #38bdf8;
     letter-spacing: -0.5px;
     line-height: 1.05;
   }
@@ -111,7 +84,7 @@
   .id-card-name {
     font-size: 22px;
     font-weight: 850;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0 0 6px 0;
     letter-spacing: 0.2px;
     line-height: 1.25;
@@ -122,7 +95,7 @@
   .id-card-subtitle {
     font-size: 13.5px;
     font-weight: 500;
-    color: #334155;
+    color: #e2e8f0;
     margin: 0 0 20px 0;
     line-height: 1.4;
     max-width: 270px;
@@ -138,6 +111,9 @@
     align-items: center;
     justify-content: center;
     background: #ffffff;
+    padding: 10px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
   .id-card-qr-img {
     width: 100%;
@@ -153,7 +129,7 @@
     font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #0f172a;
+    color: #ffffff;
     margin: 0 0 6px 0;
     line-height: 1;
   }
@@ -164,43 +140,27 @@
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 1px;
-    color: #475569;
-    margin: 0 0 16px 0;
+    color: #ffffff;
+    margin: 0 0 14px 0;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     padding: 4px 12px;
     border-radius: 12px;
     line-height: 1.3;
   }
   .id-card-student-id .id-label {
-    color: #64748b;
+    color: #cbd5e1;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
   }
   .id-card-student-id .id-val {
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 850;
     letter-spacing: 1px;
-  }
-
-  /* Bottom Wavy Graphic Shape matching reference style */
-  .id-card-bottom-waves {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    background: #ffffff;
-    margin-top: -4px;
-    position: relative;
-    z-index: 1;
-  }
-  .id-card-bottom-waves svg {
-    display: block;
-    width: 100%;
-    height: 64px;
   }
 
   /* Dashboard Action Toolbar */
@@ -384,16 +344,6 @@
   
   <!-- Digital ID Badge Card (Matching Reference in KNOVA Theme Color) -->
   <div class="id-card-wrapper" id="idBadgeCard">
-    <!-- Physical Lanyard Punch Slot -->
-    <div class="id-card-lanyard-slot" aria-hidden="true">
-      <div class="lanyard-hole"></div>
-    </div>
-
-    <!-- Top Strip Banner -->
-    <div class="id-card-top-bar">
-      DIGITAL BADGE
-    </div>
-
     <!-- Card Content -->
     <div class="id-card-body">
       <!-- Expo Branding: Knova / 2027 -->
@@ -433,19 +383,9 @@
       </div>
 
       <!-- Fast Track Pill -->
-      <div class="fast-track-pill" style="display: inline-flex; align-items: center; gap: 5px; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;">
+      <div class="fast-track-pill" style="display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;">
         <i data-feather="check-circle" style="width: 13px; height: 13px;"></i> Fast-Track Entry Verified
       </div>
-    </div>
-
-    <!-- Bottom Wavy Curve in KNOVA Theme Color -->
-    <div class="id-card-bottom-waves" aria-hidden="true">
-      <svg viewBox="0 0 350 75" preserveAspectRatio="none">
-        <!-- Left wave hill -->
-        <path d="M 0,42 C 20,32 50,34 82,52 C 102,63 118,72 126,75 L 0,75 Z" fill="#1768ff"></path>
-        <!-- Right wave hill -->
-        <path d="M 142,75 C 175,72 215,58 255,50 C 295,42 328,30 350,24 L 350,75 Z" fill="#1768ff"></path>
-      </svg>
     </div>
   </div>
 
