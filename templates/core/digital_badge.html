@@ -36,108 +36,91 @@
   .id-card-wrapper {
     position: relative;
     width: 100%;
-    max-width: 330px;
-    background: #ffffff;
-    border-radius: 16px;
+    max-width: 360px;
+    min-height: 540px;
+    background: #2d115e url("{% static 'assets/badge_bg.jpg' %}") center top / 100% 100% no-repeat;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 14px 40px -8px rgba(23, 104, 255, 0.16), 0 4px 16px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 18px 44px -8px rgba(45, 17, 94, 0.45), 0 4px 16px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     margin: 0 auto;
-  }
-
-  /* Physical Lanyard Punch Slot */
-  .id-card-lanyard-slot {
-    width: 100%;
-    background: #f8fafc;
-    border-bottom: 1px dashed #cbd5e1;
-    padding: 8px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .lanyard-hole {
-    width: 50px;
-    height: 9px;
-    background: #e2e8f0;
-    border: 1px solid #94a3b8;
-    border-radius: 9999px;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
-  }
-
-  .id-card-top-bar {
-    background: #1768ff;
-    color: #ffffff;
-    text-align: center;
-    padding: 11px 16px;
-    font-size: 13.5px;
-    font-weight: 850;
-    letter-spacing: 2.2px;
-    text-transform: uppercase;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .id-card-body {
-    padding: 26px 24px 10px 24px;
+    padding: 76px 24px 26px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: #ffffff;
+    background: transparent;
     position: relative;
     z-index: 2;
+    flex: 1;
   }
 
   .id-card-brand {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    line-height: 1.05;
-    margin-bottom: 22px;
+    align-items: flex-start;
+    align-self: flex-start;
+    text-align: left;
+    line-height: 1.02;
+    margin-bottom: 58px;
   }
   .id-card-brand .brand-knova {
-    font-size: 36px;
-    font-weight: 750;
-    color: #4b5563;
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
     letter-spacing: -0.5px;
-    line-height: 1.05;
+    line-height: 1.02;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
   }
   .id-card-brand .brand-year {
-    font-size: 36px;
-    font-weight: 850;
-    color: var(--badge-primary);
+    font-size: 34px;
+    font-weight: 900;
+    color: #38bdf8;
     letter-spacing: -0.5px;
-    line-height: 1.05;
+    line-height: 1.02;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
   }
 
   .id-card-name {
     font-size: 22px;
     font-weight: 850;
-    color: #0f172a;
-    margin: 0 0 6px 0;
+    color: #ffffff;
+    margin: 0 0 4px 0;
     letter-spacing: 0.2px;
     line-height: 1.25;
     word-break: break-word;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.28);
   }
 
   .id-card-subtitle {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 500;
-    color: #334155;
-    margin: 0 0 20px 0;
+    color: #e2e8f0;
+    margin: 0 0 18px 0;
     line-height: 1.4;
-    max-width: 270px;
+    max-width: 280px;
     word-break: break-word;
   }
 
   .id-card-qr-box {
-    width: 180px;
-    height: 180px;
+    width: 174px;
+    height: 174px;
     margin: 0 auto 16px auto;
+    padding: 10px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
   .id-card-qr-img {
     width: 100%;
@@ -147,12 +130,12 @@
   }
 
   .id-card-role {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #0f172a;
-    margin: 0 0 6px 0;
+    color: #ffffff;
+    margin: 0 0 8px 0;
     line-height: 1;
   }
 
@@ -161,42 +144,28 @@
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 1px;
-    color: #475569;
-    margin: 0 0 16px 0;
+    color: #ffffff;
+    margin: 0;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    padding: 4px 12px;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 14px;
+    border-radius: 14px;
     line-height: 1.3;
+    backdrop-filter: blur(6px);
   }
   .id-card-student-id .id-label {
-    color: #64748b;
+    color: #cbd5e1;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.2px;
   }
   .id-card-student-id .id-val {
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 850;
     letter-spacing: 1px;
-  }
-
-  .id-card-bottom-waves {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    background: #ffffff;
-    margin-top: -4px;
-    position: relative;
-    z-index: 1;
-  }
-  .id-card-bottom-waves svg {
-    display: block;
-    width: 100%;
-    height: 64px;
   }
 
   .id-badge-actions {
@@ -260,16 +229,6 @@
 <body>
 
 <div class="id-card-wrapper">
-  <!-- Physical Lanyard Punch Slot -->
-  <div class="id-card-lanyard-slot" aria-hidden="true">
-    <div class="lanyard-hole"></div>
-  </div>
-
-  <!-- Top Banner -->
-  <div class="id-card-top-bar">
-    DIGITAL BADGE
-  </div>
-
   <!-- Content -->
   <div class="id-card-body">
     <div class="id-card-brand">
@@ -289,16 +248,6 @@
       <span class="id-label">{% if registration.role|lower == 'student' %}STUDENT ID:{% elif registration.role|lower == 'exhibitor' %}EXHIBITOR ID:{% elif registration.role|lower == 'parent' %}PARENT ID:{% elif registration.role|lower == 'sponsor' %}SPONSOR ID:{% else %}ATTENDEE ID:{% endif %}</span>
       <strong class="id-val">{{ student_id|default:badge_id|default:registration.registration_id|default:registration.id }}</strong>
     </div>
-  </div>
-
-  <!-- Bottom Waves -->
-  <div class="id-card-bottom-waves" aria-hidden="true">
-    <svg viewBox="0 0 350 75" preserveAspectRatio="none">
-      <!-- Left wave hill -->
-      <path d="M 0,42 C 20,32 50,34 82,52 C 102,63 118,72 126,75 L 0,75 Z" fill="#1768ff"></path>
-      <!-- Right wave hill -->
-      <path d="M 142,75 C 175,72 215,58 255,50 C 295,42 328,30 350,24 L 350,75 Z" fill="#1768ff"></path>
-    </svg>
   </div>
 </div>
 

@@ -245,103 +245,67 @@ def _cubic_bezier_points(p0, p1, p2, p3, steps=60):
 
 def render_digital_badge_png(registration, badge_id, qr_bytes):
     """
-    Render the full KNOVA 2027 Digital ID Card as a high-res PNG matching digital_badge.html.
+    Render the full KNOVA 2027 Digital ID Card using static/assets/badge_bg.jpg as background.
     Falls back to raw qr_bytes if Pillow rendering fails.
     """
     try:
         import io
+        import os
+        from django.conf import settings
         from PIL import Image, ImageDraw
 
-        W = 660
-        blue = (23, 104, 255)
-        dark = (15, 23, 42)
-        slate_700 = (51, 65, 85)
-        slate_600 = (75, 85, 99)
-        slate_500 = (100, 116, 139)
-        slate_400 = (148, 163, 184)
-        slate_300 = (203, 213, 225)
-        slate_200 = (226, 232, 240)
-        slate_50 = (248, 250, 252)
+        W, H = 682, 1024
+        bg_path = os.path.join(str(settings.BASE_DIR), "static", "assets", "badge_bg.jpg")
+        if os.path.exists(bg_path):
+            img = Image.open(bg_path).convert("RGBA").resize((W, H), Image.LANCZOS)
+        else:
+            img = Image.new("RGBA", (W, H), (45, 17, 94, 255))
 
-        f_top = _load_badge_font(26, bold=True)
-        f_brand = _load_badge_font(70, bold=True)
-        f_name = _load_badge_font(42, bold=True)
-        f_sub = _load_badge_font(26, bold=False)
-        f_role = _load_badge_font(36, bold=True)
+        draw = ImageDraw.Draw(img)
+
+        f_brand = _load_badge_font(62, bold=True)
+        f_name = _load_badge_font(40, bold=True)
+        f_sub = _load_badge_font(24, bold=False)
+        f_role = _load_badge_font(34, bold=True)
         f_id_lbl = _load_badge_font(20, bold=True, mono=True)
         f_id_val = _load_badge_font(22, bold=True, mono=True)
 
-        # Measure dynamic text lines first
-        tmp_img = Image.new("RGB", (W, 200), (255, 255, 255))
-        tmp_draw = ImageDraw.Draw(tmp_img)
+        # 1. Brand "Knova / 2027" on upper-left beside mascot
+        draw.text((48, 145), "Knova", fill=(255, 255, 255, 255), font=f_brand)
+        draw.text((48, 212), "2027", fill=(56, 189, 248, 255), font=f_brand)
 
-        name_lines = _wrap_text(tmp_draw, registration.full_name or "KNOVA Attendee", f_name, W - 96)
+        # 2. Candidate Name & Subtitle
+        name_lines = _wrap_text(draw, registration.full_name or "KNOVA Attendee", f_name, W - 96)[:2]
         subtitle_text = getattr(registration, "current_education", "") or registration.role or "KNOVA Attendee"
-        sub_lines = _wrap_text(tmp_draw, subtitle_text, f_sub, W - 120)
+        sub_lines = _wrap_text(draw, subtitle_text, f_sub, W - 120)[:2]
 
-        lanyard_h = 52
-        banner_h = 84
-        wave_h = 128
-        name_block_h = len(name_lines) * 52
-        sub_block_h = len(sub_lines) * 36
-        body_h = 46 + 150 + 34 + name_block_h + 12 + sub_block_h + 34 + 350 + 32 + 44 + 16 + 56 + 24
-        H = lanyard_h + banner_h + body_h + wave_h
-
-        img = Image.new("RGB", (W, H), (255, 255, 255))
-        draw = ImageDraw.Draw(img)
-
-        # 1. Lanyard slot header
-        draw.rectangle([0, 0, W, lanyard_h], fill=slate_50)
-        for x in range(0, W, 16):
-            draw.line([(x, lanyard_h - 1), (min(x + 9, W), lanyard_h - 1)], fill=slate_300, width=2)
-        hole_w, hole_h = 100, 18
-        hx0 = (W - hole_w) // 2
-        hy0 = (lanyard_h - hole_h) // 2
-        draw.rounded_rectangle([hx0, hy0, hx0 + hole_w, hy0 + hole_h], radius=9, fill=slate_200, outline=slate_400, width=2)
-
-        # 2. Top blue banner ("DIGITAL BADGE")
-        y = lanyard_h
-        draw.rectangle([0, y, W, y + banner_h], fill=blue)
-        banner_text = "DIGITAL BADGE"
-        tb = draw.textbbox((0, 0), banner_text, font=f_top)
-        draw.text(((W - (tb[2] - tb[0])) // 2, y + (banner_h - (tb[3] - tb[1])) // 2 - 2), banner_text, fill=(255, 255, 255), font=f_top)
-        y += banner_h + 46
-
-        # 3. Brand: Knova / 2027
-        for word, color in [("Knova", slate_600), ("2027", blue)]:
-            wb = draw.textbbox((0, 0), word, font=f_brand)
-            draw.text(((W - (wb[2] - wb[0])) // 2, y), word, fill=color, font=f_brand)
-            y += 74
-        y += 34
-
-        # 4. Candidate Name
+        y = 355
         for line in name_lines:
             lb = draw.textbbox((0, 0), line, font=f_name)
-            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=dark, font=f_name)
-            y += 52
-        y += 10
-
-        # 5. Subtitle
+            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=(255, 255, 255, 255), font=f_name)
+            y += 48
+        y += 6
         for line in sub_lines:
             lb = draw.textbbox((0, 0), line, font=f_sub)
-            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=slate_700, font=f_sub)
-            y += 36
-        y += 34
+            draw.text(((W - (lb[2] - lb[0])) // 2, y), line, fill=(226, 232, 240, 255), font=f_sub)
+            y += 32
 
-        # 6. QR Code
-        qr_img = Image.open(io.BytesIO(qr_bytes)).convert("RGB")
-        qr_size = 350
-        qr_img = qr_img.resize((qr_size, qr_size), Image.NEAREST)
-        img.paste(qr_img, ((W - qr_size) // 2, y))
-        y += qr_size + 32
+        # 3. White rounded QR container
+        qr_box_size = 336
+        qr_inner = 304
+        qx = (W - qr_box_size) // 2
+        qy = max(y + 22, 475)
+        draw.rounded_rectangle([qx, qy, qx + qr_box_size, qy + qr_box_size], radius=24, fill=(255, 255, 255, 255))
+        qr_img = Image.open(io.BytesIO(qr_bytes)).convert("RGBA").resize((qr_inner, qr_inner), Image.NEAREST)
+        img.paste(qr_img, (qx + (qr_box_size - qr_inner) // 2, qy + (qr_box_size - qr_inner) // 2), qr_img)
 
-        # 7. Role
+        # 4. Role
+        ry = qy + qr_box_size + 28
         role_upper = (registration.role or "VISITOR").upper()
         rb = draw.textbbox((0, 0), role_upper, font=f_role)
-        draw.text(((W - (rb[2] - rb[0])) // 2, y), role_upper, fill=dark, font=f_role)
-        y += 50
+        draw.text(((W - (rb[2] - rb[0])) // 2, ry), role_upper, fill=(255, 255, 255, 255), font=f_role)
 
-        # 8. ID Pill
+        # 5. ID Pill
         role_low = (registration.role or "").lower()
         if role_low == "student":
             id_label = "STUDENT ID:"
@@ -359,41 +323,15 @@ def render_digital_badge_png(registration, badge_id, qr_bytes):
         w1 = b1[2] - b1[0]
         w2 = b2[2] - b2[0]
         pill_w = w1 + 14 + w2 + 48
-        pill_h = 48
+        pill_h = 46
         px0 = (W - pill_w) // 2
-        draw.rounded_rectangle([px0, y, px0 + pill_w, y + pill_h], radius=24, fill=(241, 245, 249), outline=slate_200, width=2)
-        draw.text((px0 + 24, y + 13), id_label, fill=slate_500, font=f_id_lbl)
-        draw.text((px0 + 24 + w1 + 14, y + 12), badge_id, fill=dark, font=f_id_val)
-
-        # 9. Bottom waves (scaled from SVG viewBox 350x75)
-        wy0 = H - wave_h
-        sx = W / 350.0
-        sy = wave_h / 75.0
-
-        def _pt(vx, vy):
-            return (vx * sx, wy0 + vy * sy)
-
-        left_wave = (
-            [_pt(0, 42)]
-            + _cubic_bezier_points(_pt(0, 42), _pt(20, 32), _pt(50, 34), _pt(82, 52))
-            + _cubic_bezier_points(_pt(82, 52), _pt(102, 63), _pt(118, 72), _pt(126, 75))
-            + [_pt(0, 75)]
-        )
-        draw.polygon(left_wave, fill=blue)
-
-        right_wave = (
-            [_pt(142, 75)]
-            + _cubic_bezier_points(_pt(142, 75), _pt(175, 72), _pt(215, 58), _pt(255, 50))
-            + _cubic_bezier_points(_pt(255, 50), _pt(295, 42), _pt(328, 30), _pt(350, 24))
-            + [_pt(350, 75)]
-        )
-        draw.polygon(right_wave, fill=blue)
-
-        # Crisp outer border
-        draw.rectangle([0, 0, W - 1, H - 1], outline=slate_200, width=2)
+        py0 = ry + 48
+        draw.rounded_rectangle([px0, py0, px0 + pill_w, py0 + pill_h], radius=23, fill=(255, 255, 255, 38), outline=(255, 255, 255, 90), width=2)
+        draw.text((px0 + 24, py0 + 12), id_label, fill=(226, 232, 240, 255), font=f_id_lbl)
+        draw.text((px0 + 24 + w1 + 14, py0 + 11), badge_id, fill=(255, 255, 255, 255), font=f_id_val)
 
         out = io.BytesIO()
-        img.save(out, format="PNG")
+        img.convert("RGB").save(out, format="PNG")
         return out.getvalue()
     except Exception as exc:
         print(f"[KNOVA Badge Render Warning] Falling back to QR image: {exc}")
