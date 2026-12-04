@@ -1739,11 +1739,17 @@
 
 </button>
 
-                <button type="button" class="btn-counseling-cta" onclick="openCounselingModal('{{ university.name|escapejs }}', '')">
+                <button type="button" id="btnBookUniversity" class="btn-counseling-cta" style="background: linear-gradient(135deg, #1768ff, #0d54d9);" onclick="bookCourse(event, {{ university.pk }}, '', this)">
+
+                    <i class="ti ti-calendar-event"></i> Book University
+
+                </button>
+
+                <button type="button" class="btn-counseling-cta" style="background: #ffffff; color: #0a1936; border: 1.5px solid #cbd5e1;" onclick="openCounselingModal('{{ university.name|escapejs }}', '')">
 
                     <i class="ti ti-phone-call"></i> Enquire & Call Back
 
-</button>
+                </button>
 
                 <button type="button" class="btn-share-icon" onclick="shareUniversity()" title="Share profile link">
 
@@ -2658,6 +2664,19 @@
 
                 <div class="modal-form-group">
 
+                    <label>Preferred Expo Day / Date</label>
+
+                    <select id="modalVisitDay" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; color: #0f172a; background: #ffffff;">
+                        <option value="">-- Select Expo Day / Date (Optional) --</option>
+                        {% for day in expo_days %}
+                        <option value="{{ day.date_iso }}" data-label="{{ day.full_label }}">{{ day.full_label }}</option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+
+                <div class="modal-form-group">
+
                     <label>Selected Program / Topic of Interest</label>
 
                     <input type="text" id="modalCourseInterest" placeholder="E.g. Computer Science, MBA, or General Admissions">
@@ -2960,10 +2979,15 @@
         var email = document.getElementById('modalEmail') ? document.getElementById('modalEmail').value : '';
         var courseInterest = document.getElementById('modalCourseInterest') ? document.getElementById('modalCourseInterest').value : '';
         var notes = document.getElementById('modalNotes') ? document.getElementById('modalNotes').value : '';
+        var visitDayEl = document.getElementById('modalVisitDay');
+        var visitDate = visitDayEl ? visitDayEl.value : '';
+        var visitDayLabel = (visitDayEl && visitDayEl.selectedIndex > 0) ? (visitDayEl.options[visitDayEl.selectedIndex].getAttribute('data-label') || visitDayEl.options[visitDayEl.selectedIndex].text) : '';
         formData.append('full_name', fullName);
         formData.append('phone', phone);
         formData.append('email', email);
         formData.append('course_interest', courseInterest);
+        formData.append('visit_date', visitDate);
+        formData.append('visit_day_label', visitDayLabel);
         formData.append('notes', notes);
         fetch('/university/enquire/{{ university.pk }}/', {
             method: 'POST',
@@ -3158,7 +3182,11 @@
         bookCourse(null, activeModalUniId, activeModalCourseName, btn);
     }
 
-    // 1-Click Instant Book Now
+    // Day / Date Selection Modal + Booking
+
+    var pendingBookUniId = null;
+    var pendingBookCourseName = '';
+    var pendingBookBtn = null;
 
     function bookCourse(event, uniId, courseName, btn) {
         if (event) {
@@ -3167,8 +3195,58 @@
         }
 
         if (btn && btn.classList.contains('is-booked')) {
-            showToast('You have already booked ' + courseName + '!');
+            showToast('Already booked' + (courseName ? ' ' + courseName : '') + '!');
             return;
+        }
+
+        pendingBookUniId = uniId;
+        pendingBookCourseName = courseName || '';
+        pendingBookBtn = btn || null;
+
+        var titleEl = document.getElementById('bookDayTargetTitle');
+        if (titleEl) {
+            titleEl.textContent = courseName ? (courseName + ' — {{ university.name|escapejs }}') : '{{ university.name|escapejs }}';
+        }
+        var modal = document.getElementById('bookDayModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeBookDayModal() {
+        var modal = document.getElementById('bookDayModal');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    }
+
+    function confirmDayBooking() {
+        var uniId = pendingBookUniId;
+        var courseName = pendingBookCourseName;
+        var btn = pendingBookBtn;
+
+        var selectedRadio = document.querySelector('input[name="book_visit_day"]:checked');
+        var customDateInput = document.getElementById('bookCustomDateInput');
+        var visitDate = '';
+        var visitDayLabel = '';
+        if (selectedRadio) {
+            visitDate = selectedRadio.value;
+            visitDayLabel = selectedRadio.getAttribute('data-label') || visitDate;
+        } else if (customDateInput && customDateInput.value) {
+            visitDate = customDateInput.value;
+            visitDayLabel = customDateInput.value;
+        } else {
+            showToast('Please select which day/date you want to book.');
+            return;
+        }
+
+        var confirmBtn = document.getElementById('confirmBookDayBtn');
+        var confirmOrig = confirmBtn ? confirmBtn.innerHTML : '';
+        if (confirmBtn) {
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i> Confirming...';
         }
 
         var originalHtml = btn ? btn.innerHTML : '';
@@ -3179,25 +3257,29 @@
 
         var formData = new FormData();
         formData.append('course_interest', courseName);
+        formData.append('visit_date', visitDate);
+        formData.append('visit_day_label', visitDayLabel);
         formData.append('action', 'book_now');
         fetch('/university/enquire/' + uniId + '/', {
             method: 'POST',
             body: formData,
             headers: {
                 'X-Requested-With': 'XMLHttpRequest'
-
             }
-
         }).then(function(resp) {
             return resp.json();
         }).then(function(data) {
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = confirmOrig;
+            }
             if (data.status === 'login_required') {
+                closeBookDayModal();
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = originalHtml;
                 }
-
-                showToast('Please sign in to book your course.');
+                showToast('Please sign in to book.');
                 setTimeout(function() {
                     window.location.href = data.login_url || '/portal/login/';
                 }, 1000);
@@ -3205,6 +3287,7 @@
             }
 
             if (data.status === 'success') {
+                closeBookDayModal();
                 if (btn) {
                     btn.disabled = false;
                     btn.classList.add('is-booked');
@@ -3215,7 +3298,6 @@
                 }
 
                 // Sync any matching card button on the page
-
                 document.querySelectorAll('.course-card-compact').forEach(function(card) {
                     var cardCourse = card.getAttribute('data-course-name') || '';
                     if (courseName && cardCourse.toLowerCase() === courseName.toLowerCase()) {
@@ -3227,38 +3309,76 @@
                             cardBtn.style.color = '#ffffff';
                             cardBtn.innerHTML = '<i class="ti ti-check"></i> Booked ✓';
                         }
-
                     }
-
                 });
                 if (data.exam_status === 'ask_exam') {
                     openScholarshipPromptModal(courseName, data.exam_msg, data.exam_url);
                 } else if (data.exam_status === 'already_done') {
-                    showToast('Booked! ' + data.exam_msg);
+                    showToast('Booked for ' + (data.booked_day_label || visitDayLabel) + '! ' + data.exam_msg);
                 } else {
                     showToast(data.message || 'Booked successfully!');
                 }
-
             } else {
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = originalHtml;
                 }
-
                 showToast(data.message || 'Error completing booking.');
             }
-
         }).catch(function(err) {
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = confirmOrig;
+            }
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
             }
-
             showToast('Unable to complete booking. Please try again.');
         });
     }
 
 </script>
+
+<!-- SELECT DAY / DATE BOOKING MODAL -->
+<div id="bookDayModal" onclick="if(event.target===this) closeBookDayModal();" style="display: none; position: fixed; inset: 0; background: rgba(10,25,54,0.68); backdrop-filter: blur(5px); z-index: 10002; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: #ffffff; border-radius: 18px; max-width: 470px; width: 100%; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.28); border: 1px solid #e2e8f0; animation: modalPop 0.2s ease-out;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: #1768ff; text-transform: uppercase; letter-spacing: 0.7px;">Select Expo Day &amp; Date</div>
+        <h3 id="bookDayTargetTitle" style="margin: 4px 0 0 0; font-size: 18px; font-weight: 850; color: #0a1936;">{{ university.name }}</h3>
+      </div>
+      <button type="button" onclick="closeBookDayModal()" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: #475569; font-size: 16px; display: flex; align-items: center; justify-content: center;"><i class="ti ti-x"></i></button>
+    </div>
+    <p style="font-size: 13px; color: #475569; margin: 0 0 14px 0; line-height: 1.45;">
+      Choose which Expo day and date you (Student or Parent) will visit this university booth:
+    </p>
+    {% if expo_days %}
+    <div style="display: flex; flex-direction: column; gap: 8px; max-height: 270px; overflow-y: auto; margin-bottom: 16px; padding-right: 4px;">
+      {% for day in expo_days %}
+      <label style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; background: #f8fafc; transition: all 0.15s;" onmouseover="this.style.borderColor='#93c5fd'" onmouseout="this.style.borderColor=this.querySelector('input').checked?'#1768ff':'#e2e8f0'">
+        <input type="radio" name="book_visit_day" value="{{ day.date_iso }}" data-label="{{ day.full_label }}" {% if forloop.first %}checked{% endif %} onchange="document.querySelectorAll('#bookDayModal label').forEach(l=>l.style.borderColor='#e2e8f0'); this.parentElement.style.borderColor='#1768ff';" style="accent-color: #1768ff; width: 16px; height: 16px;">
+        <div style="flex: 1;">
+          <div style="font-size: 13.5px; font-weight: 750; color: #0f172a;">{{ day.day_label }}</div>
+          <div style="font-size: 11.5px; color: #64748b; font-weight: 600;">{{ day.location_name }} ({{ day.city }})</div>
+        </div>
+      </label>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="margin-bottom: 16px;">
+      <label style="display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px;">Select Visit Date *</label>
+      <input type="date" id="bookCustomDateInput" style="width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px;">
+    </div>
+    {% endif %}
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+      <button type="button" onclick="closeBookDayModal()" style="padding: 10px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 650; font-size: 13px; cursor: pointer;">Cancel</button>
+      <button type="button" id="confirmBookDayBtn" onclick="confirmDayBooking()" style="padding: 10px 20px; border-radius: 10px; border: none; background: #1768ff; color: #ffffff; font-weight: 750; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="ti ti-calendar-check"></i> Confirm Booking
+      </button>
+    </div>
+  </div>
+</div>
 
 <!-- SCHOLARSHIP EXAM PROMPT MODAL -->
 

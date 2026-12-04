@@ -2396,8 +2396,38 @@ def university_detail(request, slug):
         'scholarships': scholarships,
         'is_saved': is_saved,
         'has_scholarship_exam': has_scholarship_exam,
-        'is_preview_mode': is_preview_mode
+        'is_preview_mode': is_preview_mode,
+        'expo_days': _get_expo_day_options(),
     })
+
+
+def _get_expo_day_options():
+    from .models import EventLocation
+    import datetime
+    days = []
+    locations = EventLocation.objects.filter(is_active=True).order_by('start_date')
+    for loc in locations:
+        if not loc.start_date:
+            continue
+        end_d = loc.end_date or loc.start_date
+        total_days = (end_d - loc.start_date).days + 1
+        if total_days < 1 or total_days > 14:
+            total_days = 1
+        for i in range(total_days):
+            d = loc.start_date + datetime.timedelta(days=i)
+            day_num = i + 1
+            date_str = d.strftime('%a, %b %d, %Y')
+            city_label = loc.city or loc.name
+            days.append({
+                'date_iso': d.strftime('%Y-%m-%d'),
+                'day_num': day_num,
+                'day_label': f"Day {day_num} — {date_str}",
+                'city': city_label,
+                'location_id': loc.id,
+                'location_name': loc.name,
+                'full_label': f"Day {day_num} • {date_str} ({city_label})",
+            })
+    return days
 
 
 def courses_list(request):
@@ -2608,43 +2638,78 @@ def save_university(request, pk):
 
 
 def university_enquire_callback(request, pk):
-    from .models import University, Enquiry, StudentProfile, BoothInteraction, ExpoBooth, Exhibitor, ExhibitorLead, Registration, EventLocation, UniversityApplication
+    from .models import (
+        University, Enquiry, StudentProfile, BoothInteraction, ExpoBooth,
+        Exhibitor, ExhibitorLead, Registration, EventLocation,
+        UniversityApplication, StudentSchedule, ParentSchedule
+    )
+    import datetime
     if request.method == 'POST':
         try:
             university = University.objects.get(pk=pk)
             action = (request.POST.get('action') or '').strip()
             course_interest = (request.POST.get('course_interest') or '').strip()
+            visit_date_str = (request.POST.get('visit_date') or '').strip()
+            visit_day_label = (request.POST.get('visit_day_label') or '').strip()
 
-            # Handle 1-click Book Now (no form details required)
+            parsed_visit_date = None
+            if visit_date_str:
+                try:
+                    parsed_visit_date = datetime.date.fromisoformat(visit_date_str)
+                    if not visit_day_label:
+                        matched = next((d for d in _get_expo_day_options() if d['date_iso'] == visit_date_str), None)
+                        visit_day_label = matched['full_label'] if matched else parsed_visit_date.strftime('%a, %b %d, %Y')
+                except ValueError:
+                    parsed_visit_date = None
+
+            # Handle 1-click / Day-selected Book Now
             if action == 'book_now':
                 if not request.user.is_authenticated:
                     return JsonResponse({
                         'status': 'login_required',
-                        'message': 'Please sign in to book your course instantly.',
+                        'message': 'Please sign in to book your university visit or course.',
                         'login_url': f'/portal/login/?next=/university/{university.slug}/'
                     })
 
-                # Strict role restriction: ONLY registered students can book courses!
+                # Allow both Student and Parent attendees to book universities/courses
                 user = request.user
+                is_parent = hasattr(user, 'parent_profile')
                 is_student = hasattr(user, 'student_profile')
-                if hasattr(user, 'registration') and user.registration.role and user.registration.role.lower() != 'student':
+                if hasattr(user, 'registration') and user.registration.role:
+                    role_lower = user.registration.role.lower()
+                    if role_lower == 'parent':
+                        is_parent = True
+                    elif role_lower == 'student':
+                        is_student = True
+                    else:
+                        is_student = False
+                        is_parent = False
+                if hasattr(user, 'university_staff') or hasattr(user, 'exhibitor_profile') or hasattr(user, 'seminar_staff') or user.is_superuser:
                     is_student = False
-                if hasattr(user, 'university_staff') or hasattr(user, 'parent_profile') or hasattr(user, 'seminar_staff') or user.is_superuser:
-                    is_student = False
+                    is_parent = False
 
-                if not is_student:
+                if not (is_student or is_parent):
                     return JsonResponse({
                         'status': 'error',
-                        'message': 'Course booking is restricted to prospective student attendees. Exhibitor, staff, and parent accounts cannot book course seats.'
+                        'message': 'University booking is restricted to prospective Student and Parent attendees.'
                     }, status=403)
 
-                student = getattr(request.user, 'student_profile', None)
-                if not student:
-                    student, _ = StudentProfile.objects.get_or_create(user=request.user)
+                parent_profile = getattr(user, 'parent_profile', None) if is_parent else None
+                student = None
+                if is_parent:
+                    if parent_profile:
+                        linked = parent_profile.linked_students.all()
+                        active_id = request.session.get('active_student_id')
+                        student = linked.filter(id=active_id).first() if active_id else linked.first()
+                else:
+                    student = getattr(user, 'student_profile', None)
+                    if not student:
+                        student, _ = StudentProfile.objects.get_or_create(user=user)
 
-                full_name = request.user.get_full_name() or request.user.username
-                email = request.user.email or ''
-                phone = getattr(student, 'mobile', '') or ''
+                full_name = user.get_full_name() or user.username
+                email = user.email or ''
+                phone = (getattr(parent_profile, 'mobile', '') if is_parent else getattr(student, 'mobile', '')) or ''
+                reg_role = 'Parent' if is_parent else 'Student'
 
                 # Link or create Registration
                 reg = None
@@ -2653,9 +2718,9 @@ def university_enquire_callback(request, pk):
                 if not reg:
                     reg = Registration.objects.create(
                         full_name=full_name,
-                        email=email or f"{request.user.username}@knova.student",
+                        email=email or f"{user.username}@knova.attendee",
                         phone=phone or '7736128087',
-                        role='Student',
+                        role=reg_role,
                         status='Registered',
                         event_location=EventLocation.objects.first()
                     )
@@ -2663,7 +2728,6 @@ def university_enquire_callback(request, pk):
                 # Find or match Exhibitor for this University
                 exhibitor = Exhibitor.objects.filter(company_name__iexact=university.name).first()
                 if not exhibitor:
-                    # Try matching by primary name or words
                     words = [w for w in university.name.split() if len(w) > 3]
                     for w in words:
                         exhibitor = Exhibitor.objects.filter(company_name__icontains=w).first()
@@ -2680,7 +2744,7 @@ def university_enquire_callback(request, pk):
                         is_verified=True
                     )
 
-                # Record ExhibitorLead so it views on the Exhibitor Leads page
+                # Record ExhibitorLead so it shows on the Exhibitor Leads page
                 lead, created_lead = ExhibitorLead.objects.get_or_create(
                     exhibitor=exhibitor,
                     scanned_registration=reg
@@ -2693,32 +2757,32 @@ def university_enquire_callback(request, pk):
                     elif not lead.lead_source:
                         lead.lead_source = 'Book'
                 lead.rating = 'Hot'
-                lead.action_tags = 'Course Booking'
-                booking_note = f"Booked Course: {course_interest}" if course_interest else "Booked Course Seat"
+                lead.action_tags = 'Course Booking' if course_interest else 'University Booking'
+                booking_target = f"Booked Course: {course_interest}" if course_interest else f"Booked University Visit: {university.name}"
+                day_suffix = f" | {visit_day_label}" if visit_day_label else ""
+                role_suffix = " (Booked by Parent)" if is_parent else ""
+                booking_note = f"{booking_target}{day_suffix}{role_suffix}"
                 if lead.notes and booking_note not in lead.notes:
                     lead.notes = f"{lead.notes} | {booking_note}"
                 else:
                     lead.notes = booking_note
                 lead.save()
 
-                # Record University Application
-                if course_interest:
+                # Record University Application & Enquiry & Booth Interaction when student profile is available
+                if student:
                     UniversityApplication.objects.get_or_create(
                         student=student,
                         university=university,
-                        program_name=course_interest,
+                        program_name=course_interest or 'University Booth Visit',
                         defaults={'status': 'Applied'}
                     )
+                    Enquiry.objects.create(
+                        student=student,
+                        university=university,
+                        message=f"{booking_target}{day_suffix} | Booked by {full_name} ({reg_role})",
+                        status='Pending'
+                    )
 
-                # Record Enquiry
-                Enquiry.objects.create(
-                    student=student,
-                    university=university,
-                    message=f"Booked Course: {course_interest or 'General Seat'} | 1-Click Instant Booking by {full_name}",
-                    status='Pending'
-                )
-
-                # Record Booth Interaction
                 booth = ExpoBooth.objects.filter(university=university).first()
                 if not booth:
                     booth = ExpoBooth.objects.filter(exhibitor=exhibitor).first()
@@ -2729,33 +2793,60 @@ def university_enquire_callback(request, pk):
                         hall="Main Expo Hall",
                         status="ASSIGNED"
                     )
-                BoothInteraction.objects.create(
-                    student=student,
-                    booth=booth,
-                    interaction_type='Course Booking',
-                    status='Interested',
-                    notes=f"Instant Booked: {course_interest or 'General Program'}"
-                )
+                if student:
+                    BoothInteraction.objects.create(
+                        student=student,
+                        booth=booth,
+                        interaction_type='Course Booking' if course_interest else 'University Booking',
+                        status='Interested',
+                        notes=f"Booked: {course_interest or 'University Visit'}{day_suffix}{role_suffix}"
+                    )
 
-                # Sync challenge passport if applicable
-                try:
-                    passport = getattr(request.user, 'challenge_passport', None)
-                    if passport:
-                        passport.sync_with_attendance()
-                except Exception:
-                    pass
+                # Record Visit Date on StudentSchedule / ParentSchedule
+                if parsed_visit_date:
+                    visit_dt = datetime.datetime.combine(parsed_visit_date, datetime.time(10, 0))
+                    if student and not StudentSchedule.objects.filter(
+                        student=student, item_type='University Visit', related_id=university.id, time__date=parsed_visit_date
+                    ).exists():
+                        StudentSchedule.objects.create(
+                            student=student,
+                            item_type='University Visit',
+                            related_id=university.id,
+                            time=visit_dt
+                        )
+                    if is_parent and parent_profile and not ParentSchedule.objects.filter(
+                        parent=parent_profile, item_type='University Visit', related_id=university.id, time__date=parsed_visit_date
+                    ).exists():
+                        ParentSchedule.objects.create(
+                            parent=parent_profile,
+                            item_type='University Visit',
+                            related_id=university.id,
+                            time=visit_dt
+                        )
+
+                # Sync challenge passport if applicable (for students)
+                if not is_parent:
+                    try:
+                        passport = getattr(user, 'challenge_passport', None)
+                        if passport:
+                            passport.sync_with_attendance()
+                    except Exception:
+                        pass
 
                 from .models import Course
-                c_obj = Course.objects.filter(university=university, name__iexact=course_interest).first()
+                c_obj = Course.objects.filter(university=university, name__iexact=course_interest).first() if course_interest else None
                 has_sch = c_obj.scholarship_available if c_obj else False
-                has_exam = check_user_has_scholarship_exam(request.user)
+                has_exam = check_user_has_scholarship_exam(user) if not is_parent else False
+                booked_label = course_interest or university.name
+                booked_msg = f"Booked {booked_label} for {visit_day_label}!" if visit_day_label else f"Booked {booked_label} successfully!"
 
-                if has_sch:
+                if has_sch and not is_parent:
                     if has_exam:
                         return JsonResponse({
                             'status': 'success',
-                            'message': f'Booked {course_interest} successfully!',
+                            'message': booked_msg,
                             'course': course_interest,
+                            'booked_day_label': visit_day_label,
                             'has_scholarship': True,
                             'exam_status': 'already_done',
                             'exam_title': 'Common Scholarship Exam on File',
@@ -2764,8 +2855,9 @@ def university_enquire_callback(request, pk):
                     else:
                         return JsonResponse({
                             'status': 'success',
-                            'message': f'Booked {course_interest} successfully!',
+                            'message': booked_msg,
                             'course': course_interest,
+                            'booked_day_label': visit_day_label,
                             'has_scholarship': True,
                             'exam_status': 'ask_exam',
                             'exam_title': 'Common Scholarship Examination Required',
@@ -2775,8 +2867,9 @@ def university_enquire_callback(request, pk):
 
                 return JsonResponse({
                     'status': 'success',
-                    'message': 'Booked successfully!',
+                    'message': booked_msg,
                     'course': course_interest,
+                    'booked_day_label': visit_day_label,
                     'has_scholarship': False
                 })
 
@@ -2795,15 +2888,20 @@ def university_enquire_callback(request, pk):
                 parts.append(f"Email: {email}")
             if course_interest:
                 parts.append(f"Program: {course_interest}")
+            if visit_day_label:
+                parts.append(f"Preferred Visit Day: {visit_day_label}")
             if notes:
                 parts.append(f"Inquiry/Questions: {notes}")
             message_body = " | ".join(parts) if parts else "Call back requested."
 
             student = None
             if request.user.is_authenticated:
-                student = getattr(request.user, 'student_profile', None)
-                if not student:
-                    student, _ = StudentProfile.objects.get_or_create(user=request.user)
+                if hasattr(request.user, 'parent_profile'):
+                    linked = request.user.parent_profile.linked_students.all()
+                    active_id = request.session.get('active_student_id')
+                    student = linked.filter(id=active_id).first() if active_id else linked.first()
+                elif hasattr(request.user, 'student_profile'):
+                    student = request.user.student_profile
 
             if student:
                 Enquiry.objects.create(
@@ -2814,11 +2912,12 @@ def university_enquire_callback(request, pk):
                 )
 
             booth = ExpoBooth.objects.filter(university=university).first()
-            if booth:
+            if booth and student:
                 BoothInteraction.objects.create(
+                    student=student,
                     booth=booth,
                     interaction_type='ENQUIRY',
-                    notes=f"Callback requested: {full_name} ({phone})"
+                    notes=f"Callback requested: {full_name} ({phone})" + (f" | {visit_day_label}" if visit_day_label else "")
                 )
 
             return JsonResponse({

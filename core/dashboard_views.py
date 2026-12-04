@@ -929,11 +929,24 @@ def dashboard_matches(request):
 
             return redirect('dashboard_student_profile')
 
-        # Handle AJAX Course Booking from Student Dashboard
+        # Handle AJAX Course Booking from Student / Parent Dashboard
         if request.method == 'POST' and request.POST.get('action') == 'book_course':
-            from .models import Exhibitor, ExhibitorLead, Registration, EventLocation, Enquiry, UniversityApplication
+            from .models import Exhibitor, ExhibitorLead, Registration, EventLocation, Enquiry, UniversityApplication, StudentSchedule, ParentSchedule
+            from .public_views import _get_expo_day_options
+            import datetime
             uni_id = request.POST.get('university_id')
             program_name = (request.POST.get('program_name') or '').strip()
+            visit_date_str = (request.POST.get('visit_date') or '').strip()
+            visit_day_label = (request.POST.get('visit_day_label') or '').strip()
+            parsed_visit_date = None
+            if visit_date_str:
+                try:
+                    parsed_visit_date = datetime.date.fromisoformat(visit_date_str)
+                    if not visit_day_label:
+                        matched = next((d for d in _get_expo_day_options() if d['date_iso'] == visit_date_str), None)
+                        visit_day_label = matched['full_label'] if matched else parsed_visit_date.strftime('%a, %b %d, %Y')
+                except ValueError:
+                    parsed_visit_date = None
             try:
                 uni = University.objects.get(id=uni_id)
 
@@ -948,18 +961,20 @@ def dashboard_matches(request):
                     app.status = 'Applied'
                     app.save()
 
-                # 2. Resolve or create Registration for this student
-                target_u = getattr(profile, 'user', request.user)
+                # 2. Resolve or create Registration for the booking user (Student or Parent)
+                is_parent_actor = hasattr(request.user, 'parent_profile')
+                target_u = request.user if is_parent_actor else getattr(profile, 'user', request.user)
                 full_name = target_u.get_full_name() or target_u.username
                 email = target_u.email or ''
-                phone = getattr(profile, 'mobile', '') or ''
+                phone = (getattr(request.user.parent_profile, 'mobile', '') if is_parent_actor else getattr(profile, 'mobile', '')) or ''
+                reg_role = 'Parent' if is_parent_actor else 'Student'
                 reg = Registration.objects.filter(email=email).first() if email else None
                 if not reg:
                     reg = Registration.objects.create(
                         full_name=full_name,
-                        email=email or f"{target_u.username}@knova.student",
+                        email=email or f"{target_u.username}@knova.attendee",
                         phone=phone or '7736128087',
-                        role='Student',
+                        role=reg_role,
                         status='Registered',
                         event_location=EventLocation.objects.first()
                     )
@@ -992,22 +1007,35 @@ def dashboard_matches(request):
                     elif not lead.lead_source:
                         lead.lead_source = 'Book'
                 lead.action_tags = 'Course Booking'
-                booking_note = f"Booked Course: {program_name}" if program_name else "Booked Course Seat"
+                day_suffix = f" | {visit_day_label}" if visit_day_label else ""
+                role_suffix = " (Booked by Parent)" if is_parent_actor else ""
+                booking_note = (f"Booked Course: {program_name}" if program_name else "Booked Course Seat") + day_suffix + role_suffix
                 if lead.notes and booking_note not in lead.notes:
                     lead.notes = f"{lead.notes} | {booking_note}"
                 else:
                     lead.notes = booking_note
                 lead.save()
 
-                # 5. Record Enquiry
+                # 5. Record Enquiry & Schedule
                 Enquiry.objects.create(
                     student=profile,
                     university=uni,
-                    message=f"Booked Course: {program_name} | Booked from Student Dashboard",
+                    message=f"Booked Course: {program_name}{day_suffix} | Booked from Dashboard by {full_name} ({reg_role})",
                     status='Pending'
                 )
+                if parsed_visit_date:
+                    visit_dt = datetime.datetime.combine(parsed_visit_date, datetime.time(10, 0))
+                    if not StudentSchedule.objects.filter(
+                        student=profile, item_type='University Visit', related_id=uni.id, time__date=parsed_visit_date
+                    ).exists():
+                        StudentSchedule.objects.create(student=profile, item_type='University Visit', related_id=uni.id, time=visit_dt)
+                    if is_parent_actor and not ParentSchedule.objects.filter(
+                        parent=request.user.parent_profile, item_type='University Visit', related_id=uni.id, time__date=parsed_visit_date
+                    ).exists():
+                        ParentSchedule.objects.create(parent=request.user.parent_profile, item_type='University Visit', related_id=uni.id, time=visit_dt)
 
-                return JsonResponse({'status': 'booked', 'is_booked': True, 'message': f'Booked {program_name} successfully!'})
+                msg = f'Booked {program_name} for {visit_day_label}!' if visit_day_label else f'Booked {program_name} successfully!'
+                return JsonResponse({'status': 'booked', 'is_booked': True, 'booked_day_label': visit_day_label, 'message': msg})
             except Exception as e:
                 return JsonResponse({'error': str(e)}, status=400)
 
@@ -1112,12 +1140,14 @@ def dashboard_matches(request):
         matches = []
     from .models import Country
     countries = Country.objects.filter(is_active=True).order_by('order', 'name')
+    from .public_views import _get_expo_day_options
     context = {
-        'role': 'student',
+        'role': 'parent' if hasattr(request.user, 'parent_profile') else 'student',
         'profile': profile,
         'matches': matches,
         'countries': countries,
-        'query': request.GET.get('q', '')
+        'query': request.GET.get('q', ''),
+        'expo_days': _get_expo_day_options(),
     }
 
     return render(request, 'dashboard/matches.html', context)

@@ -328,16 +328,78 @@
     {% endfor %}
 </div>
 
+<div id="matchBookDayModal" onclick="if(event.target===this) closeMatchBookModal();" style="display: none; position: fixed; inset: 0; background: rgba(10,25,54,0.65); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: #ffffff; border-radius: 16px; max-width: 440px; width: 100%; padding: 22px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); border: 1px solid #e2e8f0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: #1768ff; text-transform: uppercase;">Select Expo Day &amp; Date</div>
+        <h3 id="matchBookTitle" style="margin: 4px 0 0 0; font-size: 16.5px; font-weight: 800; color: #0f172a;">Book Course</h3>
+      </div>
+      <button type="button" onclick="closeMatchBookModal()" style="background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: #475569;">&times;</button>
+    </div>
+    {% if expo_days %}
+    <div style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-bottom: 14px;">
+      {% for day in expo_days %}
+      <label style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; background: #f8fafc;">
+        <input type="radio" name="match_visit_day" value="{{ day.date_iso }}" data-label="{{ day.full_label }}" {% if forloop.first %}checked{% endif %} style="accent-color: #1768ff;">
+        <div>
+          <div style="font-size: 13px; font-weight: 700; color: #0f172a;">{{ day.day_label }}</div>
+          <div style="font-size: 11px; color: #64748b;">{{ day.location_name }} ({{ day.city }})</div>
+        </div>
+      </label>
+      {% endfor %}
+    </div>
+    {% else %}
+    <input type="date" id="matchCustomDate" style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px;">
+    {% endif %}
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button type="button" onclick="closeMatchBookModal()" style="padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 600; cursor: pointer;">Cancel</button>
+      <button type="button" id="confirmMatchBookBtn" onclick="confirmMatchBook()" style="padding: 8px 18px; border-radius: 8px; border: none; background: #1768ff; color: #ffffff; font-weight: 700; cursor: pointer;">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
 <script>
+let pendingMatchBtn = null;
+let pendingMatchUniId = null;
+let pendingMatchProgram = '';
+
 function bookMatchCourse(btn, uniId, programName) {
     if (btn.classList.contains('is-booked')) return;
-    btn.innerHTML = '<i class="ti ti-loader"></i> Booking...';
-    btn.disabled = true;
+    pendingMatchBtn = btn;
+    pendingMatchUniId = uniId;
+    pendingMatchProgram = programName;
+    const t = document.getElementById('matchBookTitle');
+    if (t) t.textContent = programName || 'Book Course';
+    const m = document.getElementById('matchBookDayModal');
+    if (m) m.style.display = 'flex';
+}
+
+function closeMatchBookModal() {
+    const m = document.getElementById('matchBookDayModal');
+    if (m) m.style.display = 'none';
+}
+
+function confirmMatchBook() {
+    const btn = pendingMatchBtn;
+    const uniId = pendingMatchUniId;
+    const programName = pendingMatchProgram;
+    const selected = document.querySelector('input[name="match_visit_day"]:checked');
+    const custom = document.getElementById('matchCustomDate');
+    const visitDate = selected ? selected.value : (custom ? custom.value : '');
+    const visitDayLabel = selected ? (selected.getAttribute('data-label') || selected.value) : visitDate;
+
+    if (btn) {
+        btn.innerHTML = '<i class="ti ti-loader"></i> Booking...';
+        btn.disabled = true;
+    }
 
     const formData = new FormData();
     formData.append('action', 'book_course');
     formData.append('university_id', uniId);
     formData.append('program_name', programName);
+    formData.append('visit_date', visitDate);
+    formData.append('visit_day_label', visitDayLabel);
     formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
 
     fetch("{% url 'dashboard_matches' %}", {
@@ -347,22 +409,26 @@ function bookMatchCourse(btn, uniId, programName) {
     })
     .then(r => r.json())
     .then(data => {
-        if (data.is_booked) {
+        closeMatchBookModal();
+        if (data.is_booked && btn) {
             btn.innerHTML = '<i class="ti ti-check"></i> Booked';
             btn.style.background = '#ecfdf5';
             btn.style.color = '#059669';
             btn.style.borderColor = '#a7f3d0';
             btn.classList.add('is-booked');
             btn.disabled = false;
-        } else {
+        } else if (btn) {
             btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Course';
             btn.disabled = false;
         }
     })
     .catch(err => {
         console.error(err);
-        btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Course';
-        btn.disabled = false;
+        closeMatchBookModal();
+        if (btn) {
+            btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Course';
+            btn.disabled = false;
+        }
     });
 }
 
