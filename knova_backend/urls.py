@@ -55,7 +55,9 @@ def sitemap_xml(request):
 urlpatterns = [
     path('favicon.ico', RedirectView.as_view(url='/static/assets/favicon.ico', permanent=True)),
     path('robots.txt', robots_txt, name='robots_txt'),
+    path('robots.txt/', robots_txt),
     path('sitemap.xml', sitemap_xml, name='sitemap_xml'),
+    path('sitemap.xml/', sitemap_xml),
     path('admin/', admin.site.urls),
     path('', index, name='index'),
     path('register/', public_views.public_register, name='public_register'),
