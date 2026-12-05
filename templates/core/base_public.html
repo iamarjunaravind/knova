@@ -149,7 +149,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-<link rel="preload" as="image" href="{% static 'assets/logo.webp' %}" fetchpriority="high" type="image/webp">
+<link rel="preload" as="image" href="{% static 'assets/logo.webp' %}?v=2027" fetchpriority="high" type="image/webp">
 
 <link rel="preload" as="image" href="{% static 'assets/hero_frames/frame_000.webp' %}?v=5" fetchpriority="high" type="image/webp">
 
@@ -1493,7 +1493,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <a class="logo" href="{% url 'index' %}" aria-label="KNOVA - Back to homepage" style="background: transparent; flex-shrink: 0;">
 
-      <img src="{% if site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="111" height="46" fetchpriority="high" decoding="async" style="height: 46px; width: auto; aspect-ratio: 111/46; display: block;">
+      <img src="{% if site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}?v=2027{% endif %}" alt="KNOVA Logo" width="111" height="46" fetchpriority="high" decoding="async" style="height: 46px; width: auto; aspect-ratio: 111/46; display: block;">
 
 </a>
 
@@ -1820,7 +1820,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="eventor-footer-logo-wrap">
           <a class="eventor-footer-logo" href="{% url 'index' %}" aria-label="KNOVA Homepage" style="background: transparent;">
-            <img src="{% if site_config.site_footer_logo %}{{ site_config.site_footer_logo.url }}{% elif site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="126" height="52" loading="lazy" decoding="async" class="eventor-footer-logo-img" style="height: 52px; width: auto;">
+            <img src="{% if site_config.site_footer_logo %}{{ site_config.site_footer_logo.url }}{% elif site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}?v=2027{% endif %}" alt="KNOVA Logo" width="126" height="52" loading="lazy" decoding="async" class="eventor-footer-logo-img" style="height: 52px; width: auto;">
 </a>
         </div>
 
