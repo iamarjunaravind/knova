@@ -1491,9 +1491,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="container nav" style="border: none !important; outline: none !important;">
 
-    <a class="logo" href="{% url 'index' %}" aria-label="KNOVA - Back to homepage" style="background: transparent;">
+    <a class="logo" href="{% url 'index' %}" aria-label="KNOVA - Back to homepage" style="background: transparent; flex-shrink: 0;">
 
-      <img src="{% if site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="90" height="38" fetchpriority="high" decoding="async" style="height: 38px; width: auto; aspect-ratio: 90/38; display: block;">
+      <img src="{% if site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="111" height="46" fetchpriority="high" decoding="async" style="height: 46px; width: auto; aspect-ratio: 111/46; display: block; filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.95)) drop-shadow(0 0 4px rgba(255,255,255,0.5));">
 
 </a>
 
@@ -1820,7 +1820,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="eventor-footer-logo-wrap">
           <a class="eventor-footer-logo" href="{% url 'index' %}" aria-label="KNOVA Homepage" style="background: transparent;">
-            <img src="{% if site_config.site_footer_logo %}{{ site_config.site_footer_logo.url }}{% elif site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="100" height="42" loading="lazy" decoding="async" class="eventor-footer-logo-img">
+            <img src="{% if site_config.site_footer_logo %}{{ site_config.site_footer_logo.url }}{% elif site_config.site_logo %}{{ site_config.site_logo.url }}{% else %}{% static 'assets/logo.webp' %}{% endif %}" alt="KNOVA Logo" width="126" height="52" loading="lazy" decoding="async" class="eventor-footer-logo-img" style="height: 52px; width: auto; filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.95)) drop-shadow(0 0 4px rgba(255,255,255,0.5));">
 </a>
         </div>
 
