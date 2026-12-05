@@ -1739,9 +1739,9 @@
 
 </button>
 
-                <button type="button" id="btnBookUniversity" class="btn-counseling-cta" style="background: linear-gradient(135deg, #1768ff, #0d54d9);" onclick="bookCourse(event, {{ university.pk }}, '', this)">
+                <button type="button" id="btnBookUniversity" class="btn-counseling-cta {% if is_uni_booked %}is-booked{% endif %}" style="background: {% if is_uni_booked %}#10b981{% else %}linear-gradient(135deg, #1768ff, #0d54d9){% endif %}; border-color: {% if is_uni_booked %}#10b981{% else %}transparent{% endif %}; color: #ffffff;" onclick="bookCourse(event, {{ university.pk }}, '', this)">
 
-                    <i class="ti ti-calendar-event"></i> Book University
+                    {% if is_uni_booked %}<i class="ti ti-check"></i> Booked ✓{% else %}<i class="ti ti-calendar-event"></i> Book University{% endif %}
 
                 </button>
 
@@ -2165,9 +2165,9 @@
 
                             <!-- CTA Button -->
 
-                            <button type="button" class="course-card-btn" onclick="bookCourse(event, {{ university.pk }}, '{{ course.name|escapejs }}', this)">
+                            <button type="button" class="course-card-btn {% if course.name|lower in booked_courses %}is-booked{% endif %}" {% if course.name|lower in booked_courses %}style="background: #10b981; border-color: #10b981; color: #ffffff;"{% endif %} onclick="bookCourse(event, {{ university.pk }}, '{{ course.name|escapejs }}', this)">
 
-                                <i class="ti ti-calendar-event"></i> Book Now
+                                {% if course.name|lower in booked_courses %}<i class="ti ti-check"></i> Booked ✓{% else %}<i class="ti ti-calendar-event"></i> Book Now{% endif %}
 </button>
 
                         </div>
@@ -3146,12 +3146,28 @@
 
         var btn = document.getElementById('modalBtnBookNow');
         if (btn) {
+            var alreadyBooked = false;
+            document.querySelectorAll('.course-card-compact').forEach(function(card) {
+                var cardCourse = card.getAttribute('data-course-name') || '';
+                if (title && cardCourse.toLowerCase() === title.toLowerCase()) {
+                    var cb = card.querySelector('.course-card-btn');
+                    if (cb && cb.classList.contains('is-booked')) alreadyBooked = true;
+                }
+            });
             btn.disabled = false;
-            btn.classList.remove('is-booked');
-            btn.style.background = '#1768ff';
-            btn.style.borderColor = '#1768ff';
-            btn.style.color = '#ffffff';
-            btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Now';
+            if (alreadyBooked) {
+                btn.classList.add('is-booked');
+                btn.style.background = '#10b981';
+                btn.style.borderColor = '#10b981';
+                btn.style.color = '#ffffff';
+                btn.innerHTML = '<i class="ti ti-check"></i> Booked ✓';
+            } else {
+                btn.classList.remove('is-booked');
+                btn.style.background = '#1768ff';
+                btn.style.borderColor = '#1768ff';
+                btn.style.color = '#ffffff';
+                btn.innerHTML = '<i class="ti ti-calendar-event"></i> Book Now';
+            }
         }
 
         var modal = document.getElementById('courseDetailsModal');

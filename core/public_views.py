@@ -2378,14 +2378,52 @@ def university_detail(request, slug):
         scholarships = Scholarship.objects.filter(university__name__icontains=first_word)
 
     is_saved = False
+    booked_courses = set()
+    is_uni_booked = False
     if request.user.is_authenticated:
         try:
+            from .models import UniversityApplication, ExhibitorLead, Registration, StudentSchedule, ParentSchedule
+            import re
             student = StudentProfile.objects.filter(user=request.user).first()
+            parent_prof = getattr(request.user, 'parent_profile', None)
+            if not student and parent_prof:
+                linked = parent_prof.linked_students.all()
+                active_id = request.session.get('active_student_id')
+                student = linked.filter(id=active_id).first() if active_id else linked.first()
+
             if student:
                 if isinstance(university, University):
                     is_saved = SavedUniversity.objects.filter(student=student, university=university).exists()
+                    apps = UniversityApplication.objects.filter(student=student, university=university, status='Applied').values_list('program_name', flat=True)
+                    for p in apps:
+                        if p:
+                            p_low = p.strip().lower()
+                            booked_courses.add(p_low)
+                            if p_low == 'university booth visit':
+                                is_uni_booked = True
+                    if StudentSchedule.objects.filter(student=student, item_type='University Visit', related_id=university.id).exists():
+                        is_uni_booked = True
                 else:
                     is_saved = SavedUniversity.objects.filter(student=student, university_id=university.id).exists()
+
+            if parent_prof and isinstance(university, University):
+                if ParentSchedule.objects.filter(parent=parent_prof, item_type='University Visit', related_id=university.id).exists():
+                    is_uni_booked = True
+
+            if request.user.email:
+                reg = Registration.objects.filter(email__iexact=request.user.email).first()
+                if reg:
+                    uni_name = university.name if isinstance(university, University) else university.company_name
+                    exh = Exhibitor.objects.filter(company_name__iexact=uni_name).first()
+                    if not exh and isinstance(university, University):
+                        exh = getattr(university, 'exhibitor', None)
+                    if exh:
+                        lead = ExhibitorLead.objects.filter(exhibitor=exh, scanned_registration=reg).first()
+                        if lead and lead.notes:
+                            if 'booked university visit' in lead.notes.lower():
+                                is_uni_booked = True
+                            for m in re.findall(r'Booked Course:\s*([^|]+)', lead.notes, flags=re.IGNORECASE):
+                                booked_courses.add(m.strip().lower())
         except Exception:
             pass
 
@@ -2395,6 +2433,8 @@ def university_detail(request, slug):
         'courses': courses,
         'scholarships': scholarships,
         'is_saved': is_saved,
+        'booked_courses': booked_courses,
+        'is_uni_booked': is_uni_booked,
         'has_scholarship_exam': has_scholarship_exam,
         'is_preview_mode': is_preview_mode,
         'expo_days': _get_expo_day_options(),
@@ -3690,32 +3730,34 @@ def public_scholarships(request):
         scholarships = scholarships.filter(deadline__gte=today)
 
     # Sort By
+    import re
+    def _sch_amount_num(sch):
+        m = re.search(r'\d+', (sch.amount or '').replace(',', ''))
+        return int(m.group()) if m else 0
+
     sort_by = request.GET.get('sort_by', '').strip()
     if sort_by == 'amount_desc':
-        cleaned = Replace(Replace(F('amount'), Value('$'), Value('')), Value(','), Value(''))
-        scholarships = scholarships.annotate(num_amount=Cast(cleaned, IntegerField())).order_by('-num_amount')
+        scholarships_list = sorted(list(scholarships), key=_sch_amount_num, reverse=True)
     elif sort_by == 'amount_asc':
-        cleaned = Replace(Replace(F('amount'), Value('$'), Value('')), Value(','), Value(''))
-        scholarships = scholarships.annotate(num_amount=Cast(cleaned, IntegerField())).order_by('num_amount')
+        scholarships_list = sorted(list(scholarships), key=_sch_amount_num)
     elif sort_by == 'name_asc':
-        scholarships = scholarships.order_by('name')
+        scholarships_list = scholarships.order_by('name')
     elif sort_by == 'name_desc':
-        scholarships = scholarships.order_by('-name')
+        scholarships_list = scholarships.order_by('-name')
     elif sort_by == 'university_asc':
-        scholarships = scholarships.order_by('university__name')
+        scholarships_list = scholarships.order_by('university__name')
     elif sort_by == 'university_desc':
-        scholarships = scholarships.order_by('-university__name')
+        scholarships_list = scholarships.order_by('-university__name')
     elif sort_by == 'deadline_asc':
-        scholarships = scholarships.order_by('deadline', 'name')
+        scholarships_list = scholarships.order_by('deadline', 'name')
     else:
-        # Default sort: highest award first
-        cleaned = Replace(Replace(F('amount'), Value('$'), Value('')), Value(','), Value(''))
-        scholarships = scholarships.annotate(num_amount=Cast(cleaned, IntegerField())).order_by('-num_amount', 'name')
+        # Default sort: highest award first (safe even with text like "Up to $2,000 / year")
+        scholarships_list = sorted(list(scholarships), key=lambda s: (-_sch_amount_num(s), s.name or ''))
 
-    total_results = scholarships.count()
+    total_results = len(scholarships_list) if isinstance(scholarships_list, list) else scholarships_list.count()
 
     # Pagination: 24 scholarships per page
-    paginator = Paginator(scholarships, 24)
+    paginator = Paginator(scholarships_list, 24)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
