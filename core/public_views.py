@@ -52,6 +52,44 @@ def _normalize_phone_digits(phone):
     return ''.join(c for c in str(phone) if c.isdigit())
 
 
+def _validate_full_name(name, label='Full Name'):
+    import re
+    val = (name or '').strip()
+    if len(val) < 2:
+        return f'{label} must be at least 2 characters.'
+    if re.search(r'\d', val):
+        return f'{label} cannot contain numbers.'
+    return None
+
+
+def _validate_email_address(email):
+    from django.core.validators import validate_email
+    from django.core.exceptions import ValidationError
+    val = (email or '').strip()
+    if not val:
+        return 'Email address is required.'
+    try:
+        validate_email(val)
+    except ValidationError:
+        return 'Please enter a valid email address.'
+    return None
+
+
+def _validate_phone_with_country(phone, required=True):
+    import re
+    val = (phone or '').strip()
+    if not val:
+        return '', ('Mobile / Phone number is required.' if required else None)
+    if not val.startswith('+'):
+        return val, 'Please include a valid country code (e.g. +973 32345678).'
+    if not re.match(r'^\+[\d\s\-()]+$', val):
+        return val, 'Mobile number can only contain + and digits.'
+    digits = _normalize_phone_digits(val)
+    if len(digits) < 8 or len(digits) > 15:
+        return val, 'Enter a valid mobile number with country code (8 to 15 total digits).'
+    return val, None
+
+
 def _is_email_registered(email, exclude_user=None):
     if not email:
         return False
@@ -2919,6 +2957,17 @@ def university_enquire_callback(request, pk):
             email = (request.POST.get('email') or '').strip()
             notes = (request.POST.get('notes') or '').strip()
 
+            name_err = _validate_full_name(full_name)
+            if name_err:
+                return JsonResponse({'status': 'error', 'message': name_err}, status=400)
+            phone, phone_err = _validate_phone_with_country(phone, required=True)
+            if phone_err:
+                return JsonResponse({'status': 'error', 'message': phone_err}, status=400)
+            if email:
+                email_err = _validate_email_address(email)
+                if email_err:
+                    return JsonResponse({'status': 'error', 'message': email_err}, status=400)
+
             parts = []
             if full_name:
                 parts.append(f"Name: {full_name}")
@@ -3144,6 +3193,15 @@ def portal_register_student(request):
             })
         if not email or not password or not full_name:
             return _stu_err('Please fill in all required fields.')
+        name_err = _validate_full_name(full_name)
+        if name_err:
+            return _stu_err(name_err)
+        email_err = _validate_email_address(email)
+        if email_err:
+            return _stu_err(email_err)
+        phone, phone_err = _validate_phone_with_country(phone, required=True)
+        if phone_err:
+            return _stu_err(phone_err)
         if _is_email_registered(email):
             return _stu_err('An account or registration with this email already exists. Please login or use a different email.')
         if phone and _is_phone_registered(phone):
@@ -3190,6 +3248,15 @@ def portal_register_parent(request):
             })
         if not email or not password or not full_name:
             return _par_err('Please fill in all required fields.')
+        name_err = _validate_full_name(full_name)
+        if name_err:
+            return _par_err(name_err)
+        email_err = _validate_email_address(email)
+        if email_err:
+            return _par_err(email_err)
+        phone, phone_err = _validate_phone_with_country(phone, required=True)
+        if phone_err:
+            return _par_err(phone_err)
         if _is_email_registered(email):
             return _par_err('An account or registration with this email already exists. Please login or use a different email.')
         if phone and _is_phone_registered(phone):
@@ -3237,6 +3304,17 @@ def portal_register_exhibitor(request):
             })
         if not company_name or not email or not password or not full_name:
             return _exh_err('Please fill in all required fields.')
+        if len(company_name) < 2:
+            return _exh_err('Institution / Company Name must be at least 2 characters.')
+        name_err = _validate_full_name(full_name)
+        if name_err:
+            return _exh_err(name_err)
+        email_err = _validate_email_address(email)
+        if email_err:
+            return _exh_err(email_err)
+        phone, phone_err = _validate_phone_with_country(phone, required=True)
+        if phone_err:
+            return _exh_err(phone_err)
         if _is_email_registered(email):
             return _exh_err('An account or registration with this email already exists. Please login or use a different email.')
         if phone and _is_phone_registered(phone):

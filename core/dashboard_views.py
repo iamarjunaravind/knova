@@ -2929,6 +2929,22 @@ def dashboard_student_profile(request):
             last_name = request.POST.get('last_name', '').strip()
             email = request.POST.get('email', '').strip()
             mobile = request.POST.get('mobile', '').strip()
+            from .public_views import _validate_full_name, _validate_email_address, _validate_phone_with_country
+            if first_name:
+                err = _validate_full_name(first_name, 'First Name')
+                if err:
+                    messages.warning(request, err)
+                    return redirect('dashboard_parent_profile')
+            if email:
+                err = _validate_email_address(email)
+                if err:
+                    messages.warning(request, err)
+                    return redirect('dashboard_parent_profile')
+            if mobile:
+                mobile, err = _validate_phone_with_country(mobile, required=True)
+                if err:
+                    messages.warning(request, err)
+                    return redirect('dashboard_parent_profile')
             if first_name:
                 request.user.first_name = first_name
             if last_name:

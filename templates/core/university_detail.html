@@ -2975,7 +2975,8 @@
 
         var formData = new FormData();
         var fullName = document.getElementById('modalStudentName') ? document.getElementById('modalStudentName').value : '';
-        var phone = document.getElementById('modalPhone') ? document.getElementById('modalPhone').value : '';
+        var phoneEl = document.getElementById('modalPhone');
+        var phone = phoneEl ? (window.getFormattedPhone ? window.getFormattedPhone(phoneEl) : phoneEl.value) : '';
         var email = document.getElementById('modalEmail') ? document.getElementById('modalEmail').value : '';
         var courseInterest = document.getElementById('modalCourseInterest') ? document.getElementById('modalCourseInterest').value : '';
         var notes = document.getElementById('modalNotes') ? document.getElementById('modalNotes').value : '';
