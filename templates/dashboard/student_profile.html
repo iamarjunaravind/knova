@@ -518,7 +518,7 @@
               <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
                 <span style="font-size: 11.5px; font-weight: 800; color: #92400e;">Missing fields to update:</span>
                 {% for field_name in profile.profile_completion_details.missing %}
-                  <span style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">{{ field_name }}</span>
+                  <button type="button" onclick="focusMissingField('{{ field_name|escapejs }}')" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; cursor: pointer;" title="Click to jump to {{ field_name }}">{{ field_name }}</button>
                 {% endfor %}
               </div>
             {% endif %}
@@ -1404,6 +1404,49 @@
 </div>
 
 <script>
+function focusMissingField(fieldName) {
+  const viewSection = document.getElementById('profileViewSection');
+  const editSection = document.getElementById('profileEditSection');
+  const btnText = document.getElementById('btnEditText');
+  if (viewSection && editSection && viewSection.style.display !== 'none') {
+    viewSection.style.display = 'none';
+    editSection.style.display = 'block';
+    if (btnText) btnText.innerText = 'View Profile';
+  }
+  const selectorMap = {
+    'Full Name': '[name="first_name"]',
+    'Gender': '[name="gender"]',
+    'Date of Birth': '[name="date_of_birth"]',
+    'Nationality': '[name="nationality"]',
+    'Country of Residence': '[name="country_of_residence"]',
+    'Mobile Number': '[name="mobile"]',
+    'Current Education Level': '[name="current_education"]',
+    'School / Institution Name': '[name="school_college"]',
+    'Curriculum': '[name="curriculum"]',
+    'Current Grade / Class': '[name="current_grade"]',
+    'Expected Graduation Year': '[name="class_year"]',
+    'Preferred Study Destination': '[name="preferred_destinations"], [name="preferred_country"]',
+    'Preferred Degree': '[name="preferred_degree"]',
+    'Interested in Scholarships': '[name="interested_in_scholarships"]',
+    'Interested in Career Counselling': '[name="interested_in_counselling"]',
+    'Attending With': '[name="attending_with"]',
+    'How Did You Hear About KNOVA': '[name="hear_about_knova"]',
+    'Explore Interests': '[name="explore_interests"]',
+    'Hobbies': '[name="hobbies"]'
+  };
+  const sel = selectorMap[fieldName];
+  if (!sel) return;
+  const el = document.querySelector('#profileEditSection ' + sel);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const box = el.closest('.form-group') || el;
+    box.style.outline = '2px solid #f59e0b';
+    box.style.borderRadius = '8px';
+    setTimeout(() => { el.focus(); }, 250);
+    setTimeout(() => { box.style.outline = ''; }, 2500);
+  }
+}
+
 function toggleEditMode() {
   const viewSection = document.getElementById('profileViewSection');
   const editSection = document.getElementById('profileEditSection');

@@ -381,10 +381,106 @@
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px;">
         {% for field_name in active_student.ai_matches_completion_details.missing %}
-          <span style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">{{ field_name }}</span>
+          <button type="button" onclick="openStudentMandatoryModal('{{ field_name|escapejs }}')" style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" title="Click to update {{ field_name }}">
+            {{ field_name }} <i data-feather="edit-2" style="width: 10px; height: 10px;"></i>
+          </button>
         {% endfor %}
       </div>
     </div>
+
+    <!-- Quick Modal to Update Linked Student Mandatory Fields -->
+    <div id="studentMandatoryModal" onclick="if(event.target===this) closeStudentMandatoryModal();" style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+      <div style="background: #ffffff; border-radius: 16px; max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 24px 48px rgba(0,0,0,0.22); border: 1px solid #e2e8f0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 800; color: #1768ff; text-transform: uppercase;">Linked Student &bull; AI Matches Fields</div>
+            <h3 style="margin: 4px 0 0 0; font-size: 17px; font-weight: 800; color: #0f172a;">Update {{ active_student.user.get_full_name|default:active_student.user.username }}</h3>
+          </div>
+          <button type="button" onclick="closeStudentMandatoryModal()" style="background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: #475569;">&times;</button>
+        </div>
+        <form method="POST" action="{% url 'dashboard_parent_profile' %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="update_linked_student_mandatory">
+          <input type="hidden" name="student_id" value="{{ active_student.id }}">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">First Name *</label>
+              <input type="text" id="stuFieldFirstName" name="student_first_name" value="{{ active_student.user.first_name }}" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+            </div>
+            <div>
+              <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Last Name</label>
+              <input type="text" id="stuFieldLastName" name="student_last_name" value="{{ active_student.user.last_name }}" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+            </div>
+          </div>
+          <div style="margin-bottom: 12px;">
+            <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Mobile Number *</label>
+            <input type="text" id="stuFieldMobile" name="student_mobile" value="{{ active_student.mobile }}" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+          </div>
+          <div style="margin-bottom: 12px;">
+            <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Current Education Level *</label>
+            <input type="text" id="stuFieldEducation" name="student_current_education" value="{{ active_student.current_education }}" placeholder="e.g. Grade 12 / High School Senior" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div>
+              <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Preferred Study Destination *</label>
+              <select id="stuFieldDestination" name="student_preferred_country" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:#fff;">
+                <option value="">Select Country</option>
+                <option value="United Kingdom" {% if active_student.preferred_country == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
+                <option value="United States" {% if active_student.preferred_country == 'United States' %}selected{% endif %}>United States</option>
+                <option value="Canada" {% if active_student.preferred_country == 'Canada' %}selected{% endif %}>Canada</option>
+                <option value="Australia" {% if active_student.preferred_country == 'Australia' %}selected{% endif %}>Australia</option>
+                <option value="Germany" {% if active_student.preferred_country == 'Germany' %}selected{% endif %}>Germany</option>
+                <option value="UAE" {% if active_student.preferred_country == 'UAE' %}selected{% endif %}>UAE</option>
+                <option value="Ireland" {% if active_student.preferred_country == 'Ireland' %}selected{% endif %}>Ireland</option>
+                <option value="Singapore" {% if active_student.preferred_country == 'Singapore' %}selected{% endif %}>Singapore</option>
+                <option value="India" {% if active_student.preferred_country == 'India' %}selected{% endif %}>India</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Preferred Degree *</label>
+              <select id="stuFieldDegree" name="student_preferred_degree" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:#fff;">
+                <option value="">Select Degree</option>
+                <option value="Undergraduate" {% if active_student.preferred_degree == 'Undergraduate' %}selected{% endif %}>Undergraduate</option>
+                <option value="Postgraduate" {% if active_student.preferred_degree == 'Postgraduate' %}selected{% endif %}>Postgraduate</option>
+                <option value="Foundation / Pathway" {% if active_student.preferred_degree == 'Foundation / Pathway' %}selected{% endif %}>Foundation / Pathway</option>
+                <option value="Diploma / Vocational" {% if active_student.preferred_degree == 'Diploma / Vocational' %}selected{% endif %}>Diploma / Vocational</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" onclick="closeStudentMandatoryModal()" style="padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#475569; font-weight:600; cursor:pointer;">Cancel</button>
+            <button type="submit" style="padding:8px 18px; border-radius:8px; border:none; background:#1768ff; color:#fff; font-weight:700; cursor:pointer;">Save Student Fields</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      function openStudentMandatoryModal(fieldName) {
+        const modal = document.getElementById('studentMandatoryModal');
+        if (!modal) return;
+        modal.style.display = 'flex';
+        const map = {
+          'Full Name': 'stuFieldFirstName',
+          'Mobile Number': 'stuFieldMobile',
+          'Current Education Level': 'stuFieldEducation',
+          'Preferred Study Destination': 'stuFieldDestination',
+          'Preferred Degree': 'stuFieldDegree'
+        };
+        const targetId = map[fieldName];
+        if (targetId) {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.style.borderColor = '#f59e0b';
+            el.style.boxShadow = '0 0 0 3px rgba(245, 158, 11, 0.25)';
+            setTimeout(() => el.focus(), 50);
+          }
+        }
+      }
+      function closeStudentMandatoryModal() {
+        const modal = document.getElementById('studentMandatoryModal');
+        if (modal) modal.style.display = 'none';
+      }
+    </script>
   {% endif %}
 
   <!-- ========================================== -->

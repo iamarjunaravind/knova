@@ -2897,6 +2897,33 @@ def dashboard_student_profile(request):
     if hasattr(request.user, 'parent_profile'):
         profile = request.user.parent_profile
         if request.method == 'POST':
+            if request.POST.get('action') == 'update_linked_student_mandatory':
+                student_id = request.POST.get('student_id') or request.session.get('active_student_id')
+                linked_stu = profile.linked_students.filter(id=student_id).first() if student_id else profile.linked_students.first()
+                if linked_stu:
+                    stu_first = request.POST.get('student_first_name', '').strip()
+                    stu_last = request.POST.get('student_last_name', '').strip()
+                    if stu_first:
+                        linked_stu.user.first_name = stu_first
+                    if stu_last:
+                        linked_stu.user.last_name = stu_last
+                    linked_stu.user.save()
+                    stu_mobile = request.POST.get('student_mobile', '').strip()
+                    if stu_mobile:
+                        linked_stu.mobile = stu_mobile
+                    stu_edu = request.POST.get('student_current_education', '').strip()
+                    if stu_edu:
+                        linked_stu.current_education = stu_edu
+                    stu_dest = request.POST.get('student_preferred_country', '').strip()
+                    if stu_dest:
+                        linked_stu.preferred_country = stu_dest
+                    stu_deg = request.POST.get('student_preferred_degree', '').strip()
+                    if stu_deg:
+                        linked_stu.preferred_degree = stu_deg
+                    linked_stu.save()
+                    messages.success(request, f"Updated {linked_stu.user.get_full_name() or linked_stu.user.username}'s required fields.")
+                return redirect('dashboard_parent_profile')
+
             first_name = request.POST.get('first_name', '').strip()
             last_name = request.POST.get('last_name', '').strip()
             email = request.POST.get('email', '').strip()
