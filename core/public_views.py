@@ -2405,10 +2405,10 @@ def _get_expo_day_options():
     from .models import EventLocation
     import datetime
     days = []
-    locations = EventLocation.objects.filter(is_active=True).order_by('start_date')
-    for loc in locations:
-        if not loc.start_date:
-            continue
+    loc = EventLocation.objects.filter(is_active=True, is_completed=False).order_by('start_date').first()
+    if not loc:
+        loc = EventLocation.objects.filter(is_active=True).order_by('start_date').first()
+    if loc and loc.start_date:
         end_d = loc.end_date or loc.start_date
         total_days = (end_d - loc.start_date).days + 1
         if total_days < 1 or total_days > 14:
