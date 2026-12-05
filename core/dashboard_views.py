@@ -285,6 +285,40 @@ def dashboard_index(request):
         request.user.groups.filter(name='Admin').exists() or
         request.user.username.lower() == 'admin'
     )
+    if not is_admin and not (
+        hasattr(request.user, 'university_staff') or
+        hasattr(request.user, 'exhibitor_profile') or
+        hasattr(request.user, 'exhibitor_staff_profile') or
+        get_exhibitor_profile(request.user) or
+        hasattr(request.user, 'parent_profile') or
+        hasattr(request.user, 'sponsor_profile') or
+        hasattr(request.user, 'seminar_staff') or
+        hasattr(request.user, 'education_expert') or
+        hasattr(request.user, 'student_profile')
+    ):
+        from .models import StudentProfile, ParentProfile
+        from django.contrib.auth.models import User as AuthUser
+        reg = Registration.objects.filter(email__iexact=request.user.email).first() if request.user.email else None
+        reg_role = (reg.role or '').strip().lower() if reg else ''
+        if reg_role in ('exhibitor', 'university'):
+            org_name = (reg.full_name or request.user.get_full_name() or request.user.username).strip()
+            exh = Exhibitor.objects.filter(company_name__iexact=org_name, user__isnull=True).first()
+            if exh:
+                exh.user = request.user
+                exh.save(update_fields=['user'])
+            else:
+                Exhibitor.objects.create(
+                    user=request.user,
+                    company_name=org_name,
+                    event_location=(reg.event_location if reg and reg.event_location else EventLocation.objects.first()),
+                    is_verified=True
+                )
+        elif reg_role == 'parent':
+            ParentProfile.objects.get_or_create(user=request.user, defaults={'mobile': reg.phone or ''})
+        else:
+            StudentProfile.objects.get_or_create(user=request.user, defaults={'mobile': reg.phone if reg else ''})
+        request.user = AuthUser.objects.get(pk=request.user.pk)
+
     if is_admin:
         from django.db.models.functions import TruncDate
         from datetime import timedelta
