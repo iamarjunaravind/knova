@@ -1405,7 +1405,6 @@
       <div class="hub-action-box">
         <a href="{{ site_config.about_hero_btn2_url|default:'/register/' }}" class="hub-action-btn">
           <span>{{ site_config.about_hero_btn2_text|default:"Register for Expo" }}</span>
-          <i class="ti ti-arrow-right"></i>
 </a>
       </div>
     </div>
@@ -1419,7 +1418,7 @@
 
     {% if site_config.show_about_overview %}
     <!-- 1. EXECUTIVE OVERVIEW & MEDIA SPOTLIGHT -->
-    <section class="dash-panel-card" id="overview">
+    <section class="dash-panel-card about-tab-panel" id="overview">
       <div class="overview-grid">
         <div class="overview-left-content">
           <div>
@@ -1429,8 +1428,7 @@
               {% if site_config.about_overview_desc %}
                 {{ site_config.about_overview_desc|linebreaks }}
               {% else %}
-                <p>KNOVA is an integrated education platform designed to connect the diverse education ecosystem through physical experiences and digital engagement. Bringing together academic institutions, universities, education professionals, students and families, KNOVA facilitates meaningful connections across local, regional and international markets.</p>
-                <p>Through exhibitions, institutional collaborations, digital platforms and ongoing engagement, KNOVA extends the reach of education beyond traditional boundaries creating an interconnected space for knowledge exchange, opportunity discovery and informed academic decision making.</p>
+                <p>KNOVA connects universities, educators, students, and families through live exhibitions and digital engagement across regional and global markets.</p>
               {% endif %}
             </div>
           </div>
@@ -1486,7 +1484,7 @@
 
     {% if site_config.show_about_metrics %}
     <!-- 2. KEY METRICS STRIP -->
-    <section class="dash-panel-card" id="metrics">
+    <section class="dash-panel-card about-tab-panel" id="metrics" style="display: none;">
       <h2 class="panel-title">{{ site_config.about_metrics_heading|default:"The KNOVA Reach" }}</h2>
       <p style="font-size: 14px; color: #64748b; margin-top: -4px; margin-bottom: 24px; line-height: 1.6;">{{ site_config.about_metrics_desc|default:"A snapshot of the reach, participation and opportunities that make KNOVA a platform for the future." }}</p>
       <div class="metrics-grid-four">
@@ -1522,7 +1520,7 @@
 
     {% if site_config.show_about_mission %}
     <!-- 3. MISSION & PRINCIPLES -->
-    <section class="dash-panel-card" id="mission">
+    <section class="dash-panel-card about-tab-panel" id="mission" style="display: none;">
       <h2 class="panel-title">{{ site_config.about_mission_heading|default:"Our Mission & Principles" }}</h2>
       <div class="mission-story-grid">
         <div class="story-narrative-box">
@@ -1534,10 +1532,8 @@
               {% if site_config.about_mission_desc %}
                 {{ site_config.about_mission_desc|linebreaks }}
               {% else %}
-                <p>KNOVA was born from a simple yet powerful belief, education thrives when right people, institutions and opportunities come together.</p>
-                <p>What began as an idea has evolved into a growing education platform designed to bring together universities, academic institutions, educators, students and families across local, regional and international landscapes.</p>
-                <p>Going beyond traditional exhibitions, KNOVA creates meaningful connections through physical experiences, digital platforms and ongoing institutional engagement. We aim to make education more accessible, knowledge more discoverable and opportunities more connected.</p>
-                <p>Because the future of education isn't shaped by institutions alone, but by the connections we build between them.</p>
+                <p>Education thrives when the right students, families, and institutions meet in one place.</p>
+                <p>KNOVA pairs live exhibitions with ongoing digital tools to make programmes, scholarships, and academic pathways easy to discover.</p>
               {% endif %}
             </div>
             {% if site_config.about_vision_title %}
@@ -1613,28 +1609,28 @@
 
     {% if site_config.show_about_values %}
     <!-- 4. OPPORTUNITIES BEYOND THE EXPO -->
-    <section class="dash-panel-card" id="values">
+    <section class="dash-panel-card about-tab-panel" id="values" style="display: none;">
       <h2 class="panel-title">{{ site_config.about_values_heading|default:"Opportunities That Go Beyond the Expo" }}</h2>
       {% if site_config.about_values_desc %}<p style="font-size: 14px; color: #64748b; margin-top: -8px; margin-bottom: 20px;">{{ site_config.about_values_desc }}</p>{% endif %}
       <div class="values-grid-compact">
         <div class="val-card-dash">
-          <h4>{{ site_config.about_val1_title|default:"Connect with Tomorrow's Decision Makers:" }}</h4>
-          <p>{{ site_config.about_val1_desc|default:"Engage directly with students exploring higher education and parents who play an important role in academic decisions." }}</p>
+          <h4>{{ site_config.about_val1_title|default:"Connect with Decision Makers" }}</h4>
+          <p>{{ site_config.about_val1_desc|default:"Meet students and parents actively planning their higher education journey." }}</p>
         </div>
 
         <div class="val-card-dash">
-          <h4>{{ site_config.about_val2_title|default:"Turn Conversations into Opportunities:" }}</h4>
-          <p>{{ site_config.about_val2_desc|default:"Discuss programmes, admissions, scholarships where available, and academic pathways face-to-face, creating opportunities for meaningful follow-up with interested students." }}</p>
+          <h4>{{ site_config.about_val2_title|default:"Turn Conversations into Admissions" }}</h4>
+          <p>{{ site_config.about_val2_desc|default:"Discuss programmes, scholarships, and pathways face-to-face with interested applicants." }}</p>
         </div>
 
         <div class="val-card-dash">
-          <h4>{{ site_config.about_val3_title|default:"Extend Your Reach Beyond the Expo:" }}</h4>
-          <p>{{ site_config.about_val3_desc|default:"Introduce your institution through KNOVA's physical exhibition and digital platform, creating opportunities for visibility and engagement beyond the event dates." }}</p>
+          <h4>{{ site_config.about_val3_title|default:"Extend Reach Beyond Event Dates" }}</h4>
+          <p>{{ site_config.about_val3_desc|default:"Stay visible through KNOVA's digital platform before, during, and after the expo." }}</p>
         </div>
 
         <div class="val-card-dash">
-          <h4>{{ site_config.about_val4_title|default:"Explore Strategic Partnerships:" }}</h4>
-          <p>{{ site_config.about_val4_desc|default:"Explore potential connections with schools, institutions, and relevant public and private sector stakeholders." }}</p>
+          <h4>{{ site_config.about_val4_title|default:"Explore Strategic Partnerships" }}</h4>
+          <p>{{ site_config.about_val4_desc|default:"Build collaborations with schools, universities, and education stakeholders." }}</p>
         </div>
       </div>
     </section>
@@ -1642,8 +1638,8 @@
 
     {% if site_config.show_about_journey %}
     <!-- 5. POWERED BY LUMENTRA VENTURES -->
-    <div id="journey"></div>
-    <section class="dash-panel-card" id="organiser">
+    <section class="dash-panel-card about-tab-panel" id="organiser" style="display: none;">
+      <span id="journey" style="display:block; position:relative; top:-20px;"></span>
       <div class="organiser-header-row">
         <div>
           <h2 class="panel-title" style="margin-bottom: 4px;">Powered by Lumentra Ventures</h2>
@@ -1664,13 +1660,10 @@
       <div class="organiser-content-grid">
         <div class="organiser-narrative-col">
           <p class="organiser-lead-p">
-            KNOVA is conceived, developed and organised by <strong>Lumentra Ventures</strong>, a Bahrain based events and education platform company focused on creating meaningful connections across the education ecosystem.
+            KNOVA is conceived, developed, and organised by <strong>Lumentra Ventures</strong>, a Bahrain-based events and education platform company connecting institutions, students, and families.
           </p>
           <p class="organiser-p">
-            Driven by a vision to bring institutions, students, educators and opportunities closer together, Lumentra Ventures develops platforms that combine impactful physical experiences with digital engagement and institutional collaboration.
-          </p>
-          <p class="organiser-p">
-            From concept development and strategic partnerships to event management, technology and audience engagement, Lumentra Ventures brings together the capabilities and networks required to deliver KNOVA.
+            From strategic partnerships to event technology and audience engagement, Lumentra Ventures delivers both the live expo and digital platform experience.
           </p>
         </div>
 
@@ -1758,20 +1751,37 @@
     }
   });
 
-  // Smooth scroll for hub tabs
+  // Interactive tab switching for About sections
+  function activateAboutTab(targetId) {
+    if (!targetId || !targetId.startsWith('#')) return;
+    var resolvedId = targetId === '#journey' ? '#organiser' : targetId;
+    var targetEl = document.querySelector(resolvedId);
+    if (!targetEl) return;
+    document.querySelectorAll('.about-tab-panel').forEach(function(panel) {
+      panel.style.display = 'none';
+    });
+    targetEl.style.display = '';
+    document.querySelectorAll('.hub-tab').forEach(function(t) {
+      var href = t.getAttribute('href');
+      t.classList.toggle('active', href === targetId || (targetId === '#organiser' && href === '#journey'));
+    });
+  }
+
   document.querySelectorAll('.hub-tab').forEach(function(tab) {
     tab.addEventListener('click', function(e) {
       var targetId = this.getAttribute('href');
       if (targetId && targetId.startsWith('#')) {
-        var targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          document.querySelectorAll('.hub-tab').forEach(function(t) { t.classList.remove('active'); });
-          this.classList.add('active');
+        e.preventDefault();
+        activateAboutTab(targetId);
+        if (history.replaceState) {
+          history.replaceState(null, '', targetId);
         }
       }
     });
   });
+
+  if (window.location.hash) {
+    activateAboutTab(window.location.hash);
+  }
 </script>
 {% endblock %}
