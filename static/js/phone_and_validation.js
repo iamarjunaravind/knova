@@ -240,7 +240,11 @@
   };
 
   function initAll() {
-    document.querySelectorAll('input[type="tel"], input[name="phone"], input[name="mobile"], input[name="student_mobile"]').forEach(enhancePhoneInput);
+    if (window.location.pathname.indexOf('/dashboard/cms') === 0) {
+      document.querySelectorAll('form').forEach(enhanceGeneralFieldValidation);
+      return;
+    }
+    document.querySelectorAll('input[type="tel"], input[name="phone"], input[name="mobile"], input[name="student_mobile"], input[name="whatsapp_number"], input[name="pp_mobile"]').forEach(enhancePhoneInput);
     document.querySelectorAll('form').forEach(enhanceGeneralFieldValidation);
   }
 

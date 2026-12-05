@@ -2991,9 +2991,14 @@ def dashboard_student_profile(request):
     if not profile:
         return redirect('dashboard_index')
     if request.method == 'POST':
+        from .public_views import _validate_full_name, _validate_email_address, _validate_phone_with_country
         # 1. Full Name update on User model (Mandatory)
         full_name = request.POST.get('full_name', '').strip()
         if full_name:
+            err = _validate_full_name(full_name, 'Full Name')
+            if err:
+                messages.warning(request, err)
+                return redirect('dashboard_student_profile')
             parts = full_name.split(' ', 1)
             request.user.first_name = parts[0]
             request.user.last_name = parts[1] if len(parts) > 1 else ''
@@ -3001,6 +3006,10 @@ def dashboard_student_profile(request):
         # Optional Email update on User model
         user_email = request.POST.get('email', '').strip()
         if user_email and user_email != request.user.email:
+            err = _validate_email_address(user_email)
+            if err:
+                messages.warning(request, err)
+                return redirect('dashboard_student_profile')
             # Check unique email
             if not User.objects.filter(email__iexact=user_email).exclude(pk=request.user.pk).exists():
                 request.user.email = user_email
@@ -3008,8 +3017,21 @@ def dashboard_student_profile(request):
         request.user.save()
 
         # 2. Personal & Contact Details
-        profile.mobile = request.POST.get('mobile', profile.mobile).strip()
-        profile.whatsapp_number = request.POST.get('whatsapp_number', profile.whatsapp_number or '').strip()
+        new_mobile = request.POST.get('mobile', profile.mobile).strip()
+        if new_mobile:
+            new_mobile, err = _validate_phone_with_country(new_mobile, required=True)
+            if err:
+                messages.warning(request, err)
+                return redirect('dashboard_student_profile')
+        profile.mobile = new_mobile
+
+        new_whatsapp = request.POST.get('whatsapp_number', profile.whatsapp_number or '').strip()
+        if new_whatsapp:
+            new_whatsapp, err = _validate_phone_with_country(new_whatsapp, required=False)
+            if err:
+                messages.warning(request, 'WhatsApp Number: ' + err)
+                return redirect('dashboard_student_profile')
+        profile.whatsapp_number = new_whatsapp
         profile.gender = request.POST.get('gender', profile.gender or '').strip()
         
         dob_str = request.POST.get('date_of_birth', '').strip()
