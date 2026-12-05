@@ -288,12 +288,12 @@
 
 <div class="matches-grid">
     {% for match in matches %}
-    <div class="match-card">
+    <div class="match-card" style="cursor: pointer;" onclick="window.location.href='{% url 'university_detail' match.course.university.slug %}#courses'">
         <div>
             <span class="match-badge">{{ match.score }}% Match</span>
         </div>
         
-        <h3 class="match-course-name">{{ match.course.name }}</h3>
+        <h3 class="match-course-name"><a href="{% url 'university_detail' match.course.university.slug %}#courses" style="color: inherit; text-decoration: none;">{{ match.course.name }}</a></h3>
         <p class="match-uni-name">{{ match.course.university.name }}</p>
         
         <div class="match-reasons">
@@ -308,13 +308,13 @@
         </div>
 
         <div class="match-footer" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9;">
-            <span class="match-fees" style="font-size:15px; font-weight:850; color:#0a1936;">{{ match.course.fees }}</span>
+            <span style="font-size:12.5px; font-weight:700; color:#475569;">{{ match.course.degree_type }}{% if match.course.duration %} &bull; {{ match.course.duration }}{% endif %}</span>
             <button type="button" 
                     class="btn-book-course {% if match.is_booked %}is-booked{% endif %}"
                     style="display:inline-flex; align-items:center; gap:6px; background:{% if match.is_booked %}#ecfdf5{% else %}#1768ff{% endif %}; color:{% if match.is_booked %}#059669{% else %}#ffffff{% endif %}; border:1px solid {% if match.is_booked %}#a7f3d0{% else %}#1768ff{% endif %}; padding:7px 18px; border-radius:8px; font-weight:750; font-size:13px; cursor:pointer; transition:all 0.15s ease; box-shadow:{% if match.is_booked %}none{% else %}0 2px 8px rgba(23,104,255,0.22){% endif %};"
-                    onclick="bookMatchCourse(this, '{{ match.course.university.id }}', '{{ match.course.name|escapejs }}')">
+                    onclick="event.stopPropagation(); bookMatchCourse(this, '{{ match.course.university.id }}', '{{ match.course.name|escapejs }}')">
                 {% if match.is_booked %}<i class="ti ti-check"></i> Booked{% else %}<i class="ti ti-calendar-event"></i> Book Course{% endif %}
-</button>
+            </button>
         </div>
     </div>
     {% empty %}
