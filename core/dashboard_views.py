@@ -2917,6 +2917,7 @@ def dashboard_student_profile(request):
                     stu_dest = request.POST.get('student_preferred_country', '').strip()
                     if stu_dest:
                         linked_stu.preferred_country = stu_dest
+                        linked_stu.preferred_destinations = stu_dest
                     stu_deg = request.POST.get('student_preferred_degree', '').strip()
                     if stu_deg:
                         linked_stu.preferred_degree = stu_deg
@@ -2960,10 +2961,12 @@ def dashboard_student_profile(request):
         qr_code_b64 = base64.b64encode(buf.getvalue()).decode('utf-8')
         linked_students = profile.linked_students.select_related('user').all()
 
+        from .models import Country
         return render(request, 'dashboard/parent_profile.html', {
             'profile': profile,
             'qr_code_b64': qr_code_b64,
             'linked_students': linked_students,
+            'all_countries': Country.objects.filter(is_active=True).order_by('name'),
             'edit_mode': request.GET.get('edit') == '1'
         })
     profile = None
@@ -3063,8 +3066,10 @@ def dashboard_student_profile(request):
 
         return redirect('dashboard_student_profile')
 
+    from .models import Country
     return render(request, 'dashboard/student_profile.html', {
         'profile': profile,
+        'all_countries': Country.objects.filter(is_active=True).order_by('name'),
         'edit_mode': request.GET.get('edit') == '1'
     })
 

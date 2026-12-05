@@ -425,15 +425,9 @@
               <label style="display:block; font-size:11.5px; font-weight:700; color:#475569; margin-bottom:4px;">Preferred Study Destination *</label>
               <select id="stuFieldDestination" name="student_preferred_country" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:#fff;">
                 <option value="">Select Country</option>
-                <option value="United Kingdom" {% if active_student.preferred_country == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
-                <option value="United States" {% if active_student.preferred_country == 'United States' %}selected{% endif %}>United States</option>
-                <option value="Canada" {% if active_student.preferred_country == 'Canada' %}selected{% endif %}>Canada</option>
-                <option value="Australia" {% if active_student.preferred_country == 'Australia' %}selected{% endif %}>Australia</option>
-                <option value="Germany" {% if active_student.preferred_country == 'Germany' %}selected{% endif %}>Germany</option>
-                <option value="UAE" {% if active_student.preferred_country == 'UAE' %}selected{% endif %}>UAE</option>
-                <option value="Ireland" {% if active_student.preferred_country == 'Ireland' %}selected{% endif %}>Ireland</option>
-                <option value="Singapore" {% if active_student.preferred_country == 'Singapore' %}selected{% endif %}>Singapore</option>
-                <option value="India" {% if active_student.preferred_country == 'India' %}selected{% endif %}>India</option>
+                {% for country in all_countries %}
+                <option value="{{ country.name }}" {% if active_student.preferred_destinations == country.name or active_student.preferred_country == country.name %}selected{% endif %}>{{ country.name }}</option>
+                {% endfor %}
               </select>
             </div>
             <div>
@@ -799,15 +793,9 @@
             <label>Preferred Study Destination</label>
             <select name="preferred_destination">
               <option value="Not decided" {% if profile.preferred_destination == 'Not decided' or not profile.preferred_destination %}selected{% endif %}>Not decided</option>
-              <option value="United Kingdom" {% if profile.preferred_destination == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
-              <option value="United States" {% if profile.preferred_destination == 'United States' %}selected{% endif %}>United States</option>
-              <option value="Canada" {% if profile.preferred_destination == 'Canada' %}selected{% endif %}>Canada</option>
-              <option value="Australia" {% if profile.preferred_destination == 'Australia' %}selected{% endif %}>Australia</option>
-              <option value="Germany" {% if profile.preferred_destination == 'Germany' %}selected{% endif %}>Germany</option>
-              <option value="Ireland" {% if profile.preferred_destination == 'Ireland' %}selected{% endif %}>Ireland</option>
-              <option value="UAE" {% if profile.preferred_destination == 'UAE' %}selected{% endif %}>UAE</option>
-              <option value="Singapore" {% if profile.preferred_destination == 'Singapore' %}selected{% endif %}>Singapore</option>
-              <option value="Malaysia" {% if profile.preferred_destination == 'Malaysia' %}selected{% endif %}>Malaysia</option>
+              {% for country in all_countries %}
+              <option value="{{ country.name }}" {% if profile.preferred_destination == country.name %}selected{% endif %}>{{ country.name }}</option>
+              {% endfor %}
               <option value="Other" {% if profile.preferred_destination == 'Other' %}selected{% endif %}>Other</option>
             </select>
           </div>

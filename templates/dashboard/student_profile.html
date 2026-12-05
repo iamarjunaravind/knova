@@ -1144,20 +1144,10 @@
               <label>Preferred Study Destination <span class="required-star">*</span> (Country)</label>
               <select name="preferred_destinations" required>
                 <option value="">Select Destination</option>
-                <option value="United Arab Emirates" {% if profile.preferred_destinations == 'United Arab Emirates' or profile.preferred_country == 'United Arab Emirates' or profile.preferred_country == 'UAE' %}selected{% endif %}>United Arab Emirates (UAE)</option>
-                <option value="United Kingdom" {% if profile.preferred_destinations == 'United Kingdom' or profile.preferred_country == 'United Kingdom' or profile.preferred_country == 'UK' %}selected{% endif %}>United Kingdom (UK)</option>
-                <option value="United States" {% if profile.preferred_destinations == 'United States' or profile.preferred_country == 'United States' or profile.preferred_country == 'USA' %}selected{% endif %}>United States (USA)</option>
-                <option value="Canada" {% if profile.preferred_destinations == 'Canada' or profile.preferred_country == 'Canada' %}selected{% endif %}>Canada</option>
-                <option value="Australia" {% if profile.preferred_destinations == 'Australia' or profile.preferred_country == 'Australia' %}selected{% endif %}>Australia</option>
-                <option value="Germany" {% if profile.preferred_destinations == 'Germany' or profile.preferred_country == 'Germany' %}selected{% endif %}>Germany / Europe</option>
-                <option value="Ireland" {% if profile.preferred_destinations == 'Ireland' or profile.preferred_country == 'Ireland' %}selected{% endif %}>Ireland</option>
-                <option value="Singapore" {% if profile.preferred_destinations == 'Singapore' or profile.preferred_country == 'Singapore' %}selected{% endif %}>Singapore</option>
-                <option value="Malaysia" {% if profile.preferred_destinations == 'Malaysia' or profile.preferred_country == 'Malaysia' %}selected{% endif %}>Malaysia</option>
-                <option value="India" {% if profile.preferred_destinations == 'India' or profile.preferred_country == 'India' %}selected{% endif %}>India</option>
+                {% for country in all_countries %}
+                <option value="{{ country.name }}" {% if profile.preferred_destinations == country.name or profile.preferred_country == country.name %}selected{% endif %}>{{ country.name }}</option>
+                {% endfor %}
                 <option value="Other" {% if profile.preferred_destinations == 'Other' or profile.preferred_country == 'Other' %}selected{% endif %}>Other Destinations</option>
-                {% if profile.preferred_destinations and profile.preferred_destinations != 'United Arab Emirates' and profile.preferred_destinations != 'United Kingdom' and profile.preferred_destinations != 'United States' and profile.preferred_destinations != 'Canada' and profile.preferred_destinations != 'Australia' and profile.preferred_destinations != 'Germany' and profile.preferred_destinations != 'Ireland' and profile.preferred_destinations != 'Singapore' and profile.preferred_destinations != 'Malaysia' and profile.preferred_destinations != 'India' and profile.preferred_destinations != 'Other' %}
-                  <option value="{{ profile.preferred_destinations }}" selected>{{ profile.preferred_destinations }}</option>
-                {% endif %}
               </select>
             </div>
 
