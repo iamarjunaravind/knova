@@ -1450,6 +1450,30 @@ class StudentProfile(models.Model):
     def is_profile_complete(self):
         return self.profile_completion_details['is_complete']
 
+    @property
+    def ai_matches_completion_details(self):
+        """
+        Checks only the mandatory required fields needed to unlock AI Matches.
+        """
+        has_name = bool(self.user and (self.user.get_full_name().strip() or self.user.first_name.strip()))
+        checks = [
+            ('Full Name', has_name),
+            ('Mobile Number', bool(self.mobile and self.mobile.strip())),
+            ('Current Education Level', bool(self.current_education and self.current_education.strip())),
+            ('Preferred Study Destination', bool(self.preferred_destinations or self.preferred_country)),
+            ('Preferred Degree', bool(self.preferred_degree and self.preferred_degree.strip())),
+        ]
+        total = len(checks)
+        completed = sum(1 for _, ok in checks if ok)
+        missing = [name for name, ok in checks if not ok]
+        return {
+            'total': total,
+            'completed': completed,
+            'percentage': int((completed / total) * 100) if total else 0,
+            'is_ready': (completed == total),
+            'missing': missing,
+        }
+
     def save(self, *args, **kwargs):
         if not self.qr_identifier:
             from .models import Registration

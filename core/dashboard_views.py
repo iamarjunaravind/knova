@@ -957,9 +957,11 @@ def dashboard_matches(request):
     from .matchmaking import calculate_matches
     if profile:
 
-        # Check if profile is complete
-        if not profile.is_profile_complete:
-            messages.warning(request, "Please complete your personal and education details to unlock AI Matches.")
+        # Check only mandatory required fields for AI Matches
+        matches_status = profile.ai_matches_completion_details
+        if not matches_status['is_ready']:
+            missing_list = ", ".join(matches_status['missing'])
+            messages.warning(request, f"Please complete the mandatory fields to unlock AI Matches: {missing_list}")
 
             return redirect('dashboard_student_profile')
 
