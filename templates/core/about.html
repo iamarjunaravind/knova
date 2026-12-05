@@ -1484,7 +1484,7 @@
 
     {% if site_config.show_about_metrics %}
     <!-- 2. KEY METRICS STRIP -->
-    <section class="dash-panel-card about-tab-panel" id="metrics" style="display: none;">
+    <section class="dash-panel-card about-tab-panel" id="metrics">
       <h2 class="panel-title">{{ site_config.about_metrics_heading|default:"The KNOVA Reach" }}</h2>
       <p style="font-size: 14px; color: #64748b; margin-top: -4px; margin-bottom: 24px; line-height: 1.6;">{{ site_config.about_metrics_desc|default:"A snapshot of the reach, participation and opportunities that make KNOVA a platform for the future." }}</p>
       <div class="metrics-grid-four">
@@ -1520,7 +1520,7 @@
 
     {% if site_config.show_about_mission %}
     <!-- 3. MISSION & PRINCIPLES -->
-    <section class="dash-panel-card about-tab-panel" id="mission" style="display: none;">
+    <section class="dash-panel-card about-tab-panel" id="mission">
       <h2 class="panel-title">{{ site_config.about_mission_heading|default:"Our Mission & Principles" }}</h2>
       <div class="mission-story-grid">
         <div class="story-narrative-box">
@@ -1609,7 +1609,7 @@
 
     {% if site_config.show_about_values %}
     <!-- 4. OPPORTUNITIES BEYOND THE EXPO -->
-    <section class="dash-panel-card about-tab-panel" id="values" style="display: none;">
+    <section class="dash-panel-card about-tab-panel" id="values">
       <h2 class="panel-title">{{ site_config.about_values_heading|default:"Opportunities That Go Beyond the Expo" }}</h2>
       {% if site_config.about_values_desc %}<p style="font-size: 14px; color: #64748b; margin-top: -8px; margin-bottom: 20px;">{{ site_config.about_values_desc }}</p>{% endif %}
       <div class="values-grid-compact">
@@ -1638,7 +1638,7 @@
 
     {% if site_config.show_about_journey %}
     <!-- 5. POWERED BY LUMENTRA VENTURES -->
-    <section class="dash-panel-card about-tab-panel" id="organiser" style="display: none;">
+    <section class="dash-panel-card about-tab-panel" id="organiser">
       <span id="journey" style="display:block; position:relative; top:-20px;"></span>
       <div class="organiser-header-row">
         <div>
@@ -1751,37 +1751,21 @@
     }
   });
 
-  // Interactive tab switching for About sections
-  function activateAboutTab(targetId) {
-    if (!targetId || !targetId.startsWith('#')) return;
-    var resolvedId = targetId === '#journey' ? '#organiser' : targetId;
-    var targetEl = document.querySelector(resolvedId);
-    if (!targetEl) return;
-    document.querySelectorAll('.about-tab-panel').forEach(function(panel) {
-      panel.style.display = 'none';
-    });
-    targetEl.style.display = '';
-    document.querySelectorAll('.hub-tab').forEach(function(t) {
-      var href = t.getAttribute('href');
-      t.classList.toggle('active', href === targetId || (targetId === '#organiser' && href === '#journey'));
-    });
-  }
-
+  // Smooth scroll for hub tabs (all sections visible)
   document.querySelectorAll('.hub-tab').forEach(function(tab) {
     tab.addEventListener('click', function(e) {
       var targetId = this.getAttribute('href');
       if (targetId && targetId.startsWith('#')) {
-        e.preventDefault();
-        activateAboutTab(targetId);
-        if (history.replaceState) {
-          history.replaceState(null, '', targetId);
+        var resolvedId = targetId === '#journey' ? '#organiser' : targetId;
+        var targetEl = document.querySelector(resolvedId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelectorAll('.hub-tab').forEach(function(t) { t.classList.remove('active'); });
+          this.classList.add('active');
         }
       }
     });
   });
-
-  if (window.location.hash) {
-    activateAboutTab(window.location.hash);
-  }
 </script>
 {% endblock %}
