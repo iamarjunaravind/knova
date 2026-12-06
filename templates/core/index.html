@@ -5149,9 +5149,9 @@
 
 .eventor-faq-grid {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: clamp(20px, 3vw, 36px);
-  align-items: flex-start;
+  grid-template-columns: 0.78fr 1.45fr;
+  gap: 36px;
+  align-items: start;
 }
 
 .eventor-faq-intro {
@@ -5159,186 +5159,210 @@
   z-index: 2;
 }
 
+.eventor-faq-right {
+  border-left: 1px solid #cbd5e1;
+  padding-left: 36px;
+}
+
+@media (max-width: 900px) {
+  .eventor-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .eventor-faq-right {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
 .faq-eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(23, 104, 255, 0.08);
-  border: 1px solid rgba(23, 104, 255, 0.22);
+  background: #eff6ff;
+  border: none;
   color: #1768ff;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  padding: 2px 9px;
+  padding: 5px 14px;
   border-radius: 9999px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .eventor-faq-main-title {
   font-family: 'Poppins', var(--eventor-heading-font), sans-serif;
-  font-size: clamp(20px, 2.1vw, 26px);
-  font-weight: 800;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 850;
   color: #0a1936;
-  line-height: 1.18;
-  letter-spacing: -0.4px;
-  margin: 0 0 8px 0;
-}
-
-.gradient-faq-text {
-  background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin: 0 0 10px 0;
 }
 
 .eventor-faq-main-desc {
-  font-size: 12.5px;
-  color: #64748b;
+  font-size: 13.5px;
+  color: #475569;
   line-height: 1.5;
-  margin: 0 0 14px 0;
-  max-width: 380px;
+  margin: 0 0 18px 0;
+  max-width: 360px;
   font-weight: 400;
+}
+
+.faq-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-search-box:focus-within {
+  border-color: #1768ff;
+  box-shadow: 0 0 0 3px rgba(23, 104, 255, 0.1);
+}
+
+.faq-search-box i {
+  color: #475569;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.faq-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: #0f172a;
+  background: transparent;
+  font-family: inherit;
+}
+
+.faq-search-box input::placeholder {
+  color: #64748b;
 }
 
 /* FAQ Support Advisory Card */
 .faq-support-card {
-  background: #ffffff;
-  border: 1.2px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 12px 14px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
-  margin-top: 4px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 18px 18px;
+  box-shadow: none;
+  margin-top: 0;
+  transition: border-color 0.2s ease;
 }
 
 .faq-support-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(23, 104, 255, 0.08);
-  border-color: #cbd5e1;
+  border-color: #bfdbfe;
 }
 
 .faq-support-header {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .faq-support-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  width: 32px;
+  height: 32px;
   color: #1768ff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 28px;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .btn-faq-primary {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%);
+  justify-content: center;
+  gap: 6px;
+  background: #0b4fc7;
   color: #ffffff !important;
-  font-size: 11px;
-  font-weight: 750;
-  padding: 5px 12px;
-  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 3px 10px rgba(23, 104, 255, 0.24);
+  box-shadow: 0 4px 12px rgba(11, 79, 199, 0.22);
   transition: all 0.2s ease;
 }
 
 .btn-faq-primary:hover {
+  background: #1768ff;
   transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(23, 104, 255, 0.32);
-}
-
-.btn-faq-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #f1f5f9;
-  color: #1e293b !important;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 7px;
-  text-decoration: none;
-  border: 1px solid #e2e8f0;
-  transition: all 0.2s ease;
-}
-
-.btn-faq-secondary:hover {
-  background: #e2e8f0;
+  box-shadow: 0 6px 16px rgba(23, 104, 255, 0.3);
 }
 
 /* Category Filter Bar */
 .faq-filter-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .faq-filter-btn {
   background: #ffffff;
-  border: 1.2px solid #e2e8f0;
-  color: #64748b;
-  font-size: 11px;
+  border: 1.2px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 6px 14px;
   border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .faq-filter-btn:hover {
-  border-color: #cbd5e1;
-  color: #0f172a;
+  border-color: #94a3b8;
+  color: #0a1936;
   background: #f8fafc;
 }
 
 .faq-filter-btn.active {
-  background: #0a1936;
-  border-color: #0a1936;
+  background: #0b4fc7;
+  border-color: #0b4fc7;
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(10, 25, 54, 0.16);
+  box-shadow: 0 2px 8px rgba(11, 79, 199, 0.2);
 }
 
 /* Elevated Accordion Cards */
 .eventor-faq-accordion-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .eventor-faq-item {
   background: #ffffff;
-  border: 1.2px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 9px 14px;
+  border: 1.2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 13px 16px;
   transition: all 0.22s cubic-bezier(0.165, 0.84, 0.44, 1);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
+  box-shadow: none;
 }
 
 .eventor-faq-item:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-  transform: translateY(-1px);
+  border-color: #94a3b8;
 }
 
 .eventor-faq-item.active {
-  border-color: #e2e8f0;
-  border-left: 1.2px solid #e2e8f0;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  border-color: #bfdbfe;
+  background: #eff6ff;
 }
 
 .eventor-faq-q-row {
@@ -5352,7 +5376,7 @@
 
 .eventor-faq-question {
   font-family: 'Poppins', var(--eventor-heading-font), sans-serif;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 750;
   color: #0a1936;
   line-height: 1.35;
@@ -5363,29 +5387,25 @@
 
 .eventor-faq-item:hover .eventor-faq-question,
 .eventor-faq-item.active .eventor-faq-question {
-  color: #1768ff;
+  color: #0b4fc7;
 }
 
 .eventor-faq-icon {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  background: #f1f5f9;
-  color: #475569;
+  color: #0a1936;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   flex-shrink: 0;
-  transition: transform 0.28s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.2s ease, color 0.2s ease;
+  transition: transform 0.25s ease, color 0.2s ease;
 }
 
 .eventor-faq-item.active .eventor-faq-icon {
-  transform: rotate(45deg);
-  background: #1768ff;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(23, 104, 255, 0.3);
+  transform: rotate(180deg);
+  color: #0b4fc7;
 }
 
 .eventor-faq-answer {
@@ -5399,10 +5419,10 @@
 .eventor-faq-item.active .eventor-faq-answer {
   max-height: 260px;
   opacity: 1;
-  margin-top: 7px;
+  margin-top: 8px;
   margin-bottom: 2px;
-  padding-top: 7px;
-  border-top: 1px solid #f1f5f9;
+  padding-top: 0;
+  border-top: none;
 }
 
 .eventor-faq-answer p {
@@ -10477,28 +10497,29 @@
 
 {% if site_config.show_faq_section %}
 
-<section class="section-faq" id="faq" style="scroll-margin-top: 90px; padding: clamp(38px, 4vw, 50px) 0; background: radial-gradient(circle at 10% 20%, rgba(23,104,255,0.03) 0%, transparent 60%), radial-gradient(circle at 90% 80%, rgba(56,189,248,0.04) 0%, transparent 60%), #f8fafc; border-top: 1px solid #e2e8f0; position: relative; overflow: hidden;">
-
-  <!-- Decorative Dot Matrix Accents (Left-Right Sway Animation) -->
-  <div class="dot-matrix-pattern theme-purple" style="top: 25px; left: max(20px, calc((100vw - 1240px) / 2)); width: 75px; height: 75px;" aria-hidden="true"></div>
-  <div class="dot-matrix-pattern anim-reverse theme-indigo" style="bottom: 25px; right: max(20px, calc((100vw - 1240px) / 2)); width: 75px; height: 75px;" aria-hidden="true"></div>
+<section class="section-faq" id="faq" style="scroll-margin-top: 90px; padding: 52px 0; background: #ffffff; border-top: 1px solid #e2e8f0; position: relative; overflow: hidden;">
   <div class="container">
     <div class="eventor-faq-grid">
 
-      <!-- Left Column: Eyebrow, Title, Description & Advisory Support Card -->
+      <!-- Left Column: Help Centre, Title, Search & Support Card -->
       <div class="eventor-faq-intro eventor-reveal-left">
         <span class="faq-eyebrow-pill">
-          <i class="ti ti-help-hexagon"></i> {{ site_config.faq_badge|default:"GOT QUESTIONS? WE'VE GOT ANSWERS" }}
-</span>
+          HELP CENTRE
+        </span>
         <h2 class="eventor-faq-main-title">
-          {{ site_config.faq_heading|default:"Frequently Asked Questions" }}<br>
-          <span class="gradient-faq-text">{{ site_config.faq_heading_gradient|default:"About KNOVA 2027" }}</span>
+          {{ site_config.faq_heading|default:"Frequently Asked Questions" }}
         </h2>
         <p class="eventor-faq-main-desc">
           {{ site_config.faq_desc|default:"Everything you need to know about KNOVA 2027." }}
         </p>
 
-        <!-- Advisory & Personal Guidance Support Card -->
+        <!-- Search Input -->
+        <div class="faq-search-box">
+          <i class="ti ti-search"></i>
+          <input type="text" id="faqSearchInput" placeholder="Search for a question..." aria-label="Search for a question" oninput="filterFaqSearch(this.value)">
+        </div>
+
+        <!-- Support Card -->
         {% if site_config.show_faq_support_card %}
         <div class="faq-support-card">
           <div class="faq-support-header">
@@ -10506,37 +10527,31 @@
               <i class="ti ti-headset"></i>
             </div>
             <div>
-              <div style="font-size: 13px; font-weight: 800; color: #0a1936;">{{ site_config.faq_support_title|default:"Need 1-on-1 Guidance?" }}</div>
-              <div style="font-size: 11px; color: #059669; font-weight: 700; display: flex; align-items: center; gap: 4px;">
-                <span style="width: 5px; height: 5px; border-radius: 50%; background: #10b981;"></span> Admissions Counselors Online
-              </div>
+              <div style="font-size: 15px; font-weight: 800; color: #0a1936; margin-bottom: 4px;">Still need help?</div>
+              <p style="font-size: 12.5px; color: #475569; line-height: 1.45; margin: 0;">
+                Contact our support team for quick assistance.
+              </p>
             </div>
           </div>
-          <p style="font-size: 11.5px; color: #64748b; line-height: 1.45; margin: 0 0 10px 0;">
-            {{ site_config.faq_support_desc|default:"Have a unique question regarding international visa pathways, degree choices, or keynote seats? Speak with our admissions desk." }}
-          </p>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <a href="{% url 'public_register' %}" class="btn-faq-primary">
-              <i class="ti ti-ticket"></i> {{ site_config.faq_support_btn1|default:"Register for Expo" }}
-</a>
-            <a href="{% url 'public_about' %}" class="btn-faq-secondary">
-              About Expo
-</a>
+          <div style="text-align: center;">
+            <a href="{% url 'public_about' %}#contact" class="btn-faq-primary">
+              Contact Support
+            </a>
           </div>
         </div>
         {% endif %}
       </div>
 
-      <!-- Right Column: Category Filters & Modern Elevated Accordion Cards -->
-      <div class="eventor-reveal-right">
+      <!-- Right Column: Category Filters & Accordion Cards -->
+      <div class="eventor-faq-right eventor-reveal-right">
 
         <!-- Category Filter Pills -->
         <div class="faq-filter-bar">
-          <button type="button" class="faq-filter-btn active" onclick="filterFaqCategory('all', this)">✨ All Questions</button>
-          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('tickets', this)">🎟️ Tickets &amp; Entry</button>
-          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('academics', this)">🎓 Universities</button>
-          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('scholarships', this)">💰 Scholarships</button>
-          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('exhibitors', this)">🏛️ For Exhibitors</button>
+          <button type="button" class="faq-filter-btn active" onclick="filterFaqCategory('all', this)">All Questions</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('tickets', this)"><i class="ti ti-ticket"></i> Tickets &amp; Entry</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('academics', this)"><i class="ti ti-school"></i> Universities</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('scholarships', this)"><i class="ti ti-award"></i> Scholarships</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaqCategory('exhibitors', this)"><i class="ti ti-users-group"></i> For Exhibitors</button>
         </div>
         <div class="eventor-faq-accordion-list" id="faqAccordionList">
 
@@ -10544,7 +10559,7 @@
           <div class="eventor-faq-item active" data-category="tickets">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_1_q|default:"What is KNOVA 2027, and what can students expect and experience?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10557,7 +10572,7 @@
           <div class="eventor-faq-item" data-category="academics">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_2_q|default:"What makes KNOVA 2027 different from other education expos?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10571,7 +10586,7 @@
           <div class="eventor-faq-item" data-category="scholarships">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_3_q|default:"How do I qualify and apply for the scholarships?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10585,7 +10600,7 @@
           <div class="eventor-faq-item" data-category="academics">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_4_q|default:"Can parents attend with students?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10598,7 +10613,7 @@
           <div class="eventor-faq-item" data-category="tickets">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_5_q|default:"What is the KNOVA Challenge, and what can students look forward to?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10612,7 +10627,7 @@
           <div class="eventor-faq-item" data-category="tickets" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_6_q|default:"Will career counselling sessions be available at KNOVA 2027?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10625,7 +10640,7 @@
           <div class="eventor-faq-item" data-category="exhibitors" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_exh_1_q|default:"Who can register to exhibit or participate at KNOVA 2027?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10638,7 +10653,7 @@
           <div class="eventor-faq-item" data-category="exhibitors" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_exh_2_q|default:"What are the key benefits of exhibiting at KNOVA 2027?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10652,7 +10667,7 @@
           <div class="eventor-faq-item" data-category="exhibitors" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_exh_3_q|default:"What is included in the exhibition booth package?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10666,7 +10681,7 @@
           <div class="eventor-faq-item" data-category="exhibitors" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_exh_4_q|default:"Can exhibitors conduct keynote sessions, masterclasses or workshops during KNOVA 2027?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10680,7 +10695,7 @@
           <div class="eventor-faq-item" data-category="exhibitors" style="display: none;">
             <div class="eventor-faq-q-row" onclick="toggleEventorFaq(this)">
               <h3 class="eventor-faq-question">{{ site_config.faq_exh_5_q|default:"How can exhibitors use KNOVA's digital platform, technology tools and QR-based lead capture system?" }}</h3>
-              <span class="eventor-faq-icon"><i class="ti ti-plus"></i></span>
+              <span class="eventor-faq-icon"><i class="ti ti-chevron-down"></i></span>
             </div>
             <div class="eventor-faq-answer">
               <p>
@@ -10692,9 +10707,9 @@
 
         </div>
 
-        <!-- More (Pure text, no button element) -->
-        <div class="faq-view-more-wrap" id="faqViewMoreWrap" style="text-align: left; margin-top: 14px; padding-left: 15px;">
-          <span id="faqMoreText" class="faq-more-text" onclick="toggleFaqViewMore()" style="cursor: pointer; display: inline-block; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: #1768ff; user-select: none; transition: color 0.2s ease;" onmouseover="this.style.color='#0a1936'; this.style.textDecoration='underline';" onmouseout="this.style.color='#1768ff'; this.style.textDecoration='none';">More</span>
+        <!-- View all questions -->
+        <div class="faq-view-more-wrap" id="faqViewMoreWrap" style="text-align: left; margin-top: 14px; padding-left: 2px;">
+          <span id="faqMoreText" class="faq-more-text" onclick="toggleFaqViewMore()" style="cursor: pointer; display: inline-block; font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 700; color: #0b4fc7; user-select: none; transition: color 0.2s ease;" onmouseover="this.style.color='#0a1936'; this.style.textDecoration='underline';" onmouseout="this.style.color='#0b4fc7'; this.style.textDecoration='none';">View all questions</span>
         </div>
 
       </div>
@@ -10723,6 +10738,7 @@ function toggleEventorFaq(el) {
 
 let faqExpanded = false;
 let currentFaqCategory = 'all';
+let currentFaqSearch = '';
 const FAQ_INITIAL_LIMIT = 5;
 
 function applyFaqVisibility(animate) {
@@ -10731,7 +10747,9 @@ function applyFaqVisibility(animate) {
   const allItems = Array.from(accordion.querySelectorAll('.eventor-faq-item'));
   const matchingItems = allItems.filter(function(item) {
     const cat = item.getAttribute('data-category') || '';
-    return currentFaqCategory === 'all' || cat === currentFaqCategory;
+    const catOk = currentFaqCategory === 'all' || cat === currentFaqCategory;
+    const textOk = !currentFaqSearch || item.textContent.toLowerCase().includes(currentFaqSearch);
+    return catOk && textOk;
   });
 
   allItems.forEach(function(item) {
@@ -10766,15 +10784,21 @@ function applyFaqVisibility(animate) {
     if (firstVis) firstVis.classList.add('active');
   }
 
-  // Manage "More" text visibility & text
-  if (totalMatching > FAQ_INITIAL_LIMIT) {
+  // Manage "View all questions" text visibility & text
+  if (totalMatching > FAQ_INITIAL_LIMIT && !currentFaqSearch) {
     if (moreWrap) moreWrap.style.display = 'block';
     if (moreText) {
-      moreText.textContent = faqExpanded ? 'Less' : 'More';
+      moreText.textContent = faqExpanded ? 'Show fewer questions' : 'View all questions';
     }
   } else {
     if (moreWrap) moreWrap.style.display = 'none';
   }
+}
+
+function filterFaqSearch(val) {
+  currentFaqSearch = (val || '').trim().toLowerCase();
+  faqExpanded = !!currentFaqSearch;
+  applyFaqVisibility(false);
 }
 
 function filterFaqCategory(cat, btn) {
