@@ -327,6 +327,136 @@
     font-weight: 650;
     cursor: pointer;
   }
+
+  /* Physical-Style ID Card Container (Same Template as Student Pass) */
+  .id-card-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 285px;
+    background: #2d115e url("{% static 'assets/badge_bg.jpg' %}") center top / 100% 100% no-repeat;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px -8px rgba(45, 17, 94, 0.35), 0 4px 16px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .id-card-wrapper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 48px -8px rgba(45, 17, 94, 0.45), 0 6px 20px rgba(15, 23, 42, 0.20);
+  }
+  .id-card-body {
+    padding: 64px 18px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+  }
+  .id-card-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+    text-align: left;
+    line-height: 1.05;
+    margin-bottom: 44px;
+  }
+  .id-card-brand .brand-knova {
+    font-size: 27px;
+    font-weight: 750;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+  .id-card-brand .brand-year {
+    font-size: 27px;
+    font-weight: 850;
+    color: #38bdf8;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+  #idBadgeCard .id-card-name,
+  .id-card-name {
+    font-size: 17.5px;
+    font-weight: 850;
+    color: #ffffff !important;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.2px;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  #idBadgeCard .id-card-subtitle,
+  .id-card-subtitle {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #e2e8f0 !important;
+    margin: 0 0 12px 0;
+    line-height: 1.35;
+    max-width: 240px;
+    word-break: break-word;
+  }
+  .id-card-qr-box {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  }
+  .id-card-qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  .id-card-role {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+    line-height: 1;
+  }
+  .id-card-student-id {
+    font-family: 'SF Mono', 'Roboto Mono', 'Inter', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 3px 10px;
+    border-radius: 10px;
+    line-height: 1.3;
+  }
+  .id-card-student-id .id-label {
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .id-card-student-id .id-val {
+    color: #ffffff;
+    font-weight: 850;
+    letter-spacing: 1px;
+  }
 </style>
 
 <div class="profile-container">
@@ -613,21 +743,57 @@
       <!-- RIGHT SIDEBAR COLUMN -->
       <div>
         
-        <!-- Parent Access Pass Card -->
-        <div class="profile-card" style="text-align:center;">
-          <div class="profile-card-header" style="justify-content:center;">
-            <h3 class="profile-card-title">
-              <span class="profile-icon-box green"><i data-feather="maximize" style="width: 16px; height: 16px;"></i></span>
-              Parent Expo Access Pass
-            </h3>
+        <!-- Parent Access Pass Card (Same Template as Student Pass) -->
+        <div style="margin-bottom: 18px;">
+          <div class="id-card-wrapper" id="idBadgeCard">
+            <div class="id-card-body">
+              <!-- Expo Branding: Knova / 2027 -->
+              <div class="id-card-brand">
+                <span class="brand-knova">Knova</span>
+                <span class="brand-year">2027</span>
+              </div>
+
+              <!-- Parent Name -->
+              <h2 class="id-card-name">
+                {{ request.user.get_full_name|default:request.user.username|title }}
+              </h2>
+
+              <!-- Subtitle -->
+              <p class="id-card-subtitle">
+                {{ request.user.email|default:"Parent / Legal Guardian" }}
+              </p>
+
+              <!-- Center Clean QR Code -->
+              {% if qr_code_b64 %}
+              <div class="id-card-qr-box">
+                <img src="data:image/png;base64,{{ qr_code_b64 }}" alt="Parent QR Pass" class="id-card-qr-img">
+              </div>
+              {% endif %}
+
+              <!-- Role Label -->
+              <div class="id-card-role">
+                PARENT
+              </div>
+
+              <!-- Parent Pass ID -->
+              <div class="id-card-student-id">
+                <span class="id-label">PASS ID:</span>
+                <strong class="id-val">{{ profile.qr_identifier|default:request.user.username|upper }}</strong>
+              </div>
+
+              <!-- Fast Track Pill -->
+              <div style="display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 4px;">
+                <i class="ti ti-circle-check"></i> Fast-Track Verified
+              </div>
+            </div>
           </div>
-          <div style="margin:10px auto;">
-            {% if qr_code_b64 %}
-              <img src="data:image/png;base64,{{ qr_code_b64 }}" alt="Parent QR Pass" style="width:130px; height:130px; border-radius:12px; border:1px solid #e2e8f0; padding:4px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
-            {% endif %}
+
+          <!-- Quick Print Action -->
+          <div style="max-width: 285px; margin: 12px auto 0 auto;">
+            <button type="button" onclick="window.print()" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #1768ff; color: #ffffff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(23,104,255,0.24);">
+              <i class="ti ti-printer"></i> Print ID Card
+            </button>
           </div>
-          <div style="font-size:12px; font-weight:750; color:#0a1936; margin-top:6px;">{{ request.user.get_full_name|default:request.user.username }}</div>
-          <div style="font-size:11px; color:#64748b;">Pass ID: {{ profile.qr_identifier|slice:":12" }}...</div>
         </div>
 
         <!-- Quick Platform Shortcuts -->
