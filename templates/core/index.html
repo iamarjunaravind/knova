@@ -8275,19 +8275,14 @@
 
     <!-- Who Should Attend? Section (Clean Light Audience Profiles Showcase) -->
     <div class="who-should-attend-section" style="margin-top: clamp(44px, 5vw, 60px) !important;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 14px;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-            <span style="width: 22px; height: 2.5px; background: #1768ff; border-radius: 2px; display: inline-block;"></span>
-            <span style="font-size: 10.5px; font-weight: 800; color: #1768ff; letter-spacing: 1.3px; text-transform: uppercase;">Audience Profiles</span>
-          </div>
-          <h3 style="font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; color: #0a1936; margin: 0; letter-spacing: -0.5px; line-height: 1.15;">
-            Who Should <span style="color: #1768ff;">Attend?</span>
-          </h3>
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <span style="width: 22px; height: 2.5px; background: #1768ff; border-radius: 2px; display: inline-block;"></span>
+          <span style="font-size: 10.5px; font-weight: 800; color: #1768ff; letter-spacing: 1.3px; text-transform: uppercase;">Audience Profiles</span>
         </div>
-        <a href="{% url 'public_about' %}" class="view-all-link" aria-label="View all attendee details on about page" style="font-size: 12px; font-weight: 700; color: #0a1936; text-decoration: none; display: inline-flex; align-items: center; background: #ffffff; border: 1.2px solid #0a1936; padding: 7px 16px; border-radius: 9999px; transition: all 0.2s;">
-          View All Profiles
-        </a>
+        <h3 style="font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; color: #0a1936; margin: 0; letter-spacing: -0.5px; line-height: 1.15;">
+          Who Should <span style="color: #1768ff;">Attend?</span>
+        </h3>
       </div>
       <p style="font-size: 13px; color: #475569; margin: 0 0 20px 0; max-width: 620px; line-height: 1.5;">
         {{ site_config.who_attend_subtitle|default:"KNOVA is designed for all students, parents and education seekers exploring global university pathways, scholarships, and international career credentials." }}
