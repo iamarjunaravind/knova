@@ -66,12 +66,13 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     flex-shrink: 0;
   }
+  .profile-hero-banner h2.profile-hero-name,
   .profile-hero-name {
     margin: 0 0 4px 0;
-    font-size: 22px;
-    font-weight: 850;
+    font-size: 22px !important;
+    font-weight: 850 !important;
     letter-spacing: -0.4px;
-    color: #ffffff;
+    color: #ffffff !important;
   }
   .profile-hero-meta {
     display: flex;
@@ -340,7 +341,7 @@
           {{ request.user.first_name|default:request.user.username|make_list|first|upper }}
         </div>
         <div>
-          <h2 class="profile-hero-name">{{ request.user.get_full_name|default:request.user.username }}</h2>
+          <h2 class="profile-hero-name" style="color: #ffffff !important;">{{ request.user.get_full_name|default:request.user.username }}</h2>
           <div class="profile-hero-meta">
             <span><i data-feather="mail" style="width: 14px; height: 14px;"></i> {{ request.user.email }}</span>
             {% if profile.mobile %}
