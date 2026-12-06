@@ -3483,12 +3483,49 @@
   color: #0f52ba;
 }
 
-/* Feature cards in Why KNOVA (2-Column Expo Layout) */
+/* Feature cards in Why KNOVA (2-Column Expo Layout with Vertical Divider) */
 .why-split-grid {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 52px;
+  grid-template-columns: 0.95fr 1.35fr;
+  gap: 44px;
   align-items: center;
+}
+
+.why-cards-container {
+  border-left: 1px solid #cbd5e1;
+  padding-left: 44px;
+}
+
+.why-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.why-card-icon-wrap {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1768ff;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.why-card-vdiv {
+  width: 1px;
+  height: 46px;
+  background: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.why-card-stat-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .why-check-list {
@@ -3532,6 +3569,10 @@
   .why-split-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .why-cards-container {
+    border-left: none;
+    padding-left: 0;
   }
 }
 
@@ -5599,6 +5640,27 @@
     margin: 0 !important;
   }
 
+  .why-cards-container {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
+  .why-card-header-row {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .why-card-icon-wrap {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 24px !important;
+  }
+
+  .why-card-vdiv {
+    height: 34px !important;
+  }
+
   /* Section 1: Why Attend KNOVA - Mobile 2 Columns In A Row Redesign */
   div.why-cards-grid,
   .why-cards-container .why-cards-grid,
@@ -7251,7 +7313,7 @@
               </div>
             </div>
 
-            <a href="{% url 'public_about' %}" class="why-learn-btn" aria-label="Learn more about KNOVA Expo" style="display: inline-flex; align-items: center; justify-content: center; background: #1768ff; color: #ffffff; padding: 13px 28px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(23,104,255,0.28); transition: all 0.25s;">
+            <a href="{% url 'public_about' %}" class="why-learn-btn" aria-label="Learn more about KNOVA Expo" style="display: inline-flex; align-items: center; justify-content: center; background: #1768ff; color: #ffffff; padding: 13px 30px; border-radius: 9999px; font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(23,104,255,0.28); transition: all 0.25s;">
               {% if "" in site_config.why_btn_text or "" in site_config.why_btn_text %}{{ site_config.why_btn_text|safe }}{% else %}{{ site_config.why_btn_text|default:"Learn More About KNOVA" }}{% endif %}
             </a>
           </div>
@@ -7268,28 +7330,52 @@
 
           <!-- Card 1: 1000+ Courses -->
           <div class="why-feat-card eventor-reveal">
-            <div class="why-stat-num">1000+</div>
-            <h3 class="why-card-title">Courses</h3>
+            <div class="why-card-header-row">
+              <div class="why-card-icon-wrap"><i class="ti ti-school"></i></div>
+              <div class="why-card-vdiv" aria-hidden="true"></div>
+              <div class="why-card-stat-group">
+                <div class="why-stat-num">1000+</div>
+                <h3 class="why-card-title" style="margin: 0;">Courses</h3>
+              </div>
+            </div>
             <p class="why-card-desc">{{ site_config.why_card1_desc|default:"Find the right undergraduate, PG, or doctoral course" }}</p>
           </div>
 
           <!-- Card 2: 50+ Universities -->
           <div class="why-feat-card eventor-reveal">
-            <div class="why-stat-num">50+</div>
-            <h3 class="why-card-title">Universities</h3>
+            <div class="why-card-header-row">
+              <div class="why-card-icon-wrap"><i class="ti ti-building-bank"></i></div>
+              <div class="why-card-vdiv" aria-hidden="true"></div>
+              <div class="why-card-stat-group">
+                <div class="why-stat-num">50+</div>
+                <h3 class="why-card-title" style="margin: 0;">Universities</h3>
+              </div>
+            </div>
             <p class="why-card-desc">{{ site_config.why_card2_desc|default:"World-class institutions & admissions reps under one roof" }}</p>
           </div>
 
           <!-- Card 3: 1-on-1 Expert Sessions -->
           <div class="why-feat-card eventor-reveal">
-            <div class="why-stat-num">1-on-1</div>
-            <h3 class="why-card-title">Expert Sessions</h3>
+            <div class="why-card-header-row">
+              <div class="why-card-icon-wrap"><i class="ti ti-users-group"></i></div>
+              <div class="why-card-vdiv" aria-hidden="true"></div>
+              <div class="why-card-stat-group">
+                <div class="why-stat-num">1-on-1</div>
+                <h3 class="why-card-title" style="margin: 0;">Expert Sessions</h3>
+              </div>
+            </div>
             <p class="why-card-desc">{{ site_config.why_card3_desc|default:"Keynote sessions, career advisory & test masterclasses" }}</p>
           </div>
 
           <!-- Card 4: Scholarships & Study Support -->
           <div class="why-feat-card eventor-reveal">
-            <h3 class="why-card-title why-stat-headline">Scholarships<br>&amp; Study Support</h3>
+            <div class="why-card-header-row">
+              <div class="why-card-icon-wrap"><i class="ti ti-award"></i></div>
+              <div class="why-card-vdiv" aria-hidden="true"></div>
+              <div class="why-card-stat-group">
+                <h3 class="why-card-title why-stat-headline" style="margin: 0;">Scholarships<br>&amp; Study Support</h3>
+              </div>
+            </div>
             <p class="why-card-desc">{{ site_config.why_card4_desc|default:"Verified global scholarships, tuition waivers & grants" }}</p>
           </div>
 
