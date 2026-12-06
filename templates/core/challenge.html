@@ -2472,22 +2472,15 @@
 
             <div class="mission-card-bottom-bar">
 
-              <div class="card-bar-widget" style="padding: 4px 10px;">
-
-                <select id="quickSeminarSelect" style="width: 100%; border: none; background: transparent; font-size: 11.5px; font-weight: 700; color: #334155; outline: none; cursor: pointer;" onchange="updateSeminarModalSelection()">
-
-                  {% for s in sessions %}
-
-                    <option value="{{ s.title }}">{{ s.title|truncatechars:26 }}</option>
-
-                  {% empty %}
-
-                    <option value="Future of Global Careers Keynote">Global Careers Keynote</option>
-
-                  {% endfor %}
-
-                </select>
-
+              <div class="card-bar-widget">
+                <span class="card-bar-label"><i class="ti ti-clock"></i> STATUS</span>
+                <span class="card-bar-val" id="seminarStatus">
+                  {% if passport.seminars_attended_count >= 1 %}
+                    <span style="color: #059669;">✔ Attended (+20)</span>
+                  {% else %}
+                    <span style="color: #b45309;">Pending</span>
+                  {% endif %}
+                </span>
               </div>
 
               {% if passport.seminars_attended_count >= 1 %}
