@@ -1023,6 +1023,175 @@
         color: #0f172a;
     }
 
+    /* KNOVA Experience 4-Column Editorial Section */
+    .knova-exp-section {
+        margin: 34px 0 20px 0;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 28px 30px;
+    }
+
+    .knova-exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+    }
+
+    .knova-exp-kicker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+
+    .knova-exp-kicker-dash {
+        width: 22px;
+        height: 2.5px;
+        background: #1768ff;
+        border-radius: 2px;
+    }
+
+    .knova-exp-kicker-text {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #1768ff;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+    }
+
+    .knova-exp-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(22px, 2.2vw, 28px);
+        font-weight: 900;
+        color: #0a1936;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.5px;
+        line-height: 1.15;
+    }
+
+    .knova-exp-sub {
+        font-size: 13px;
+        color: #475569;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .knova-exp-tagline {
+        border-left: 2px solid #1768ff;
+        padding-left: 12px;
+        font-size: 12.5px;
+        font-style: italic;
+        color: #334155;
+        line-height: 1.45;
+    }
+
+    .knova-exp-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+    }
+
+    .knova-exp-col {
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .knova-exp-col:first-child {
+        padding-left: 0;
+    }
+
+    .knova-exp-col:last-child {
+        padding-right: 0;
+    }
+
+    .knova-exp-col + .knova-exp-col {
+        border-left: 1px solid #e2e8f0;
+    }
+
+    .knova-exp-num {
+        font-family: 'Poppins', sans-serif;
+        font-size: 24px;
+        font-weight: 850;
+        color: #60a5fa;
+        line-height: 1;
+    }
+
+    .knova-exp-rule {
+        width: 24px;
+        height: 2px;
+        background: #60a5fa;
+        margin: 8px 0 12px 0;
+    }
+
+    .knova-exp-col h4 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: #0a1936;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+    }
+
+    .knova-exp-col p {
+        font-size: 12.5px;
+        color: #475569;
+        line-height: 1.55;
+        margin: 0 0 14px 0;
+    }
+
+    .knova-exp-link {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #1768ff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: color 0.2s;
+    }
+
+    .knova-exp-link:hover {
+        color: #0b4fc7;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+        .knova-exp-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 0;
+        }
+        .knova-exp-col:nth-child(3) {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .knova-exp-section {
+            padding: 20px 16px;
+        }
+        .knova-exp-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .knova-exp-col {
+            padding: 0;
+            border-left: none !important;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .knova-exp-col:first-child {
+            padding-top: 0;
+            border-top: none;
+        }
+    }
+
     /* Floor Zones Strip (High-Density) */
     .zones-summary-grid {
         display: grid;
@@ -1359,50 +1528,61 @@
     {% endif %}
 
     {% if site_config.show_events_zones %}
-    <!-- Interactive Floor Zones Strip -->
-    <div class="events-section-header" style="margin-top: 25px;">
-        <h2><i class="ti ti-layout-grid"></i> {{ site_config.events_zones_heading|default:"Inside the Expo: Activity Zones" }}</h2>
-        <span style="font-size: 12px; color: #64748b;">{{ site_config.events_zones_subtitle|default:"What to experience on-site" }}</span>
-    </div>
-
-    <div class="zones-summary-grid">
-        <div class="zone-compact-card">
-            <div class="zone-mini-icon" style="background: #1768ff;">
-                <i class="ti ti-building-arch"></i>
+    <!-- KNOVA Experience 4-Column Editorial Section -->
+    <div class="knova-exp-section">
+        <div class="knova-exp-header">
+            <div>
+                <div class="knova-exp-kicker">
+                    <span class="knova-exp-kicker-dash"></span>
+                    <span class="knova-exp-kicker-text">KNOVA EXPERIENCE</span>
+                </div>
+                <h2 class="knova-exp-title">Experience More at <span style="color: #1768ff;">KNOVA</span></h2>
+                <p class="knova-exp-sub">Explore the key experiences that make KNOVA more than an education expo.</p>
             </div>
-            <div class="zone-mini-info">
-                <h4>{{ site_config.events_zone1_title|default:"University Pavilions" }}</h4>
-                <p>{{ site_config.events_zone1_desc|default:"Booths 01–60: Meet university admissions directors and deans directly." }}</p>
-            </div>
-        </div>
-
-        <div class="zone-compact-card">
-            <div class="zone-mini-icon" style="background: #0284c7;">
-                <i class="ti ti-messages"></i>
-            </div>
-            <div class="zone-mini-info">
-                <h4>{{ site_config.events_zone2_title|default:"Counselling & Visa Hub" }}</h4>
-                <p>{{ site_config.events_zone2_desc|default:"1-on-1 certified advisors for study abroad and embassy visa requirements." }}</p>
+            <div class="knova-exp-tagline">
+                Learn &bull; Explore &bull; Get Guided &bull;<br>Find Opportunities
             </div>
         </div>
 
-        <div class="zone-compact-card">
-            <div class="zone-mini-icon" style="background: #7c3aed;">
-                <i class="ti ti-brain"></i>
+        <div class="knova-exp-grid">
+            <div class="knova-exp-col">
+                <div>
+                    <div class="knova-exp-num">01</div>
+                    <div class="knova-exp-rule"></div>
+                    <h4>{{ site_config.events_zone1_title|default:"University Pavilions" }}</h4>
+                    <p>{{ site_config.events_zone1_desc|default:"Meet leading universities, explore academic programmes and connect directly with admission representatives." }}</p>
+                </div>
+                <a href="{% url 'public_universities' %}" class="knova-exp-link">Explore Pavilions</a>
             </div>
-            <div class="zone-mini-info">
-                <h4>{{ site_config.events_zone3_title|default:"Aptitude & Career Lab" }}</h4>
-                <p>{{ site_config.events_zone3_desc|default:"Psychometric evaluations and personality career guidance for students." }}</p>
-            </div>
-        </div>
 
-        <div class="zone-compact-card">
-            <div class="zone-mini-icon" style="background: #059669;">
-                <i class="ti ti-award"></i>
+            <div class="knova-exp-col">
+                <div>
+                    <div class="knova-exp-num">02</div>
+                    <div class="knova-exp-rule"></div>
+                    <h4>{{ site_config.events_zone2_title|default:"Counselling & Guidance Hub" }}</h4>
+                    <p>{{ site_config.events_zone2_desc|default:"Get personalised guidance on study destinations, admissions, applications, visa pathways and student wellbeing." }}</p>
+                </div>
+                <a href="{% url 'public_register' %}" class="knova-exp-link">Discover Guidance</a>
             </div>
-            <div class="zone-mini-info">
-                <h4>{{ site_config.events_zone4_title|default:"Scholarship Testing" }}</h4>
-                <p>{{ site_config.events_zone4_desc|default:"On-spot diagnostic assessments and fast-track tuition fee waiver interviews." }}</p>
+
+            <div class="knova-exp-col">
+                <div>
+                    <div class="knova-exp-num">03</div>
+                    <div class="knova-exp-rule"></div>
+                    <h4>{{ site_config.events_zone3_title|default:"Aptitude & Career Lab" }}</h4>
+                    <p>{{ site_config.events_zone3_desc|default:"Discover your strengths, explore career interests and gain insights to make informed education choices." }}</p>
+                </div>
+                <a href="{% url 'public_programs' %}" class="knova-exp-link">Explore Opportunities</a>
+            </div>
+
+            <div class="knova-exp-col">
+                <div>
+                    <div class="knova-exp-num">04</div>
+                    <div class="knova-exp-rule"></div>
+                    <h4>{{ site_config.events_zone4_title|default:"Scholarship & Funding" }}</h4>
+                    <p>{{ site_config.events_zone4_desc|default:"Explore scholarship opportunities, financial assistance and available funding options for your education." }}</p>
+                </div>
+                <a href="{% url 'public_scholarships' %}" class="knova-exp-link">Find Funding</a>
             </div>
         </div>
     </div>
