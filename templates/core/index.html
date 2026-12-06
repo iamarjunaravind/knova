@@ -8023,68 +8023,86 @@
   <div class="container">
     <div class="participate-main-grid" style="width: 100%;">
 
-      <!-- How to Participate (Full Width Process Roadmap) -->
-      <div class="how-to-participate-card eventor-reveal" style="display: flex; flex-direction: column; justify-content: center; background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%); border: 1.5px solid #dbeafe; border-radius: 26px; padding: 38px 42px; box-shadow: 0 14px 36px rgba(10, 25, 54, 0.06); width: 100%;">
+      <!-- How to Participate (2-Column Reference Layout with Website Values) -->
+      <div class="how-to-participate-card eventor-reveal" style="background: #ffffff; border: none; border-radius: 0; padding: 24px 0 8px 0; box-shadow: none; width: 100%;">
+        <div style="display: grid; grid-template-columns: minmax(240px, 0.95fr) minmax(0, 2.05fr); gap: 36px; align-items: center;" class="participate-ref-grid">
 
-        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
-          <div>
-            <div class="section-kicker-dash" style="margin-bottom: 8px;">
+          <!-- Left Column: Title, Subtitle, CTA -->
+          <div style="border-right: 1px solid #e2e8f0; padding-right: 28px;" class="participate-ref-left">
+            <div class="section-kicker-dash" style="margin-bottom: 10px;">
               <div class="dash" style="background: #1768ff;"></div>
-              <span style="font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 800; color: #1768ff; letter-spacing: 2px; text-transform: uppercase;">{{ site_config.how_kicker|default:"SIMPLE 4-STEP JOURNEY" }}</span>
+              <span style="font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 800; color: #1768ff; letter-spacing: 1.8px; text-transform: uppercase;">{{ site_config.how_kicker|default:"SIMPLE 4-STEP JOURNEY" }}</span>
             </div>
-            <h3 style="font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 900; color: #0a1936; margin: 0 0 6px 0; letter-spacing: -0.5px;">{{ site_config.how_heading|default:"How to Participate" }}</h3>
-            <p class="participate-subtext" style="font-size: 14px; color: #475569; margin: 0; line-height: 1.55; max-width: 600px;">
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 900; color: #0a1936; margin: 0 0 10px 0; letter-spacing: -0.5px; line-height: 1.18;">{{ site_config.how_heading|default:"How to Participate" }}</h3>
+            <p class="participate-subtext" style="font-size: 13.5px; color: #475569; margin: 0 0 20px 0; line-height: 1.55;">
               {{ site_config.how_subtitle|default:"A streamlined, guided roadmap from registration to your university offer." }}
             </p>
-          </div>
-          <a href="{% url 'public_register' %}" style="display: inline-flex; align-items: center; gap: 8px; background: #1768ff; color: #ffffff; font-size: 13.5px; font-weight: 750; padding: 11px 22px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 18px rgba(23,104,255,0.28); white-space: nowrap;">
-            <i class="ti ti-user-plus"></i> Register Free
-          </a>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;" class="steps-flow-row eventor-stagger-parent">
-
-          <!-- Step 1 (Blue) -->
-          <div class="participate-step-item" style="text-align: center; background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #1768ff; border-radius: 18px; padding: 26px 18px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-            <div class="step-icon-wrap" style="width: 54px; height: 54px; border-radius: 16px; background: #1768ff; color: #ffffff; font-size: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; box-shadow: 0 8px 18px rgba(23,104,255,0.25);">
-              <i class="ti ti-user-plus"></i>
-            </div>
-            <div class="step-badge" style="display: inline-block; font-size: 10.5px; font-weight: 800; color: #1768ff; background: #eff6ff; border: 1px solid rgba(23,104,255,0.2); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">{{ site_config.how_step1_badge|default:"STEP 01" }}</div>
-            <h4 class="step-title" style="font-size: 15.5px; font-weight: 800; color: #0a1936; margin: 0 0 6px 0;">{{ site_config.how_step1_title|default:"Register for Expo" }}</h4>
-            <p class="step-desc-p" style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin: 0;">{{ site_config.how_step1_desc|default:"Create your student ID" }}</p>
+            <a href="{% url 'public_register' %}" style="display: inline-flex; align-items: center; gap: 8px; background: #0f52ba; color: #ffffff; font-size: 13.5px; font-weight: 750; padding: 11px 22px; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 16px rgba(15,82,186,0.24); white-space: nowrap;">
+              <i class="ti ti-user-plus"></i> Register Free
+            </a>
           </div>
 
-          <!-- Step 2 (Indigo) -->
-          <div class="participate-step-item" style="text-align: center; background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #6366f1; border-radius: 18px; padding: 26px 18px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-            <div class="step-icon-wrap" style="width: 54px; height: 54px; border-radius: 16px; background: #4f46e5; color: #ffffff; font-size: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; box-shadow: 0 8px 18px rgba(79,70,229,0.25);">
-              <i class="ti ti-qrcode"></i>
-            </div>
-            <div class="step-badge" style="display: inline-block; font-size: 10.5px; font-weight: 800; color: #4f46e5; background: #eef2ff; border: 1px solid rgba(99,102,241,0.2); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">{{ site_config.how_step2_badge|default:"STEP 02" }}</div>
-            <h4 class="step-title" style="font-size: 15.5px; font-weight: 800; color: #0a1936; margin: 0 0 6px 0;">{{ site_config.how_step2_title|default:"Get Digital Pass" }}</h4>
-            <p class="step-desc-p" style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin: 0;">{{ site_config.how_step2_desc|default:"Scan booths &amp; keynotes" }}</p>
-          </div>
+          <!-- Right Column: 4 Connected Circular Steps -->
+          <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start;" class="steps-flow-row eventor-stagger-parent">
+            <div aria-hidden="true" class="steps-connector-line" style="position: absolute; top: 34px; left: 12%; right: 12%; height: 2px; background: #e2e8f0; z-index: 0;"></div>
 
-          <!-- Step 3 (Violet) -->
-          <div class="participate-step-item" style="text-align: center; background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #7c3aed; border-radius: 18px; padding: 26px 18px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-            <div class="step-icon-wrap" style="width: 54px; height: 54px; border-radius: 16px; background: #7c3aed; color: #ffffff; font-size: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; box-shadow: 0 8px 18px rgba(124,58,237,0.25);">
-              <i class="ti ti-calendar-event"></i>
+            <!-- Step 1 -->
+            <div class="participate-step-item" style="position: relative; z-index: 1; text-align: center; background: transparent; border: none; padding: 0 6px; box-shadow: none; display: flex; flex-direction: column; align-items: center;">
+              <div style="position: relative; width: 68px; height: 68px; margin-bottom: 14px;">
+                <div class="step-icon-wrap" style="width: 68px; height: 68px; border-radius: 50%; background: #e0ecff; color: #1768ff; font-size: 25px; display: flex; align-items: center; justify-content: center;">
+                  <i class="ti ti-user-plus"></i>
+                </div>
+                <span style="position: absolute; top: -2px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #0f52ba; color: #ffffff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">01</span>
+              </div>
+              <h4 class="step-title" style="font-size: 14.5px; font-weight: 800; color: #0a1936; margin: 0 0 5px 0;">{{ site_config.how_step1_title|default:"Register for Expo" }}</h4>
+              <p class="step-desc-p" style="font-size: 12px; color: #64748b; line-height: 1.45; margin: 0;">{{ site_config.how_step1_desc|default:"Create your student ID" }}</p>
             </div>
-            <div class="step-badge" style="display: inline-block; font-size: 10.5px; font-weight: 800; color: #7c3aed; background: #f5f3ff; border: 1px solid rgba(139,92,246,0.2); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">{{ site_config.how_step3_badge|default:"STEP 03" }}</div>
-            <h4 class="step-title" style="font-size: 15.5px; font-weight: 800; color: #0a1936; margin: 0 0 6px 0;">{{ site_config.how_step3_title|default:"Plan Your Agenda" }}</h4>
-            <p class="step-desc-p" style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin: 0;">{{ site_config.how_step3_desc|default:"Shortlist seminars & talks" }}</p>
-          </div>
 
-          <!-- Step 4 (Emerald) -->
-          <div class="participate-step-item" style="text-align: center; background: #ffffff; border: 1.5px solid #e2e8f0; border-top: 4px solid #059669; border-radius: 18px; padding: 26px 18px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; transition: transform 0.2s ease, box-shadow 0.2s ease;">
-            <div class="step-icon-wrap" style="width: 54px; height: 54px; border-radius: 16px; background: #059669; color: #ffffff; font-size: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto; box-shadow: 0 8px 18px rgba(5,150,105,0.25);">
-              <i class="ti ti-building-bank"></i>
+            <!-- Step 2 -->
+            <div class="participate-step-item" style="position: relative; z-index: 1; text-align: center; background: transparent; border: none; padding: 0 6px; box-shadow: none; display: flex; flex-direction: column; align-items: center;">
+              <div style="position: relative; width: 68px; height: 68px; margin-bottom: 14px;">
+                <div class="step-icon-wrap" style="width: 68px; height: 68px; border-radius: 50%; background: #ede9fe; color: #6366f1; font-size: 25px; display: flex; align-items: center; justify-content: center;">
+                  <i class="ti ti-qrcode"></i>
+                </div>
+                <span style="position: absolute; top: -2px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #0f52ba; color: #ffffff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">02</span>
+              </div>
+              <h4 class="step-title" style="font-size: 14.5px; font-weight: 800; color: #0a1936; margin: 0 0 5px 0;">{{ site_config.how_step2_title|default:"Get Digital Pass" }}</h4>
+              <p class="step-desc-p" style="font-size: 12px; color: #64748b; line-height: 1.45; margin: 0;">{{ site_config.how_step2_desc|default:"Scan booths &amp; keynotes" }}</p>
             </div>
-            <div class="step-badge" style="display: inline-block; font-size: 10.5px; font-weight: 800; color: #059669; background: #ecfdf5; border: 1px solid rgba(16,185,129,0.2); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">{{ site_config.how_step4_badge|default:"STEP 04" }}</div>
-            <h4 class="step-title" style="font-size: 15.5px; font-weight: 800; color: #0a1936; margin: 0 0 6px 0;">{{ site_config.how_step4_title|default:"Meet Universities" }}</h4>
-            <p class="step-desc-p" style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin: 0;">{{ site_config.how_step4_desc|default:"Secure offers & funding" }}</p>
+
+            <!-- Step 3 -->
+            <div class="participate-step-item" style="position: relative; z-index: 1; text-align: center; background: transparent; border: none; padding: 0 6px; box-shadow: none; display: flex; flex-direction: column; align-items: center;">
+              <div style="position: relative; width: 68px; height: 68px; margin-bottom: 14px;">
+                <div class="step-icon-wrap" style="width: 68px; height: 68px; border-radius: 50%; background: #ffedd5; color: #ea580c; font-size: 25px; display: flex; align-items: center; justify-content: center;">
+                  <i class="ti ti-calendar-event"></i>
+                </div>
+                <span style="position: absolute; top: -2px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #0f52ba; color: #ffffff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">03</span>
+              </div>
+              <h4 class="step-title" style="font-size: 14.5px; font-weight: 800; color: #0a1936; margin: 0 0 5px 0;">{{ site_config.how_step3_title|default:"Plan Your Agenda" }}</h4>
+              <p class="step-desc-p" style="font-size: 12px; color: #64748b; line-height: 1.45; margin: 0;">{{ site_config.how_step3_desc|default:"Shortlist seminars & talks" }}</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="participate-step-item" style="position: relative; z-index: 1; text-align: center; background: transparent; border: none; padding: 0 6px; box-shadow: none; display: flex; flex-direction: column; align-items: center;">
+              <div style="position: relative; width: 68px; height: 68px; margin-bottom: 14px;">
+                <div class="step-icon-wrap" style="width: 68px; height: 68px; border-radius: 50%; background: #dcfce7; color: #059669; font-size: 25px; display: flex; align-items: center; justify-content: center;">
+                  <i class="ti ti-building-bank"></i>
+                </div>
+                <span style="position: absolute; top: -2px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #0f52ba; color: #ffffff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">04</span>
+              </div>
+              <h4 class="step-title" style="font-size: 14.5px; font-weight: 800; color: #0a1936; margin: 0 0 5px 0;">{{ site_config.how_step4_title|default:"Meet Universities" }}</h4>
+              <p class="step-desc-p" style="font-size: 12px; color: #64748b; line-height: 1.45; margin: 0;">{{ site_config.how_step4_desc|default:"Secure offers & funding" }}</p>
+            </div>
           </div>
         </div>
       </div>
+      <style>
+        @media (max-width: 960px) {
+          .participate-ref-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .participate-ref-left { border-right: none !important; padding-right: 0 !important; text-align: center; display: flex; flex-direction: column; align-items: center; }
+          .steps-connector-line { display: none !important; }
+        }
+      </style>
     </div>
 
     <!-- Expo Impact & Scale Projections Banner (High-Contrast Midnight Ribbon) -->
