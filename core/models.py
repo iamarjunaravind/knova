@@ -1416,8 +1416,6 @@ class StudentProfile(models.Model):
             ('Full Name', has_name),
             ('Mobile Number', bool(self.mobile and self.mobile.strip())),
             ('Current Education Level', bool(self.current_education and self.current_education.strip())),
-            ('Preferred Study Destination', bool(self.preferred_destinations or self.preferred_country)),
-            ('Preferred Degree', bool(self.preferred_degree and self.preferred_degree.strip())),
         ]
         total = len(checks)
         completed = sum(1 for _, ok in checks if ok)
@@ -1446,8 +1444,6 @@ class StudentProfile(models.Model):
             ('Full Name', has_name),
             ('Mobile Number', bool(self.mobile and self.mobile.strip())),
             ('Current Education Level', bool(self.current_education and self.current_education.strip())),
-            ('Preferred Study Destination', bool(self.preferred_destinations or self.preferred_country)),
-            ('Preferred Degree', bool(self.preferred_degree and self.preferred_degree.strip())),
         ]
         total = len(checks)
         completed = sum(1 for _, ok in checks if ok)

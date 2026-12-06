@@ -1142,8 +1142,8 @@
           <div class="edit-form-grid">
 
             <div class="form-group">
-              <label>Preferred Study Destination <span class="required-star">*</span> (Country)</label>
-              <select name="preferred_destinations" required>
+              <label>Preferred Study Destination (Country)</label>
+              <select name="preferred_destinations">
                 <option value="">Select Destination</option>
                 {% for country in all_countries %}
                 <option value="{{ country.name }}" {% if profile.preferred_destinations == country.name or profile.preferred_country == country.name %}selected{% endif %}>{{ country.name }}</option>
@@ -1153,8 +1153,8 @@
             </div>
 
             <div class="form-group">
-              <label>Preferred Degree <span class="required-star">*</span> (Dropdown)</label>
-              <select name="preferred_degree" required>
+              <label>Preferred Degree (Dropdown)</label>
+              <select name="preferred_degree">
                 <option value="">Select Preferred Degree</option>
                 <option value="Diploma" {% if profile.preferred_degree == 'Diploma' %}selected{% endif %}>Diploma</option>
                 <option value="Bachelor's" {% if profile.preferred_degree == "Bachelor's" or profile.preferred_degree == 'UG' %}selected{% endif %}>Bachelor's</option>
