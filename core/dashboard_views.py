@@ -3093,10 +3093,10 @@ def dashboard_student_profile(request):
 
         profile.save()
         if profile.is_profile_complete:
-            messages.success(request, "🎉 All profile details completed! Your official Student ID Card is now unlocked and active on My Expo Hub.")
+            messages.success(request, "Mandatory profile details completed! Your Student ID Card and AI Matches are now unlocked.")
         else:
             comp = profile.profile_completion_details
-            messages.warning(request, f"Profile updated ({comp['completed']}/{comp['total']} filled). Complete the remaining details to unlock your Student ID Card.")
+            messages.warning(request, f"Profile updated ({comp['completed']}/{comp['total']} mandatory fields filled). Complete the remaining mandatory fields to unlock your Student ID Card & AI Matches.")
 
         next_url = request.GET.get('next')
         if next_url:

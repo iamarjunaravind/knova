@@ -513,8 +513,8 @@
             <i data-feather="lock" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div style="font-weight: 800; font-size: 14px; color: #92400e;">Fill All Details to Show &amp; Unlock Student ID Card</div>
-            <div style="font-size: 12px; color: #b45309; margin-top: 2px;">Profile Completion: <strong>{{ profile.profile_completion_details.completed }} of {{ profile.profile_completion_details.total }} fields filled ({{ profile.profile_completion_details.percentage }}%)</strong>.</div>
+            <div style="font-weight: 800; font-size: 14px; color: #92400e;">Complete Mandatory Details to Unlock Student ID Card &amp; AI Matches</div>
+            <div style="font-size: 12px; color: #b45309; margin-top: 2px;">Mandatory Completion: <strong>{{ profile.profile_completion_details.completed }} of {{ profile.profile_completion_details.total }} mandatory fields filled ({{ profile.profile_completion_details.percentage }}%)</strong>.</div>
             {% if profile.profile_completion_details.missing %}
               <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
                 <span style="font-size: 11.5px; font-weight: 800; color: #92400e;">Missing fields to update:</span>
@@ -904,8 +904,8 @@
             </div>
 
             <div class="form-group">
-              <label>Gender <span class="required-star">*</span></label>
-              <select name="gender" required>
+              <label>Gender</label>
+              <select name="gender">
                 <option value="">Select Gender</option>
                 <option value="Male" {% if profile.gender == 'Male' %}selected{% endif %}>Male</option>
                 <option value="Female" {% if profile.gender == 'Female' %}selected{% endif %}>Female</option>
@@ -917,13 +917,13 @@
             </div>
 
             <div class="form-group">
-              <label>Date of Birth <span class="required-star">*</span> (Date Picker)</label>
-              <input type="date" name="date_of_birth" value="{{ profile.date_of_birth|date:'Y-m-d' }}" required>
+              <label>Date of Birth (Date Picker)</label>
+              <input type="date" name="date_of_birth" value="{{ profile.date_of_birth|date:'Y-m-d' }}">
             </div>
 
             <div class="form-group">
-              <label>Nationality <span class="required-star">*</span> (Dropdown)</label>
-              <select name="nationality" required>
+              <label>Nationality (Dropdown)</label>
+              <select name="nationality">
                 <option value="">Select Nationality</option>
                 {% for nat in "Indian,Emirati (UAE),Bahraini,Saudi Arabian,Omani,Qatari,Kuwaiti,British,American,Canadian,Australian,German,French,Pakistani,Bangladeshi,Nepalese,Sri Lankan,Filipino,Egyptian,Jordanian,Other"|make_list %}
                 {% endfor %}
@@ -951,8 +951,8 @@
             </div>
 
             <div class="form-group">
-              <label>Country of Residence <span class="required-star">*</span> (Dropdown)</label>
-              <select name="country_of_residence" required>
+              <label>Country of Residence (Dropdown)</label>
+              <select name="country_of_residence">
                 <option value="">Select Country</option>
                 <option value="India" {% if profile.country_of_residence|lower == 'india' %}selected{% endif %}>India</option>
                 <option value="United Arab Emirates" {% if profile.country_of_residence|lower == 'united arab emirates' or profile.country_of_residence|lower == 'uae' %}selected{% endif %}>United Arab Emirates</option>
@@ -1030,13 +1030,13 @@
             </div>
 
             <div class="form-group">
-              <label>Name of School / Institution <span class="required-star">*</span> (Text)</label>
-              <input type="text" name="school_college" value="{{ profile.school_college|default:'' }}" required placeholder="e.g. IHRD College, GEMS Academy, Indian School">
+              <label>Name of School / Institution (Text)</label>
+              <input type="text" name="school_college" value="{{ profile.school_college|default:'' }}" placeholder="e.g. IHRD College, GEMS Academy, Indian School">
             </div>
 
             <div class="form-group">
-              <label>Curriculum <span class="required-star">*</span> (Dropdown)</label>
-              <select name="curriculum" required>
+              <label>Curriculum (Dropdown)</label>
+              <select name="curriculum">
                 <option value="">Select Curriculum</option>
                 <option value="CBSE" {% if profile.curriculum == 'CBSE' %}selected{% endif %}>CBSE</option>
                 <option value="ICSE" {% if profile.curriculum == 'ICSE' %}selected{% endif %}>ICSE</option>
@@ -1050,8 +1050,8 @@
             </div>
 
             <div class="form-group">
-              <label>Current Grade <span class="required-star">*</span> (Class Dropdown)</label>
-              <select name="current_grade" required>
+              <label>Current Grade (Class Dropdown)</label>
+              <select name="current_grade">
                 <option value="">Select Class / Grade</option>
                 <option value="Grade 8" {% if profile.current_grade == 'Grade 8' %}selected{% endif %}>Grade 8</option>
                 <option value="Grade 9" {% if profile.current_grade == 'Grade 9' %}selected{% endif %}>Grade 9</option>
@@ -1069,8 +1069,8 @@
             </div>
 
             <div class="form-group">
-              <label>Expected Year of Graduation <span class="required-star">*</span> (Dropdown)</label>
-              <select name="class_year" required>
+              <label>Expected Year of Graduation (Dropdown)</label>
+              <select name="class_year">
                 <option value="">Select Expected Year</option>
                 {% for year in "2024,2025,2026,2027,2028,2029,2030,2031,2032"|make_list %}
                 {% endfor %}
@@ -1165,8 +1165,8 @@
             </div>
 
             <div class="form-group">
-              <label>Interested in Scholarships? <span class="required-star">*</span></label>
-              <select name="interested_in_scholarships" required>
+              <label>Interested in Scholarships?</label>
+              <select name="interested_in_scholarships">
                 <option value="">Select Option</option>
                 <option value="Yes" {% if profile.interested_in_scholarships == 'Yes' %}selected{% endif %}>Yes</option>
                 <option value="No" {% if profile.interested_in_scholarships == 'No' %}selected{% endif %}>No</option>
@@ -1175,8 +1175,8 @@
             </div>
 
             <div class="form-group">
-              <label>Interested in Career Counselling? <span class="required-star">*</span></label>
-              <select name="interested_in_counselling" required>
+              <label>Interested in Career Counselling?</label>
+              <select name="interested_in_counselling">
                 <option value="">Select Option</option>
                 <option value="Yes" {% if profile.interested_in_counselling == 'Yes' %}selected{% endif %}>Yes</option>
                 <option value="No" {% if profile.interested_in_counselling == 'No' %}selected{% endif %}>No</option>
@@ -1289,8 +1289,8 @@
           <div class="edit-form-grid">
 
             <div class="form-group">
-              <label>Who Are You Attending With? <span class="required-star">*</span> (Dropdown)</label>
-              <select name="attending_with" required>
+              <label>Who Are You Attending With? (Dropdown)</label>
+              <select name="attending_with">
                 <option value="">Select Option</option>
                 <option value="Parent" {% if profile.attending_with == 'Parent' %}selected{% endif %}>Parent</option>
                 <option value="Guardian" {% if profile.attending_with == 'Guardian' %}selected{% endif %}>Guardian</option>
@@ -1313,8 +1313,8 @@
             </div>
 
             <div class="form-group">
-              <label>How Did You Hear About KNOVA? <span class="required-star">*</span> (Dropdown)</label>
-              <select name="hear_about_knova" required>
+              <label>How Did You Hear About KNOVA? (Dropdown)</label>
+              <select name="hear_about_knova">
                 <option value="">Select Channel</option>
                 <option value="Social Media" {% if profile.hear_about_knova == 'Social Media' %}selected{% endif %}>Social Media</option>
                 <option value="School" {% if profile.hear_about_knova == 'School' %}selected{% endif %}>School</option>
@@ -1326,8 +1326,8 @@
             </div>
 
             <div class="form-group">
-              <label>What is Your Hobbies <span class="required-star">*</span> (Text)</label>
-              <input type="text" name="hobbies" value="{{ profile.hobbies|default:'' }}" required placeholder="e.g. Coding, Football, Music, Robotics, Debate, Chess, Reading">
+              <label>What is Your Hobbies (Text)</label>
+              <input type="text" name="hobbies" value="{{ profile.hobbies|default:'' }}" placeholder="e.g. Coding, Football, Music, Robotics, Debate, Chess, Reading">
             </div>
 
             <!-- Multi-select What would you like to explore -->
