@@ -9144,7 +9144,7 @@
 
 {% if site_config.show_map_section %}
 
-<section class="section-navigate-expo" id="map" style="padding: 85px 0; background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 40%, #f8fafc 100%); scroll-margin-top: 100px; position: relative; overflow: hidden;">
+<section class="section-navigate-expo" id="map" style="padding: 42px 0; background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 40%, #f8fafc 100%); scroll-margin-top: 100px; position: relative; overflow: hidden;">
 
   <!-- Decorative Dot Matrix Accents -->
   <div class="dot-matrix-pattern theme-blue" style="top: 35px; right: max(20px, calc((100vw - 1240px) / 2)); width: 110px; height: 110px;" aria-hidden="true"></div>
@@ -9209,13 +9209,13 @@
         position: relative;
         background: #ffffff;
         border: 1.5px solid #cbd5e1;
-        border-radius: 18px;
+        border-radius: 14px;
         overflow: hidden;
         padding: 0;
         text-align: center;
         transition: all 0.25s ease;
         box-shadow: 0 6px 20px rgba(10, 25, 54, 0.05);
-        min-height: 450px;
+        min-height: 320px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -9230,7 +9230,7 @@
       }
       .inline-map-viewport {
         width: 100%;
-        height: 500px;
+        height: 360px;
         overflow: hidden;
         position: relative;
         display: flex;
@@ -9384,8 +9384,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 9px 12px;
-        border-radius: 10px;
+        padding: 6px 10px;
+        border-radius: 8px;
         background: #ffffff;
         border: 1px solid #e2e8f0;
         transition: all 0.2s ease;
@@ -9399,13 +9399,13 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 130px;
-        min-width: 130px;
+        width: 112px;
+        min-width: 112px;
         text-align: center;
         box-sizing: border-box;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
-        padding: 3px 6px;
+        padding: 2px 6px;
         border-radius: 6px;
         flex-shrink: 0;
         white-space: nowrap;
@@ -9717,31 +9717,31 @@
       }
     </style>
 
-    <div class="map-feature-container eventor-reveal-scale" style="background: #ffffff; border: none; border-radius: 26px; padding: 40px 42px; box-shadow: 0 16px 40px -10px rgba(23, 104, 255, 0.08), 0 4px 16px rgba(10, 25, 54, 0.04); position: relative; overflow: hidden;">
+    <div class="map-feature-container eventor-reveal-scale" style="background: #ffffff; border: none; border-radius: 20px; padding: 24px 28px; box-shadow: 0 16px 40px -10px rgba(23, 104, 255, 0.08), 0 4px 16px rgba(10, 25, 54, 0.04); position: relative; overflow: hidden;">
 
       <!-- Top Header Row -->
-      <div class="map-card-header" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; flex-wrap: wrap;">
+      <div class="map-card-header" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
 
         <!-- Left: Clean Title & Updated Subtext -->
-        <div style="max-width: 680px;">
-          <h2 style="font-size: clamp(23px, 2.3vw, 30px); font-weight: 900; color: #0a1936; line-height: 1.2; margin: 0 0 8px 0; letter-spacing: -0.6px;">
+        <div style="max-width: 620px;">
+          <h2 style="font-size: clamp(20px, 2vw, 25px); font-weight: 900; color: #0a1936; line-height: 1.2; margin: 0 0 5px 0; letter-spacing: -0.5px;">
             Exhibition Layout &amp; <span style="background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Floor Plan</span>
           </h2>
-          <p style="font-size: 13.5px; color: #64748b; line-height: 1.55; margin: 0;">
+          <p style="font-size: 12.5px; color: #64748b; line-height: 1.45; margin: 0;">
             Explore the KNOVA exhibition floor plan, discover participating exhibition zones, and get a closer look at the experience awaiting you.
           </p>
         </div>
 
         <!-- Right: Prominent Fullscreen & Zoom Trigger -->
         <div class="map-header-actions" style="display: flex; align-items: center; gap: 10px;">
-          <button type="button" onclick="openLiveFloorModal()" aria-label="Expand layout preview floor plan" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%); color: #ffffff; padding: 11px 24px; border-radius: 25px; font-size: 13px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 6px 20px rgba(23,104,255,0.28); transition: transform 0.2s, box-shadow 0.2s;">
-            <i class="ti ti-maximize" style="font-size: 15px;"></i> <span>Fullscreen Layout Preview</span>
+          <button type="button" onclick="openLiveFloorModal()" aria-label="Expand layout preview floor plan" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #1768ff 0%, #0284c7 100%); color: #ffffff; padding: 8px 18px; border-radius: 25px; font-size: 12px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(23,104,255,0.25); transition: transform 0.2s, box-shadow 0.2s;">
+            <i class="ti ti-maximize" style="font-size: 14px;"></i> <span>Fullscreen Layout Preview</span>
 </button>
         </div>
       </div>
 
       <!-- 2-Column Main Layout Grid -->
-      <div class="map-interactive-grid" style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start;">
+      <div class="map-interactive-grid" style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start;">
 
         <!-- Left: Enhanced Interactive Floor Plan with Prominent Zoom & Pan -->
         <div>
@@ -9788,16 +9788,16 @@
         </div>
 
         <!-- Right: Five Key Exhibition Zones & Experience Cards -->
-        <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
 
           <!-- Five Key Exhibition Zones -->
-          <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 18px 20px;">
-            <div style="font-size: 11px; font-weight: 800; color: #475569; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px;">
+            <div style="font-size: 10.5px; font-weight: 800; color: #475569; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
               <span>Key Exhibition Zones</span>
-              <span style="font-size: 10px; color: #64748b; font-weight: 700; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 10px;">Booth Specs</span>
+              <span style="font-size: 9.5px; color: #64748b; font-weight: 700; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 7px; border-radius: 10px;">Booth Specs</span>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; flex-direction: column; gap: 5px;">
               
               <!-- 1. Shell Scheme Booth -->
               <div class="zone-spec-chip" onclick="focusAndHighlightZone('shell')" style="cursor: pointer;" title="Click to focus zone">
@@ -9857,33 +9857,33 @@
           </div>
 
           <!-- Visitors Experience Card -->
-          <div class="cta-exp-card" style="background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%); border: 1.5px solid #bfdbfe; border-radius: 18px; padding: 18px 20px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <a href="/register/" style="font-size: 15px; font-weight: 850; color: #0369a1; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                <span>Visitors Experience</span> <span style="font-size: 16px;"></span>
+          <div class="cta-exp-card" style="background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%); border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 13px 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <a href="/register/" style="font-size: 14px; font-weight: 850; color: #0369a1; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <span>Visitors Experience</span> <span style="font-size: 15px;"></span>
 </a>
-              <span style="font-size: 10.5px; font-weight: 800; background: #ffffff; color: #0284c7; padding: 2px 9px; border-radius: 12px; border: 1px solid #bae6fd;">Register for Expo</span>
+              <span style="font-size: 10px; font-weight: 800; background: #ffffff; color: #0284c7; padding: 2px 8px; border-radius: 12px; border: 1px solid #bae6fd;">Register for Expo</span>
             </div>
-            <p style="font-size: 12.5px; color: #334155; line-height: 1.55; margin: 0 0 10px 0;">
+            <p style="font-size: 11.5px; color: #334155; line-height: 1.45; margin: 0 0 6px 0;">
               Explore the KNOVA exhibition, meet leading universities, discover exciting programmes and find the opportunities that shape your future.
             </p>
-            <a href="/register/" style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: #0284c7; text-decoration: none;">
+            <a href="/register/" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #0284c7; text-decoration: none;">
               Register for Expo
 </a>
           </div>
 
           <!-- Become an Exhibitor Card -->
-          <div class="cta-exp-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 18px 20px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <a href="{% url 'portal_register_exhibitor' %}" style="font-size: 15px; font-weight: 850; color: #0f172a; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-                <span>Become an Exhibitor</span> <span style="font-size: 16px;"></span>
+          <div class="cta-exp-card" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <a href="{% url 'portal_register_exhibitor' %}" style="font-size: 14px; font-weight: 850; color: #0f172a; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                <span>Become an Exhibitor</span> <span style="font-size: 15px;"></span>
 </a>
-              <span style="font-size: 10.5px; font-weight: 800; background: #ffffff; color: #475569; padding: 2px 9px; border-radius: 12px; border: 1px solid #cbd5e1;">Exhibitor Booths</span>
+              <span style="font-size: 10px; font-weight: 800; background: #ffffff; color: #475569; padding: 2px 8px; border-radius: 12px; border: 1px solid #cbd5e1;">Exhibitor Booths</span>
             </div>
-            <p style="font-size: 12.5px; color: #475569; line-height: 1.55; margin: 0 0 10px 0;">
+            <p style="font-size: 11.5px; color: #475569; line-height: 1.45; margin: 0 0 6px 0;">
               Bring your institution closer to tomorrow's learners.
             </p>
-            <a href="{% url 'portal_register_exhibitor' %}" style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: #1768ff; text-decoration: none;">
+            <a href="{% url 'portal_register_exhibitor' %}" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #1768ff; text-decoration: none;">
               Register as Exhibitor
 </a>
           </div>
