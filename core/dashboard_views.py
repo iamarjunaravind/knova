@@ -2339,13 +2339,34 @@ def programme_delete(request, pk):
 
 @login_required(login_url='/portal/login/')
 def dashboard_registrations(request):
+    from django.db.models import Q
+    from django.db.models.functions import Lower
     from .models import Registration, EventLocation
-    registrations = Registration.objects.all().select_related('event_location')
+    from .utils import get_top_matches_for_exhibitor
+
+    search_query = (request.GET.get('q') or '').strip()
     start_date = request.GET.get('start_date')
     end_date = request.GET.get('end_date')
     role = request.GET.get('role')
     event_id = request.GET.get('event_id', '').strip()
     sort_by = request.GET.get('sort_by', '-registered_at')
+
+    matches = []
+    if hasattr(request.user, 'exhibitor_profile') and not request.user.is_superuser:
+        profile = request.user.exhibitor_profile
+        registrations = profile.interested_students.all()
+        matches = get_top_matches_for_exhibitor(profile, limit=10)
+    else:
+        registrations = Registration.objects.all().select_related('event_location')
+
+    if search_query:
+        registrations = registrations.filter(
+            Q(full_name__icontains=search_query)
+            | Q(email__icontains=search_query)
+            | Q(phone__icontains=search_query)
+            | Q(registration_id__icontains=search_query)
+            | Q(organization__icontains=search_query)
+        )
     if event_id:
         registrations = registrations.filter(event_location_id=event_id)
     if start_date:
@@ -2354,7 +2375,7 @@ def dashboard_registrations(request):
         registrations = registrations.filter(registered_at__lte=end_date)
     if role:
         registrations = registrations.filter(role=role)
-    from django.db.models.functions import Lower
+
     if sort_by == 'full_name':
         registrations = registrations.order_by(Lower('full_name'))
     elif sort_by == '-full_name':
@@ -2365,33 +2386,11 @@ def dashboard_registrations(request):
         registrations = registrations.order_by('event_location__start_date', '-registered_at')
     else:
         registrations = registrations.order_by(sort_by)
-    from .utils import get_top_matches_for_exhibitor
-    matches = []
-    if hasattr(request.user, 'exhibitor_profile') and not request.user.is_superuser:
-        profile = request.user.exhibitor_profile
-        registrations = profile.interested_students.all()
-        if event_id:
-            registrations = registrations.filter(event_location_id=event_id)
-        if start_date:
-            registrations = registrations.filter(registered_at__gte=start_date)
-        if end_date:
-            registrations = registrations.filter(registered_at__lte=end_date)
-        if role:
-            registrations = registrations.filter(role=role)
-        if sort_by == 'full_name':
-            registrations = registrations.order_by(Lower('full_name'))
-        elif sort_by == '-full_name':
-            registrations = registrations.order_by(Lower('full_name').desc())
-        elif sort_by == 'event':
-            registrations = registrations.order_by('event_location__name', '-registered_at')
-        elif sort_by == 'event_date':
-            registrations = registrations.order_by('event_location__start_date', '-registered_at')
-        else:
-            registrations = registrations.order_by(sort_by)
-        matches = get_top_matches_for_exhibitor(profile, limit=10)
+
     context = {
         'registrations': registrations,
         'matches': matches,
+        'search_query': search_query,
         'start_date': start_date,
         'end_date': end_date,
         'role': role,

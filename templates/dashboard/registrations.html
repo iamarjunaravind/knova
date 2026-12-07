@@ -71,6 +71,12 @@
 <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
   
   <form method="GET" action="{% url 'dashboard_registrations' %}" style="display: flex; gap: 8px; align-items: center; margin: 0; flex-wrap: wrap; width: 100%;">
+    <!-- User Search -->
+    <div style="position: relative; flex: 1 1 220px; min-width: 190px;">
+      <i data-feather="search" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: #64748b; pointer-events: none;"></i>
+      <input type="text" name="q" value="{{ search_query|default:'' }}" placeholder="Search name, email, phone, or ID..." aria-label="Search users" style="width: 100%; border: 1px solid #cbd5e1; padding: 6px 10px 6px 32px; border-radius: 6px; font-size: 12px; color: #0f172a; outline: none; background: #f8fafc; height: 36px; box-sizing: border-box;">
+    </div>
+
     <!-- Date Range -->
     <div style="display: inline-flex; align-items: center; gap: 4px;">
       <input type="date" name="start_date" value="{{ start_date|default:'' }}" style="border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 12px; color: #334155; outline: none; background: #f8fafc; height: 36px; box-sizing: border-box;" title="Start Date">
@@ -109,7 +115,7 @@
       <i data-feather="filter" style="width: 13px; height: 13px;"></i> Apply Filter
 </button>
 
-    {% if role or event_id or start_date or end_date or sort_by != '-registered_at' %}
+    {% if search_query or role or event_id or start_date or end_date or sort_by != '-registered_at' %}
     <a href="{% url 'dashboard_registrations' %}" style="font-size: 12px; color: #64748b; text-decoration: none; font-weight: 600; padding: 6px 10px; white-space: nowrap;">
       Reset
 </a>
