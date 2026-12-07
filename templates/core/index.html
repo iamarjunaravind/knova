@@ -6875,8 +6875,23 @@
   }
 
   .eventor-faq-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px !important;
+  }
+
+  .eventor-faq-intro,
+  .eventor-faq-right,
+  .eventor-faq-accordion-list {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .eventor-faq-question {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    word-break: break-word !important;
   }
 
   .faq-eyebrow-pill {
