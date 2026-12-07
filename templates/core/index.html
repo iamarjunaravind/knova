@@ -8265,8 +8265,51 @@
           align-items: start;
         }
         @media (max-width: 960px) {
-          .participate-ref-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
-          .participate-ref-left { border-right: none !important; padding-right: 0 !important; text-align: center; display: flex; flex-direction: column; align-items: center; }
+          .participate-ref-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+          .participate-ref-left {
+            border-right: none !important;
+            padding-right: 0 !important;
+            text-align: left !important;
+            display: grid !important;
+            grid-template-columns: 1fr auto !important;
+            grid-template-areas:
+              "kicker cta"
+              "title cta"
+              "sub sub" !important;
+            align-items: center !important;
+            column-gap: 10px !important;
+            row-gap: 3px !important;
+          }
+          .participate-ref-left .section-kicker-dash {
+            grid-area: kicker;
+            justify-content: flex-start !important;
+            margin-bottom: 0 !important;
+          }
+          .participate-ref-left .section-kicker-dash span {
+            font-size: 9.5px !important;
+            letter-spacing: 1.2px !important;
+          }
+          .participate-ref-left h3 {
+            grid-area: title;
+            font-size: 18px !important;
+            margin: 0 !important;
+            line-height: 1.15 !important;
+          }
+          .participate-ref-left .participate-subtext {
+            grid-area: sub;
+            font-size: 11px !important;
+            line-height: 1.4 !important;
+            margin: 4px 0 0 0 !important;
+            max-width: 100% !important;
+          }
+          .participate-ref-left a {
+            grid-area: cta;
+            padding: 7px 13px !important;
+            font-size: 11px !important;
+            border-radius: 9999px !important;
+            gap: 5px !important;
+            align-self: center !important;
+          }
           .steps-connector-line { display: none !important; }
           div.steps-flow-row.eventor-stagger-parent {
             display: grid !important;
