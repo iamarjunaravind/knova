@@ -262,17 +262,30 @@ h1, h2, h3, h4, h5, h6, .btn, .navlinks a {
   }
 
   @media (max-width: 768px) {
-    input, select, textarea {
-      font-size: 16px !important; /* Prevent iOS Safari auto-zoom on input focus */
-
+    body {
+      font-size: 13px;
     }
-
+    input, select, textarea {
+      font-size: 13px !important;
+    }
+    main h1, .hero-title, .page-hero h1, .about-hero h1 {
+      font-size: 22px !important;
+      line-height: 1.2 !important;
+    }
+    main h2 {
+      font-size: 18px !important;
+      line-height: 1.25 !important;
+    }
+    .page-hero p, .about-hero p {
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+    }
   }
 
   @media (max-width: 480px) {
     .btn, button.btn-primary-gradient, button.btn-secondary {
-      min-height: 44px; /* Touch-friendly tap targets */
-
+      min-height: 38px;
+      font-size: 12.5px;
     }
 
   }
