@@ -8141,7 +8141,7 @@
           </div>
 
           <!-- Right Column: 4 Connected Circular Steps -->
-          <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start;" class="steps-flow-row eventor-stagger-parent">
+          <div class="steps-flow-row eventor-stagger-parent">
             <div aria-hidden="true" class="steps-connector-line" style="position: absolute; top: 34px; left: 12%; right: 12%; height: 2px; background: #e2e8f0; z-index: 0;"></div>
 
             <!-- Step 1 -->
@@ -8195,10 +8195,26 @@
         </div>
       </div>
       <style>
+        .steps-flow-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 16px;
+          align-items: start;
+        }
         @media (max-width: 960px) {
-          .participate-ref-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .participate-ref-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
           .participate-ref-left { border-right: none !important; padding-right: 0 !important; text-align: center; display: flex; flex-direction: column; align-items: center; }
           .steps-connector-line { display: none !important; }
+          div.steps-flow-row.eventor-stagger-parent {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+          }
+          div.steps-flow-row .participate-step-item {
+            width: 100% !important;
+            min-width: 0 !important;
+          }
         }
       </style>
     </div>
