@@ -1352,6 +1352,15 @@
         .tour-card-title {
             font-size: 14.5px !important;
         }
+        .t-spec {
+            min-width: 0 !important;
+        }
+        .t-spec-val {
+            white-space: normal !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            font-size: 11px !important;
+        }
         .tour-card-actions .btn-tour-primary,
         .tour-card-actions .btn-tour-secondary {
             font-size: 11.5px !important;
@@ -1593,12 +1602,12 @@
                     <span class="btn-tour-primary" style="background:#94a3b8; border-color:#94a3b8; cursor:not-allowed; pointer-events:none;">
                         <i class="ti ti-clock-off"></i> Event Ended
 </span>
-                    {% else %}
+                    {% elif 'bahrain' in event.city|lower %}
                     <a href="{% if request.user.is_authenticated %}{% url 'my_expo' %}{% else %}{% url 'public_register' %}{% endif %}" class="btn-tour-primary">
                         <i class="ti ti-ticket"></i> {{ site_config.events_card_btn_register|default:"Register for Expo" }}
 </a>
                     {% endif %}
-                    <a href="{% url 'public_expo_map' %}" class="btn-tour-secondary" title="View floor layout">
+                    <a href="{% url 'public_expo_map' %}" class="btn-tour-secondary" title="View floor layout" {% if not event.is_ended and 'bahrain' not in event.city|lower %}style="flex: 1; justify-content: center;"{% endif %}>
                         <i class="ti ti-map"></i> {{ site_config.events_card_btn_map|default:"Floor Plan" }}
 </a>
                 </div>
