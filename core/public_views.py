@@ -3797,7 +3797,7 @@ def public_scholarships(request):
 
     # 6. Deadline Filter
     deadline_filter = request.GET.get('deadline', '').strip()
-    today = datetime.date(2026, 10, 15) # Contextual expo period
+    today = datetime.date.today()
     if deadline_filter == '30_days':
         scholarships = scholarships.filter(deadline__gte=today, deadline__lte=today + datetime.timedelta(days=35))
     elif deadline_filter == '60_days':
