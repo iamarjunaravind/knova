@@ -414,8 +414,32 @@
     border: 1.5px solid #e2e8f0;
     box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
     user-select: none;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
+    image-rendering: auto;
+  }
+
+  #expoMapViewer:fullscreen,
+  #expoMapViewer:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+  }
+  #expoMapViewer:fullscreen .map-viewport,
+  #expoMapViewer:-webkit-full-screen .map-viewport {
+    flex: 1 1 auto !important;
+    height: auto !important;
+  }
+  #expoMapViewer:fullscreen #expoFloorMapImg,
+  #expoMapViewer:-webkit-full-screen #expoFloorMapImg {
+    max-width: 96vw !important;
+    max-height: 84vh !important;
+    width: auto !important;
+    height: auto !important;
+    image-rendering: auto !important;
   }
 
   /* Vector Floor Plan SVG Interactivity */
@@ -1521,17 +1545,53 @@
     }
 
     .expo-map-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
     }
 
     .expo-map-viewer {
-      height: 480px;
+      height: 440px;
       min-height: auto;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .map-viewer-topbar {
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      padding: 10px 12px !important;
+    }
+
+    .map-status-pill {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      white-space: normal !important;
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+    }
+
+    #expoFloorMapImg {
+      max-width: 100% !important;
+      max-height: 300px !important;
+      padding: 6px !important;
+    }
+
+    .map-legend-bar {
+      flex-wrap: wrap !important;
+      gap: 6px 10px !important;
+      padding: 8px 10px !important;
+      font-size: 10px !important;
     }
 
     .expo-map-sidebar {
       height: 450px;
       min-height: auto;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
     }
 
   }
@@ -2548,7 +2608,7 @@
   }
 
   function toggleMapFullscreen() {
-    const card = document.querySelector('.expo-map-card') || document.getElementById('mapViewport');
+    const card = document.getElementById('expoMapViewer') || document.querySelector('.expo-map-card') || document.getElementById('mapViewport');
     if (!document.fullscreenElement) {
       if (card && card.requestFullscreen) {
         card.requestFullscreen();
