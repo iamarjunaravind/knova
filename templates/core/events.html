@@ -1326,22 +1326,53 @@
             padding: 4px 10px !important;
         }
         .featured-dash-card {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr) !important;
+            overflow: hidden !important;
         }
         .featured-card-media {
             height: 140px;
             min-height: 140px;
         }
-        .featured-card-body {
+        .featured-card-content {
+            min-width: 0 !important;
+            max-width: 100% !important;
             padding: 14px !important;
+            box-sizing: border-box !important;
         }
-        .featured-card-body h2,
-        .featured-card-body h3 {
+        .featured-h2-title {
             font-size: 16px !important;
+            margin-bottom: 8px !important;
         }
         .featured-specs-row {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 6px !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+            min-width: 0 !important;
+        }
+        .f-spec {
+            min-width: 0 !important;
+        }
+        .f-spec:last-child {
+            grid-column: 1 / -1 !important;
+        }
+        .f-spec-val {
+            white-space: normal !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            font-size: 11px !important;
+            line-height: 1.35 !important;
+        }
+        .featured-actions-row {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+        }
+        .featured-actions-row .btn-f-primary,
+        .featured-actions-row .btn-f-secondary {
+            flex: 1 1 0 !important;
+            justify-content: center !important;
+            font-size: 11.5px !important;
+            padding: 8px 10px !important;
+            white-space: nowrap !important;
         }
         .tour-card-banner {
             height: 130px !important;
