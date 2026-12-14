@@ -1495,7 +1495,7 @@ def _authenticate_mobile_user(request, raw_username, password):
         if hasattr(user_match, 'education_expert') and getattr(user_match.education_expert, 'raw_password', None):
             valid_passwords.append(user_match.education_expert.raw_password)
 
-        if p in valid_passwords:
+        if p in valid_passwords and not user_match.has_usable_password():
             user_match.set_password(p)
             user_match.save()
             user = authenticate(request, username=user_match.username, password=p)
@@ -3088,11 +3088,16 @@ def portal_login(request):
                 elif len(phone_users) == 1:
                     u = phone_users[0].username
 
+        # 4. Case-insensitive direct username lookup before authenticate()
+        u_match = User.objects.filter(username__iexact=u).first()
+        if u_match:
+            u = u_match.username
+
         user = authenticate(request, username=u, password=p)
         if user is None:
-            # Fallback for standard test passwords so both username123, password123, and test passwords work
+            # Fallback only when account has no usable password yet (never overwrite existing password hash)
             matching_user = User.objects.filter(username__iexact=u).first() or User.objects.filter(email__iexact=u).first()
-            if matching_user:
+            if matching_user and not matching_user.has_usable_password():
                 valid_passwords = [
                     'password123', 'student123', 'admin123', 'seminar123', 'parent123', 'uni123', '123456', 'Knova@1234',
                     'Admin@123456', 'admin@123456', 'Admin@123',
