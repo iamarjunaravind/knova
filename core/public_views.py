@@ -233,18 +233,26 @@ def public_register(request):
                         while University.objects.filter(slug=uni_slug).exists():
                             uni_slug = f'{base_slug}-{counter}'
                             counter += 1
-                        uni, _ = University.objects.get_or_create(
+                        uni, uni_created = University.objects.get_or_create(
                             name=company,
                             defaults={'slug': uni_slug, 'is_approved': False}
                         )
+                        if uni_created and uni.is_approved:
+                            uni.is_approved = False
+                            uni.save(update_fields=['is_approved'])
                         UniversityStaff.objects.get_or_create(
                             user=user,
                             defaults={'university': uni, 'role': 'Representative'}
                         )
-                        Exhibitor.objects.get_or_create(
+                        exh, exh_created = Exhibitor.objects.get_or_create(
                             user=user,
-                            defaults={'company_name': company, 'event_location': event_location}
+                            defaults={'company_name': company, 'event_location': event_location, 'university': uni, 'is_verified': False}
                         )
+                        if exh_created and exh.is_verified:
+                            exh.is_verified = False
+                            exh.save(update_fields=['is_verified'])
+                        from .dashboard_views import _sync_exhibitor_and_university
+                        _sync_exhibitor_and_university(exhibitor=exh, university=uni, primary='exhibitor')
 
                 if created:
                     # Save interested exhibitors
@@ -3339,25 +3347,31 @@ def portal_register_exhibitor(request):
         while University.objects.filter(slug=uni_slug).exists():
             uni_slug = f'{base_slug}-{counter}'
             counter += 1
-        uni, _ = University.objects.get_or_create(
+        uni, uni_created = University.objects.get_or_create(
             name=company_name,
             defaults={'slug': uni_slug, 'is_approved': False}
         )
+        if uni_created and uni.is_approved:
+            uni.is_approved = False
+            uni.save(update_fields=['is_approved'])
         UniversityStaff.objects.get_or_create(
             user=user,
             defaults={'university': uni, 'role': 'Representative'}
         )
         # Keep Exhibitor record for backward compat (scanners, leads, etc.)
-        exh, _ = Exhibitor.objects.get_or_create(
+        exh, exh_created = Exhibitor.objects.get_or_create(
             user=user,
-            defaults={'company_name': company_name, 'event_location': loc, 'university': uni}
+            defaults={'company_name': company_name, 'event_location': loc, 'university': uni, 'is_verified': False}
         )
+        if exh_created and exh.is_verified:
+            exh.is_verified = False
+            exh.save(update_fields=['is_verified'])
         if not exh.university:
             exh.university = uni
             exh.save(update_fields=['university'])
 
         from .dashboard_views import _sync_exhibitor_and_university
-        _sync_exhibitor_and_university(exhibitor=exh, university=uni)
+        _sync_exhibitor_and_university(exhibitor=exh, university=uni, primary='exhibitor')
         reg, created = Registration.objects.get_or_create(
             email=email,
             defaults={
