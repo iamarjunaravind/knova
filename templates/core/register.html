@@ -623,7 +623,7 @@
 
                 <!-- Row 2: Phone & Password -->
                 <div class="reg-two-col">
-                    <div class="reg-input-group">
+                    <div class="reg-input-group" style="grid-column: 1 / -1;">
                         <label>Mobile Number *</label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-device-mobile input-icon"></i>
@@ -631,7 +631,7 @@
                         </div>
                     </div>
                     {% if not request.user.is_authenticated %}
-                    <div class="reg-input-group">
+                    <div class="reg-input-group" style="grid-column: 1 / -1;">
                         <label>Password <span style="color: #ef4444;">*</span></label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-lock input-icon"></i>
