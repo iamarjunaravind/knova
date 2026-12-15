@@ -598,12 +598,43 @@ def dashboard_index(request):
         courses = uni.courses.all().order_by('-id') if uni else []
         scholarships = uni.scholarships.all().order_by('-id') if uni else []
         categories = CourseCategory.objects.all()
+
+        # Check exhibitor profile completeness & courses presence for onboarding alert
+        missing_profile_items = []
+        if uni:
+            u_prof = getattr(uni, 'profile', None)
+            if not u_prof or not (u_prof.location_city or '').strip() or u_prof.location_city.strip() == 'Global Campus':
+                missing_profile_items.append('City Location')
+            if not u_prof or not (u_prof.location_state_country or '').strip() or u_prof.location_state_country.strip() == 'International':
+                missing_profile_items.append('Country')
+            if not u_prof or not (u_prof.website or '').strip():
+                missing_profile_items.append('Official Website')
+            if not u_prof or not u_prof.logo:
+                missing_profile_items.append('Institution Logo')
+            if not u_prof or not (u_prof.about or '').strip() or u_prof.about.strip().startswith(f"Welcome to {uni.name}."):
+                missing_profile_items.append('About / Description')
+        elif exhibitor:
+            if not (exhibitor.country or '').strip():
+                missing_profile_items.append('Country')
+            if not (exhibitor.website or '').strip():
+                missing_profile_items.append('Official Website')
+            if not exhibitor.logo:
+                missing_profile_items.append('Institution Logo')
+            if not (exhibitor.profile_description or '').strip():
+                missing_profile_items.append('About / Description')
+
+        exhibitor_profile_incomplete = len(missing_profile_items) > 0
+        exhibitor_courses_missing = len(courses) == 0
+
         context = {
             'role': 'exhibitor',
             'display_role': 'Exhibitor',
             'profile': profile,
             'university': uni,
             'exhibitor': exhibitor,
+            'exhibitor_profile_incomplete': exhibitor_profile_incomplete,
+            'missing_profile_items': missing_profile_items,
+            'exhibitor_courses_missing': exhibitor_courses_missing,
             'event': getattr(exhibitor, 'event_location', None) or EventLocation.objects.filter(is_active=True).first(),
             'leads_count': leads_count,
             'attended_students_count': total_attended_students,
