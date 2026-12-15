@@ -65,7 +65,7 @@
     const select = document.createElement('select');
     select.className = 'knova-cc-select';
     select.setAttribute('aria-label', 'Country Code');
-    select.style.cssText = 'flex:0 0 auto; width:106px; min-height:40px; padding:8px 6px; border:1.5px solid #cbd5e1; border-radius:10px; background:#f8fafc; color:#0f172a; font-size:13px; font-weight:650; cursor:pointer;';
+    select.style.cssText = 'flex:0 0 auto; width:118px; min-width:118px; min-height:40px; padding:8px 8px 8px 10px !important; border:1.5px solid #cbd5e1; border-radius:10px; background:#f8fafc; color:#0f172a; font-size:13px; font-weight:650; cursor:pointer; box-sizing:border-box;';
 
     let hasCode = false;
     COUNTRY_CODES.forEach(item => {
