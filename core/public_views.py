@@ -267,8 +267,10 @@ def public_register(request):
                         student_matches = get_top_matches_for_student(reg, limit=3)
 
                     # Send confirmation email with profile link & Digital ID Card
-                    from .utils import send_registration_welcome_email
+                    from .utils import send_registration_welcome_email, send_exhibitor_admin_alert_email
                     send_registration_welcome_email(request, reg, matches=student_matches)
+                    if role == 'Exhibitor':
+                        send_exhibitor_admin_alert_email(request, reg, company_name=request.POST.get('company_name', ''))
 
                 if role == 'Exhibitor':
                     if user:
@@ -3388,8 +3390,9 @@ def portal_register_exhibitor(request):
                 'status': 'Confirmed'
             }
         )
-        from .utils import send_registration_welcome_email
+        from .utils import send_registration_welcome_email, send_exhibitor_admin_alert_email
         send_registration_welcome_email(request, reg)
+        send_exhibitor_admin_alert_email(request, reg, company_name=company_name)
         login(request, user)
         if next_url:
             return redirect(next_url)

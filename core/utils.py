@@ -534,3 +534,68 @@ def send_challenge_update_email(request, passport, title, detail, sync=False):
         category='challenge',
         sync=sync,
     )
+
+
+def send_exhibitor_admin_alert_email(request, registration, company_name='', sync=False):
+    """
+    Sends an immediate admin notification email to connect@knovaexpo.com (and any
+    configured registration_admin_notify_email) whenever a new Exhibitor registers.
+    """
+    if not registration:
+        return False
+
+    from django.urls import reverse
+    from django.utils.html import escape
+    from .models import SiteConfiguration, Exhibitor
+
+    inst_name = (company_name or '').strip()
+    if not inst_name:
+        exh = Exhibitor.objects.filter(user__email__iexact=registration.email).first()
+        inst_name = exh.company_name if exh else (registration.full_name or 'Exhibitor')
+
+    def _abs(route_name):
+        path = reverse(route_name)
+        if request is not None:
+            return request.build_absolute_uri(path)
+        return f"https://knovaexpo.com{path}"
+
+    exhibitors_admin_url = _abs('dashboard_exhibitors')
+    badge_id = registration.registration_id or f"KNOVA-EX-{registration.id}"
+    event_name = registration.event_location.name if getattr(registration, 'event_location', None) else 'KNOVA EXPO 2027'
+
+    config = SiteConfiguration.get_solo()
+    extra_raw = getattr(config, 'registration_admin_notify_email', '') or ''
+    recipients = ['connect@knovaexpo.com']
+    for item in extra_raw.replace(';', ',').split(','):
+        addr = item.strip()
+        if addr and '@' in addr and addr.lower() not in [r.lower() for r in recipients]:
+            recipients.append(addr)
+
+    html_message = f"""
+    <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;">
+      <div style="font-size:11px;font-weight:800;color:#1768ff;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:6px;">KNOVA EXPO 2027 &bull; Admin Alert</div>
+      <h2 style="margin:0 0 12px 0;color:#0f172a;">New Exhibitor Registration Pending Approval</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.5;margin:0 0 16px 0;">
+        A new institution / exhibitor has registered on the KNOVA portal and is awaiting admin verification before appearing on the public website.
+      </p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin-bottom:18px;font-size:13.5px;color:#0f172a;line-height:1.7;">
+        <div><strong>Institution / Company:</strong> {escape(inst_name)}</div>
+        <div><strong>Representative Name:</strong> {escape(registration.full_name or '')}</div>
+        <div><strong>Official Email:</strong> <a href="mailto:{escape(registration.email or '')}" style="color:#1768ff;">{escape(registration.email or '')}</a></div>
+        <div><strong>Contact Phone:</strong> {escape(registration.phone or 'Not provided')}</div>
+        <div><strong>Exhibitor ID:</strong> <code>{escape(badge_id)}</code></div>
+        <div><strong>Edition / Event:</strong> {escape(event_name)}</div>
+        <div><strong>Verification Status:</strong> <span style="color:#d97706;font-weight:700;">Pending Admin Approval</span></div>
+      </div>
+      <p style="margin:20px 0 8px 0;">
+        <a href="{exhibitors_admin_url}" style="display:inline-block;background:#1768ff;color:#ffffff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;">Review &amp; Approve Exhibitor &rarr;</a>
+      </p>
+    </div>
+    """
+    return send_knova_email(
+        subject=f"New Exhibitor Registration: {inst_name} ({badge_id})",
+        html_message=html_message,
+        to_emails=recipients,
+        category='registration',
+        sync=sync,
+    )
