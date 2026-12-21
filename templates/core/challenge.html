@@ -3586,9 +3586,9 @@
           <span style="font-size: 32px; font-weight: 850; color: #38bdf8; letter-spacing: -0.5px;">2027</span>
         </div>
 
-        <!-- Elite Pass Tag -->
+        <!-- Pass Tag -->
         <div style="background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 9999px; padding: 3px 12px; font-size: 10.5px; font-weight: 850; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px;">
-          &#9733; ELITE PASS &bull; UNLIMITED ACCESS &#9733;
+          {% if passport.is_elite_pass %}&#9733; ELITE PASS &bull; UNLIMITED ACCESS &#9733;{% else %}&#9733; OFFICIAL EXPO PASS &#9733;{% endif %}
         </div>
 
         <!-- Student Name -->
@@ -3608,7 +3608,7 @@
 
         <!-- Role -->
         <div style="font-size: 16px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #ffffff; margin: 0 0 6px 0; line-height: 1;">
-          STUDENT &bull; ELITE
+          {% if passport.is_elite_pass %}STUDENT &bull; ELITE{% else %}STUDENT{% endif %}
         </div>
 
         <!-- Student ID Badge Pill -->
@@ -3619,7 +3619,7 @@
 
         <!-- Access Verification Tag -->
         <div style="font-size: 10.5px; font-weight: 750; color: #6ee7b7; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); padding: 3px 10px; border-radius: 9999px; letter-spacing: 0.4px;">
-          &#10003; UNLIMITED UNIVERSITY BOOTH ACCESS ACTIVE
+          {% if passport.is_elite_pass %}&#10003; UNLIMITED UNIVERSITY BOOTH ACCESS ACTIVE{% else %}&#10003; FAST-TRACK VERIFIED PASS{% endif %}
         </div>
 
       </div>
@@ -5239,7 +5239,7 @@
   }
 
   function openBadgeQrModal() {
-    openModal('badgeQrModal');
+    openModal('eliteIdCardModal');
   }
 
   function openSeminarQrModal() {
