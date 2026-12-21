@@ -869,16 +869,9 @@
             <label>Country of Residence *</label>
             <select name="country_of_residence" required>
               <option value="">Select Country</option>
-              <option value="Bahrain" {% if profile.country_of_residence == 'Bahrain' %}selected{% endif %}>Bahrain</option>
-              <option value="Saudi Arabia" {% if profile.country_of_residence == 'Saudi Arabia' %}selected{% endif %}>Saudi Arabia</option>
-              <option value="United Arab Emirates" {% if profile.country_of_residence == 'United Arab Emirates' %}selected{% endif %}>United Arab Emirates</option>
-              <option value="Qatar" {% if profile.country_of_residence == 'Qatar' %}selected{% endif %}>Qatar</option>
-              <option value="Kuwait" {% if profile.country_of_residence == 'Kuwait' %}selected{% endif %}>Kuwait</option>
-              <option value="Oman" {% if profile.country_of_residence == 'Oman' %}selected{% endif %}>Oman</option>
-              <option value="India" {% if profile.country_of_residence == 'India' %}selected{% endif %}>India</option>
-              <option value="United Kingdom" {% if profile.country_of_residence == 'United Kingdom' %}selected{% endif %}>United Kingdom</option>
-              <option value="United States" {% if profile.country_of_residence == 'United States' %}selected{% endif %}>United States</option>
-              <option value="Other" {% if profile.country_of_residence == 'Other' %}selected{% endif %}>Other</option>
+              {% for c in all_countries %}
+                <option value="{{ c.name }}" {% if profile.country_of_residence|lower == c.name|lower %}selected{% endif %}>{{ c.name }}</option>
+              {% endfor %}
             </select>
           </div>
         </div>

@@ -954,24 +954,9 @@
               <label>Country of Residence (Dropdown)</label>
               <select name="country_of_residence">
                 <option value="">Select Country</option>
-                <option value="India" {% if profile.country_of_residence|lower == 'india' %}selected{% endif %}>India</option>
-                <option value="United Arab Emirates" {% if profile.country_of_residence|lower == 'united arab emirates' or profile.country_of_residence|lower == 'uae' %}selected{% endif %}>United Arab Emirates</option>
-                <option value="Bahrain" {% if profile.country_of_residence|lower == 'bahrain' %}selected{% endif %}>Bahrain</option>
-                <option value="Saudi Arabia" {% if profile.country_of_residence|lower == 'saudi arabia' %}selected{% endif %}>Saudi Arabia</option>
-                <option value="Oman" {% if profile.country_of_residence|lower == 'oman' %}selected{% endif %}>Oman</option>
-                <option value="Qatar" {% if profile.country_of_residence|lower == 'qatar' %}selected{% endif %}>Qatar</option>
-                <option value="Kuwait" {% if profile.country_of_residence|lower == 'kuwait' %}selected{% endif %}>Kuwait</option>
-                <option value="United Kingdom" {% if profile.country_of_residence|lower == 'united kingdom' or profile.country_of_residence|lower == 'uk' %}selected{% endif %}>United Kingdom</option>
-                <option value="United States" {% if profile.country_of_residence|lower == 'united states' or profile.country_of_residence|lower == 'usa' %}selected{% endif %}>United States</option>
-                <option value="Canada" {% if profile.country_of_residence|lower == 'canada' %}selected{% endif %}>Canada</option>
-                <option value="Australia" {% if profile.country_of_residence|lower == 'australia' %}selected{% endif %}>Australia</option>
-                <option value="Germany" {% if profile.country_of_residence|lower == 'germany' %}selected{% endif %}>Germany</option>
-                <option value="Singapore" {% if profile.country_of_residence|lower == 'singapore' %}selected{% endif %}>Singapore</option>
-                <option value="Malaysia" {% if profile.country_of_residence|lower == 'malaysia' %}selected{% endif %}>Malaysia</option>
-                <option value="Other" {% if profile.country_of_residence|lower == 'other' %}selected{% endif %}>Other</option>
-                {% if profile.country_of_residence and profile.country_of_residence|lower != 'india' and profile.country_of_residence|lower != 'united arab emirates' and profile.country_of_residence|lower != 'uae' and profile.country_of_residence|lower != 'bahrain' and profile.country_of_residence|lower != 'saudi arabia' and profile.country_of_residence|lower != 'oman' and profile.country_of_residence|lower != 'qatar' and profile.country_of_residence|lower != 'kuwait' and profile.country_of_residence|lower != 'united kingdom' and profile.country_of_residence|lower != 'uk' and profile.country_of_residence|lower != 'united states' and profile.country_of_residence|lower != 'usa' and profile.country_of_residence|lower != 'canada' and profile.country_of_residence|lower != 'australia' and profile.country_of_residence|lower != 'germany' and profile.country_of_residence|lower != 'singapore' and profile.country_of_residence|lower != 'malaysia' and profile.country_of_residence|lower != 'other' %}
-                  <option value="{{ profile.country_of_residence }}" selected>{{ profile.country_of_residence }}</option>
-                {% endif %}
+                {% for c in all_countries %}
+                  <option value="{{ c.name }}" {% if profile.country_of_residence|lower == c.name|lower %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
               </select>
             </div>
 

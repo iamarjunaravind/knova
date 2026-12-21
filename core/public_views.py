@@ -3192,6 +3192,7 @@ def portal_register(request):
 
 
 def portal_register_student(request):
+    from .models import Country
     next_url = request.GET.get('next') or request.POST.get('next')
     if request.method == 'POST':
         full_name = (request.POST.get('full_name') or '').strip()
@@ -3202,7 +3203,9 @@ def portal_register_student(request):
 
         def _stu_err(msg):
             return render(request, 'core/portal_register_student.html', {
-                'error': msg, 'full_name': full_name, 'email': email, 'phone': phone, 'next': next_url
+                'error': msg, 'full_name': full_name, 'email': email, 'phone': phone,
+                'preferred_country': preferred_country, 'next': next_url,
+                'all_countries': Country.objects.filter(is_active=True).order_by('name'),
             })
         if not email or not password or not full_name:
             return _stu_err('Please fill in all required fields.')
@@ -3244,7 +3247,10 @@ def portal_register_student(request):
             return redirect(next_url)
         return redirect('dashboard_index')
 
-    return render(request, 'core/portal_register_student.html', {'next': next_url})
+    return render(request, 'core/portal_register_student.html', {
+        'next': next_url,
+        'all_countries': Country.objects.filter(is_active=True).order_by('name'),
+    })
 
 
 def portal_register_parent(request):
