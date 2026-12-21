@@ -43,10 +43,31 @@
     return { code: '+973', local: val };
   }
 
+  function ensurePhoneStyles() {
+    if (document.getElementById('knovaPhoneStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'knovaPhoneStyles';
+    style.textContent = [
+      '.knova-phone-wrap { display:flex !important; align-items:stretch !important; gap:8px !important; width:100% !important; }',
+      '.input-icon-wrap .knova-phone-wrap select.knova-cc-select, .knova-phone-wrap select.knova-cc-select {',
+      '  flex:0 0 auto !important; width:112px !important; min-width:112px !important; max-width:112px !important;',
+      '  min-height:40px !important; padding:8px 24px 8px 10px !important; background-position:right 8px center !important;',
+      '  text-align:left !important; border:1.5px solid #cbd5e1 !important; border-radius:10px !important;',
+      '  background-color:#f8fafc !important; color:#0f172a !important; font-size:13px !important; font-weight:650 !important;',
+      '  cursor:pointer !important; box-sizing:border-box !important;',
+      '}',
+      '.input-icon-wrap .knova-phone-wrap input, .knova-phone-wrap input {',
+      '  flex:1 1 auto !important; min-width:0 !important; padding-left:12px !important;',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
   function enhancePhoneInput(input) {
     if (!input || input.dataset.ccEnhanced === '1') return;
     if (input.type === 'hidden') return;
     input.dataset.ccEnhanced = '1';
+    ensurePhoneStyles();
 
     const parsed = parseExistingPhone(input.value);
 
@@ -60,12 +81,10 @@
 
     const wrapper = document.createElement('div');
     wrapper.className = 'knova-phone-wrap';
-    wrapper.style.cssText = 'display:flex; align-items:stretch; gap:6px; width:100%;';
 
     const select = document.createElement('select');
     select.className = 'knova-cc-select';
     select.setAttribute('aria-label', 'Country Code');
-    select.style.cssText = 'flex:0 0 auto; width:118px; min-width:118px; min-height:40px; padding:8px 8px 8px 10px !important; border:1.5px solid #cbd5e1; border-radius:10px; background:#f8fafc; color:#0f172a; font-size:13px; font-weight:650; cursor:pointer; box-sizing:border-box;';
 
     let hasCode = false;
     COUNTRY_CODES.forEach(item => {
