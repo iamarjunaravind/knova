@@ -1792,6 +1792,70 @@ window.addEventListener('click', function(e) {
     #coursesSection h3, #scholarshipsSection h3 {
       font-size: 15.5px !important;
     }
+    #coursesSection > div:first-child,
+    #scholarshipsSection > div:first-child {
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+      padding-bottom: 12px !important;
+    }
+    #coursesSection > div:first-child > div:last-child,
+    #scholarshipsSection > div:first-child > div:last-child,
+    #coursesSection > div:first-child > div:last-child button,
+    #scholarshipsSection > div:first-child > div:last-child button {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+    #coursesSection table,
+    #scholarshipsSection table,
+    #coursesSection tbody,
+    #scholarshipsSection tbody,
+    #coursesSection tr,
+    #scholarshipsSection tr {
+      display: block !important;
+      width: 100% !important;
+    }
+    #coursesSection thead,
+    #scholarshipsSection thead {
+      display: none !important;
+    }
+    #coursesSection tbody tr,
+    #scholarshipsSection tbody tr {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-sizing: border-box !important;
+    }
+    #coursesSection tbody tr:has(td[colspan]),
+    #scholarshipsSection tbody tr:has(td[colspan]) {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    #coursesSection td,
+    #scholarshipsSection td {
+      display: block !important;
+      width: 100% !important;
+      padding: 4px 0 !important;
+      text-align: left !important;
+      box-sizing: border-box !important;
+      white-space: normal !important;
+    }
+    #coursesSection td[colspan],
+    #scholarshipsSection td[colspan] {
+      padding: 18px 8px !important;
+      text-align: center !important;
+    }
+    #coursesSection td:last-child > div,
+    #scholarshipsSection td:last-child > div {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      width: 100%;
+      justify-content: flex-start !important;
+    }
     #addCourseModalIndex > div, #addScholarshipModalIndex > div {
       padding: 16px !important;
     }
