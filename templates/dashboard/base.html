@@ -1699,6 +1699,7 @@
       <li><a href="{% url 'dashboard_courses' %}" class="nav-item {% block nav_uni_courses %}{% endblock %}" id="navUniCourses"><i data-feather="book-open" style="width:18px; height:18px; color:#8b5cf6;"></i> Courses & Degrees</a></li>
       <li><a href="{% url 'dashboard_index' %}#scholarshipsSection" class="nav-item {% block nav_uni_scholarships %}{% endblock %}"><i data-feather="award" style="width:18px; height:18px; color:#f59e0b;"></i> Scholarships</a></li>
       <li><a href="{% url 'university_staff_edit' %}" class="nav-item {% block nav_uni_content %}{% endblock %}"><i data-feather="edit-3" style="width:18px; height:18px; color:#f59e0b;"></i> Edit University Page</a></li>
+      <li><a href="{% url 'dashboard_index' %}#exhibitorIdCard" class="nav-item" onclick="var m=document.getElementById('exhibitorIdCardModal'); if(m){ event.preventDefault(); m.style.display='flex'; }"><i data-feather="credit-card" style="width:18px; height:18px; color:#7c3aed;"></i> Exhibitor ID Card</a></li>
       <li><a href="{% url 'dashboard_messages' %}" class="nav-item {% block nav_exh_messages %}{% endblock %}"><i data-feather="message-circle" style="width:18px; height:18px;"></i> Student Messages</a></li>
       {% if user_university and user_university.slug %}
       <li><a href="{% url 'university_detail' user_university.slug %}" target="_blank" class="nav-item" style="color:#1768ff;"><i data-feather="external-link" style="width:18px; height:18px;"></i> View Public Page</a></li>

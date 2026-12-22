@@ -626,12 +626,34 @@ def dashboard_index(request):
         exhibitor_profile_incomplete = len(missing_profile_items) > 0
         exhibitor_courses_missing = len(courses) == 0
 
+        # Exhibitor Digital ID Card & QR Badge
+        exhibitor_reg = None
+        if request.user.email:
+            exhibitor_reg = Registration.objects.filter(email__iexact=request.user.email, role__iexact='Exhibitor').first() or Registration.objects.filter(email__iexact=request.user.email).first()
+        if exhibitor_reg:
+            if not exhibitor_reg.registration_id or not exhibitor_reg.registration_id.startswith('KNOVA-EX-'):
+                from .utils import generate_unique_attendee_id
+                exhibitor_reg.registration_id = generate_unique_attendee_id('Exhibitor')
+                Registration.objects.filter(pk=exhibitor_reg.pk).update(registration_id=exhibitor_reg.registration_id)
+            exhibitor_badge_id = exhibitor_reg.registration_id
+        else:
+            exhibitor_badge_id = f"KNOVA-EX-{request.user.id:05d}"
+
+        import qrcode, io, base64
+        ex_qr = qrcode.make(exhibitor_badge_id)
+        ex_buf = io.BytesIO()
+        ex_qr.save(ex_buf, format="PNG")
+        exhibitor_qr_base64 = base64.b64encode(ex_buf.getvalue()).decode('utf-8')
+
         context = {
             'role': 'exhibitor',
             'display_role': 'Exhibitor',
             'profile': profile,
             'university': uni,
             'exhibitor': exhibitor,
+            'exhibitor_registration': exhibitor_reg,
+            'exhibitor_badge_id': exhibitor_badge_id,
+            'exhibitor_qr_base64': exhibitor_qr_base64,
             'exhibitor_profile_incomplete': exhibitor_profile_incomplete,
             'missing_profile_items': missing_profile_items,
             'exhibitor_courses_missing': exhibitor_courses_missing,
