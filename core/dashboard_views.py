@@ -7245,38 +7245,52 @@ def dashboard_exhibitor_exams(request):
     all_scholarships = Scholarship.objects.select_related('university').all()
 
     # Query all completed & published student exam results for Admin and Exhibitors
-    completed_attempts = ExamAttempt.objects.filter(
+    raw_attempts = ExamAttempt.objects.filter(
         status='Completed'
     ).select_related(
         'registration__student__user',
         'registration__student',
         'registration__exam'
-    ).order_by('-end_time', '-id')
+    ).order_by('-is_passed', '-end_time', '-id')
 
-    total_attempts_all = completed_attempts.count()
-    total_passed_all = completed_attempts.filter(is_passed=True).count()
+    # Keep only one entry per (student, exam): qualified attempt first, otherwise latest attempt
+    seen_pairs = set()
+    unique_attempts = []
+    for att in raw_attempts:
+        key = (att.registration.student_id, att.registration.exam_id)
+        if key not in seen_pairs:
+            seen_pairs.add(key)
+            unique_attempts.append(att)
+
+    total_attempts_all = len(unique_attempts)
+    total_passed_all = sum(1 for a in unique_attempts if a.is_passed)
 
     query = (request.GET.get('q') or '').strip()
     status_filter = (request.GET.get('status') or '').strip().lower()
+    completed_attempts = unique_attempts
     if query:
-        from django.db.models import Q
+        q_lower = query.lower()
         import re
-        q_filter = (
-            Q(registration__student__user__first_name__icontains=query)
-            | Q(registration__student__user__last_name__icontains=query)
-            | Q(registration__student__user__username__icontains=query)
-            | Q(registration__student__user__email__icontains=query)
-            | Q(registration__exam__title__icontains=query)
-        )
         digits = re.findall(r'\d+', query)
-        if digits:
-            num = int(digits[-1])
-            q_filter |= Q(registration__student__user__id=num) | Q(id=num)
-        completed_attempts = completed_attempts.filter(q_filter)
+        digit_num = int(digits[-1]) if digits else None
+        filtered = []
+        for att in completed_attempts:
+            u = att.registration.student.user
+            haystack = ' '.join([
+                u.get_full_name() or '',
+                u.username or '',
+                u.email or '',
+                att.registration.exam.title or '',
+                f"KNOVA-STU-{u.id:03d}",
+                f"KNOVA-CBT-{att.id:04d}",
+            ]).lower()
+            if q_lower in haystack or (digit_num is not None and (u.id == digit_num or att.id == digit_num)):
+                filtered.append(att)
+        completed_attempts = filtered
     if status_filter == 'qualified':
-        completed_attempts = completed_attempts.filter(is_passed=True)
+        completed_attempts = [a for a in completed_attempts if a.is_passed]
     elif status_filter == 'not_qualified':
-        completed_attempts = completed_attempts.filter(is_passed=False)
+        completed_attempts = [a for a in completed_attempts if not a.is_passed]
 
     context = {
         'exams': exams,

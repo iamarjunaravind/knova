@@ -328,19 +328,19 @@
     </div>
 
     <!-- Search & Qualification Filter Bar -->
-    <form method="GET" action="" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
-        <div style="position:relative; flex:1 1 240px; min-width:200px;">
-            <i data-feather="search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#64748b;"></i>
-            <input type="text" id="examCandidateSearch" name="q" value="{{ query|default:'' }}" placeholder="Search student by name, email, KNOVA ID or roll no..." style="width:100%; padding:9px 12px 9px 36px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; box-sizing:border-box;">
+    <form method="GET" action="" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; background:#f8fafc; padding:10px 12px; border-radius:12px; border:1px solid #e2e8f0;">
+        <div style="position:relative; flex:1 1 260px; min-width:200px;">
+            <i data-feather="search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#64748b; pointer-events:none;"></i>
+            <input type="text" id="examCandidateSearch" name="q" value="{{ query|default:'' }}" placeholder="Search student by name, email, KNOVA ID or roll no..." style="width:100%; padding:9px 12px 9px 38px !important; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; background:#ffffff; box-sizing:border-box;">
         </div>
-        <select name="status" style="padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; background:#fff; font-weight:600;">
+        <select name="status" style="width:auto !important; min-width:155px; padding:9px 12px !important; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; background:#ffffff; font-weight:600;">
             <option value="">All Statuses</option>
             <option value="qualified" {% if status_filter == 'qualified' %}selected{% endif %}>Qualified Only</option>
             <option value="not_qualified" {% if status_filter == 'not_qualified' %}selected{% endif %}>Not Qualified Only</option>
         </select>
-        <button type="submit" style="background:#1768ff; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer;">Search</button>
+        <button type="submit" style="background:#1768ff; color:#ffffff; border:none; padding:9px 18px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;">Search</button>
         {% if query or status_filter %}
-        <a href="{% url 'dashboard_exhibitor_exams' %}" style="background:#f1f5f9; color:#475569; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:13px; font-weight:700;">Reset</a>
+        <a href="{% url 'dashboard_exhibitor_exams' %}" style="background:#e2e8f0; color:#334155; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:13px; font-weight:700; white-space:nowrap;">Reset</a>
         {% endif %}
     </form>
 
