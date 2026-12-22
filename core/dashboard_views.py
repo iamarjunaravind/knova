@@ -7252,17 +7252,45 @@ def dashboard_exhibitor_exams(request):
         'registration__student',
         'registration__exam'
     ).order_by('-end_time', '-id')
+
+    total_attempts_all = completed_attempts.count()
+    total_passed_all = completed_attempts.filter(is_passed=True).count()
+
+    query = (request.GET.get('q') or '').strip()
+    status_filter = (request.GET.get('status') or '').strip().lower()
+    if query:
+        from django.db.models import Q
+        import re
+        q_filter = (
+            Q(registration__student__user__first_name__icontains=query)
+            | Q(registration__student__user__last_name__icontains=query)
+            | Q(registration__student__user__username__icontains=query)
+            | Q(registration__student__user__email__icontains=query)
+            | Q(registration__exam__title__icontains=query)
+        )
+        digits = re.findall(r'\d+', query)
+        if digits:
+            num = int(digits[-1])
+            q_filter |= Q(registration__student__user__id=num) | Q(id=num)
+        completed_attempts = completed_attempts.filter(q_filter)
+    if status_filter == 'qualified':
+        completed_attempts = completed_attempts.filter(is_passed=True)
+    elif status_filter == 'not_qualified':
+        completed_attempts = completed_attempts.filter(is_passed=False)
+
     context = {
         'exams': exams,
         'all_scholarships': all_scholarships,
         'is_admin': is_admin,
         'is_exhibitor': is_exhibitor,
         'completed_attempts': completed_attempts,
+        'query': query,
+        'status_filter': status_filter,
         'total_exams': exams.count(),
         'total_questions': ExamQuestion.objects.count(),
         'total_registrations': ExamRegistration.objects.count(),
-        'total_attempts': completed_attempts.count(),
-        'total_passed': completed_attempts.filter(is_passed=True).count(),
+        'total_attempts': total_attempts_all,
+        'total_passed': total_passed_all,
     }
 
     return render(request, 'dashboard/exhibitor_exams.html', context)

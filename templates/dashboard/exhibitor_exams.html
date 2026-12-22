@@ -314,10 +314,10 @@
             </div>
             <div>
                 <h3 style="margin:0; font-size:17px; font-weight:800; color:#0f172a;">
-                    Published Candidate Exam Results ({{ completed_attempts|length }})
+                    {% if is_admin %}Published Candidate Exam Results{% else %}Candidate Qualification Status{% endif %} ({{ completed_attempts|length }})
                 </h3>
                 <p style="margin:2px 0 0; font-size:12.5px; color:#64748b;">
-                    Official scored results published on exam completion. Available for review and student verification.
+                    {% if is_admin %}Official scored results published on exam completion. Available for review and student verification.{% else %}Verify whether a student has qualified in the KNOVA assessment.{% endif %}
                 </p>
             </div>
         </div>
@@ -327,21 +327,38 @@
 </span>
     </div>
 
+    <!-- Search & Qualification Filter Bar -->
+    <form method="GET" action="" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
+        <div style="position:relative; flex:1 1 240px; min-width:200px;">
+            <i data-feather="search" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#64748b;"></i>
+            <input type="text" id="examCandidateSearch" name="q" value="{{ query|default:'' }}" placeholder="Search student by name, email, KNOVA ID or roll no..." style="width:100%; padding:9px 12px 9px 36px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; box-sizing:border-box;">
+        </div>
+        <select name="status" style="padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:9px; font-size:13px; color:#0f172a; background:#fff; font-weight:600;">
+            <option value="">All Statuses</option>
+            <option value="qualified" {% if status_filter == 'qualified' %}selected{% endif %}>Qualified Only</option>
+            <option value="not_qualified" {% if status_filter == 'not_qualified' %}selected{% endif %}>Not Qualified Only</option>
+        </select>
+        <button type="submit" style="background:#1768ff; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer;">Search</button>
+        {% if query or status_filter %}
+        <a href="{% url 'dashboard_exhibitor_exams' %}" style="background:#f1f5f9; color:#475569; text-decoration:none; padding:9px 14px; border-radius:9px; font-size:13px; font-weight:700;">Reset</a>
+        {% endif %}
+    </form>
+
     <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:13px;">
+        <table id="examCandidatesTable" style="width:100%; border-collapse:collapse; text-align:left; font-size:13px;">
             <thead>
                 <tr style="border-bottom:1.5px solid #e2e8f0; background:#f8fafc; color:#64748b; font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;">
                     <th style="padding:12px 14px;">Candidate &amp; KNOVA User ID</th>
                     <th style="padding:12px 14px;">Exam &amp; Roll No.</th>
-                    <th style="padding:12px 14px;">Score / Marks</th>
-                    <th style="padding:12px 14px;">Evaluation Status</th>
+                    {% if is_admin %}<th style="padding:12px 14px;">Score / Marks</th>{% endif %}
+                    <th style="padding:12px 14px;">Qualification Status</th>
                     <th style="padding:12px 14px;">Completed At</th>
-                    <th style="padding:12px 14px; text-align:right;">Scorecard</th>
+                    {% if is_admin %}<th style="padding:12px 14px; text-align:right;">Scorecard</th>{% endif %}
                 </tr>
             </thead>
             <tbody>
                 {% for att in completed_attempts %}
-                <tr style="border-bottom:1px solid #f1f5f9; transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
+                <tr class="exam-candidate-row" style="border-bottom:1px solid #f1f5f9; transition:background 0.15s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'">
                     <td style="padding:14px;">
                         <div style="display:flex; align-items:center; gap:10px;">
                             <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #1768ff, #6366f1); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;">
@@ -370,6 +387,7 @@
                         </div>
                     </td>
 
+                    {% if is_admin %}
                     <td style="padding:14px;">
                         <div style="font-weight:850; font-size:15px; color:#0f172a;">
                             {{ att.score|default:0 }} <span style="font-size:11px; font-weight:600; color:#64748b;">/ {{ att.registration.exam.total_marks }}</span>
@@ -378,15 +396,16 @@
                             Pass mark: {{ att.registration.exam.passing_marks }}
                         </div>
                     </td>
+                    {% endif %}
 
                     <td style="padding:14px;">
                         {% if att.is_passed %}
                         <span style="display:inline-flex; align-items:center; gap:4px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:4px 10px; border-radius:12px; font-size:11.5px; font-weight:800;">
-                            &#10003; Qualified / Passed
+                            &#10003; Qualified
 </span>
                         {% else %}
-                        <span style="display:inline-flex; align-items:center; gap:4px; background:#fffbeb; color:#b45309; border:1px solid #fde68a; padding:4px 10px; border-radius:12px; font-size:11.5px; font-weight:800;">
-                            Needs Improvement
+                        <span style="display:inline-flex; align-items:center; gap:4px; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:4px 10px; border-radius:12px; font-size:11.5px; font-weight:800;">
+                            &times; Not Qualified
 </span>
                         {% endif %}
                     </td>
@@ -396,17 +415,19 @@
                         <div style="font-size:11px; color:#94a3b8;">{{ att.end_time|date:"h:i A" }}</div>
                     </td>
 
+                    {% if is_admin %}
                     <td style="padding:14px; text-align:right;">
                         <a href="{% url 'dashboard_exam_result' att.id %}" target="_blank" class="btn" style="background:#1768ff; color:#ffffff; font-weight:700; font-size:12px; padding:7px 14px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:5px; box-shadow:0 2px 8px rgba(23,104,255,0.25);">
                             <i data-feather="file-text" style="width:13px; height:13px;"></i> View Result Sheet
 </a>
                     </td>
+                    {% endif %}
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="6" style="padding:36px; text-align:center; color:#64748b; font-size:13.5px;">
+                    <td colspan="{% if is_admin %}6{% else %}4{% endif %}" style="padding:36px; text-align:center; color:#64748b; font-size:13.5px;">
                         <i data-feather="clipboard" style="width:28px; height:28px; color:#94a3b8; display:block; margin:0 auto 8px;"></i>
-                        No completed exam results yet. When candidates finish their examinations, their verified score sheets appear here automatically.
+                        No matching candidate records found.
                     </td>
                 </tr>
                 {% endfor %}
@@ -414,4 +435,16 @@
         </table>
     </div>
 </div>
+<script>
+(function() {
+  var inp = document.getElementById('examCandidateSearch');
+  if (!inp) return;
+  inp.addEventListener('input', function() {
+    var q = inp.value.trim().toLowerCase();
+    document.querySelectorAll('#examCandidatesTable tbody tr.exam-candidate-row').forEach(function(tr) {
+      tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+    });
+  });
+})();
+</script>
 {% endblock %}
