@@ -3408,8 +3408,41 @@ def global_search(request):
     query = request.GET.get('q', '').strip()
     scope = request.GET.get('scope', '').strip().lower()
 
-    from .models import University, Course, CourseCategory, Exhibitor, Scholarship, EventLocation, Speaker, Sponsor, ProgrammeSession
+    from .models import University, Course, CourseCategory, Exhibitor, Scholarship, EventLocation, Speaker, Sponsor, ProgrammeSession, Registration
     results = []
+
+    # 0. SCOPE: STUDENTS (Exhibitor / Staff / Admin Student Search)
+    if scope == 'students':
+        if not request.user.is_authenticated or not (
+            request.user.is_superuser
+            or request.user.is_staff
+            or hasattr(request.user, 'exhibitor_profile')
+            or hasattr(request.user, 'university_staff')
+            or hasattr(request.user, 'exhibitor_staff_profile')
+        ):
+            return JsonResponse({'results': []})
+        stu_qs = Registration.objects.filter(role__iexact='Student')
+        if query:
+            stu_qs = stu_qs.filter(
+                Q(full_name__icontains=query)
+                | Q(email__icontains=query)
+                | Q(phone__icontains=query)
+                | Q(registration_id__icontains=query)
+                | Q(preferred_country__icontains=query)
+                | Q(preferred_program__icontains=query)
+            )
+        for s in stu_qs.order_by('-id')[:10]:
+            sid = s.registration_id or f"KNOVA-ST-{s.id}"
+            dest = f" • {s.preferred_country}" if s.preferred_country else ""
+            results.append({
+                'type': 'Student',
+                'title': f"{s.full_name} ({sid})",
+                'subtitle': f"{s.email} • {s.phone or 'No phone'}{dest}",
+                'query_val': s.full_name,
+                'url': f"{reverse('dashboard_exhibitor_leads')}?q={urllib.parse.quote(s.registration_id or s.full_name)}",
+                'icon': 'ti ti-user'
+            })
+        return JsonResponse({'results': results})
 
     # 1. SCOPE: SCHOLARSHIPS
     if scope == 'scholarships':

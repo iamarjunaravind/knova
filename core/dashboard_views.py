@@ -4354,12 +4354,23 @@ def dashboard_exhibitor_leads(request):
     if not profile:
         return redirect('dashboard_index')
     leads = profile.captured_leads.filter(scanned_registration__role__iexact='Student').select_related('scanned_registration').order_by('-scanned_at')
+    query = (request.GET.get('q') or '').strip()
+    if query:
+        from django.db.models import Q
+        leads = leads.filter(
+            Q(scanned_registration__full_name__icontains=query)
+            | Q(scanned_registration__email__icontains=query)
+            | Q(scanned_registration__phone__icontains=query)
+            | Q(scanned_registration__registration_id__icontains=query)
+            | Q(notes__icontains=query)
+        )
     all_exhibitors = Exhibitor.objects.all() if (request.user.is_superuser or request.user.is_staff) else None
 
     return render(request, 'dashboard/exhibitor_leads.html', {
         'profile': profile,
         'role': 'exhibitor',
         'leads': leads,
+        'query': query,
         'all_exhibitors': all_exhibitors
     })
 

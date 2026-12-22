@@ -1753,9 +1753,15 @@
       </div>
     </div>
     <div class="topbar-center">
+      {% if request.user|has_role:'university' or request.user|has_role:'exhibitor' %}
+      <form class="topbar-search" id="topbarSearchForm" action="{% url 'dashboard_exhibitor_leads' %}" method="GET" autocomplete="off" data-scope="students">
+        <i data-feather="search" style="width:16px; height:16px; flex-shrink: 0;"></i>
+        <input type="text" id="topbarSearchInput" name="q" placeholder="Search students by name, email, phone or ID..." value="{{ query|default:'' }}" autocomplete="off">
+      {% else %}
       <form class="topbar-search" id="topbarSearchForm" action="{% url 'dashboard_search' %}" method="GET" autocomplete="off">
         <i data-feather="search" style="width:16px; height:16px; flex-shrink: 0;"></i>
         <input type="text" id="topbarSearchInput" name="q" placeholder="Search scholarships, exhibitors, courses..." value="{{ query|default:'' }}" autocomplete="off">
+      {% endif %}
         <button type="button" class="topbar-search-clear" id="topbarSearchClear" title="Clear search">
           <i data-feather="x" style="width:14px; height:14px;"></i>
 </button>
@@ -1868,6 +1874,7 @@
     let activeIndex = -1;
     let currentResults = [];
     function getPageScope() {
+      if (searchForm && searchForm.dataset.scope) return searchForm.dataset.scope;
       const path = window.location.pathname.toLowerCase();
       if (path.includes('scholarship')) return 'scholarships';
       if (path.includes('course')) return 'courses';
