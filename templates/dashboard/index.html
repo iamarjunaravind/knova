@@ -1703,18 +1703,115 @@ window.addEventListener('click', function(e) {
   body:has(#coursesSection:target) #scholarshipsSection {
     display: none !important;
   }
+  @media (max-width: 640px) {
+    .exh-hero-card {
+      padding: 14px !important;
+      margin-bottom: 14px !important;
+      border-radius: 14px !important;
+    }
+    .exh-hero-head {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    .exh-hero-title {
+      font-size: 16px !important;
+      line-height: 1.25 !important;
+    }
+    .exh-hero-sub {
+      font-size: 11.5px !important;
+      line-height: 1.4 !important;
+    }
+    .exh-hero-actions {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    .exh-hero-actions > * {
+      justify-content: center !important;
+      padding: 9px 8px !important;
+      font-size: 11px !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      box-sizing: border-box !important;
+    }
+    .exh-section-hdr {
+      margin-bottom: 10px !important;
+    }
+    .exh-section-hdr h4 {
+      font-size: 12px !important;
+      letter-spacing: 0.3px !important;
+    }
+    .exh-section-hdr > span {
+      display: none !important;
+    }
+    .exh-stats-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+    .exh-stats-grid .stat-card {
+      padding: 12px !important;
+      border-radius: 12px !important;
+    }
+    .exh-stats-grid .stat-card > div:first-child > div:first-child > div:first-child {
+      font-size: 9.5px !important;
+      line-height: 1.25 !important;
+    }
+    .exh-stats-grid .stat-card > div:first-child > div:first-child > div:nth-child(2) {
+      font-size: 24px !important;
+      margin: 4px 0 2px !important;
+    }
+    .exh-stats-grid .stat-card > div:first-child > div:last-child {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 8px !important;
+      flex-shrink: 0 !important;
+    }
+    .exh-stats-grid .stat-card > div:last-child {
+      margin-top: 8px !important;
+      padding-top: 8px !important;
+      font-size: 10px !important;
+      gap: 4px !important;
+      flex-wrap: wrap !important;
+    }
+    .exh-checklist-card {
+      padding: 14px !important;
+      margin-bottom: 16px !important;
+      border-radius: 14px !important;
+    }
+    .exh-checklist-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    #coursesSection, #scholarshipsSection {
+      padding: 14px !important;
+      margin-bottom: 16px !important;
+    }
+    #coursesSection h3, #scholarshipsSection h3 {
+      font-size: 15.5px !important;
+    }
+    #addCourseModalIndex > div, #addScholarshipModalIndex > div {
+      padding: 16px !important;
+    }
+    #addCourseModalIndex form div[style*="grid-template-columns"],
+    #addScholarshipModalIndex form div[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 <!-- TOP INSTITUTIONAL COMMAND BANNER -->
-<div class="glass-card stat-card" style="margin-bottom: 20px; padding: 22px 26px; border-left: 4px solid #1768ff; background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%); border-radius: 16px; box-shadow: 0 4px 16px rgba(10,25,54,0.04);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+<div class="glass-card stat-card exh-hero-card" style="margin-bottom: 20px; padding: 22px 26px; border-left: 4px solid #1768ff; background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%); border-radius: 16px; box-shadow: 0 4px 16px rgba(10,25,54,0.04);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
     <div>
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+      <div class="exh-hero-head" style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
         <span style="background:#eff6ff; color:#1768ff; font-size:11px; font-weight:750; padding:3px 10px; border-radius:20px; text-transform:uppercase; border:1px solid #bfdbfe;">Institutional Hub</span>
-        <h3 style="margin:0; color:#0a1936; font-size:22px; font-weight:800; letter-spacing:-0.3px;">Welcome, {{ university.name|default:profile.company_name|default:request.user.get_full_name|default:"Exhibitor" }}!</h3>
+        <h3 class="exh-hero-title" style="margin:0; color:#0a1936; font-size:22px; font-weight:800; letter-spacing:-0.3px;">Welcome, {{ university.name|default:profile.company_name|default:request.user.get_full_name|default:"Exhibitor" }}!</h3>
       </div>
-      <p style="color:#64748b; font-size:13.5px; margin:0;">Exhibitor Portal{% if event %} &bull; <strong>{{ event.name }}</strong>{% endif %}. Real-time student attendance monitoring, booth punches, and visitor lead management.</p>
+      <p class="exh-hero-sub" style="color:#64748b; font-size:13.5px; margin:0;">Exhibitor Portal{% if event %} &bull; <strong>{{ event.name }}</strong>{% endif %}. Real-time student attendance monitoring, booth punches, and visitor lead management.</p>
     </div>
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <div class="exh-hero-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
       {% if allocated_booth %}
         <span style="background:#f8fafc; border:1px solid #cbd5e1; color:#0f172a; font-size:12.5px; font-weight:750; padding:8px 14px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
           <i data-feather="map-pin" style="width:14px; height:14px; color:#1768ff;"></i> {{ allocated_booth.booth_number|default:"Booth" }}{% if allocated_booth.floor_hall %}, {{ allocated_booth.floor_hall }}{% endif %}
@@ -1735,7 +1832,7 @@ window.addEventListener('click', function(e) {
 
 <!-- TOP LIVE ATTENDANCE & STUDENT FOOTFALL STATISTICS (PROMINENT AT TOP) -->
 <div style="margin-bottom: 24px;">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+  <div class="exh-section-hdr" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
     <div style="display:flex; align-items:center; gap:8px;">
       <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,0.25);"></span>
       <h4 style="margin:0; font-size:15px; font-weight:800; color:#0f172a; text-transform:uppercase; letter-spacing:0.5px;">Live Student Attendance &amp; Footfall Overview</h4>
@@ -1743,7 +1840,7 @@ window.addEventListener('click', function(e) {
     <span style="font-size:12px; color:#64748b; font-weight:600;">Real-time On-site Check-in Telemetry</span>
   </div>
 
-  <div class="stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+  <div class="stats-grid exh-stats-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
     
     <!-- 1. Total Attended Students at Booth -->
     <div class="glass-card stat-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:18px 20px; border-left:4px solid #10b981; border-radius:14px; background:#ffffff; box-shadow:0 4px 14px rgba(10,25,54,0.04);">
@@ -1853,7 +1950,7 @@ window.addEventListener('click', function(e) {
 </div>
 
 <!-- EXHIBITOR SETUP & PROFILE COMPLETION CHECKLIST -->
-<div class="glass-card" style="margin-bottom: 24px; padding: 20px 24px; border-radius: 16px; background: #ffffff; border: 1.5px solid #e0e7ff; box-shadow: 0 4px 18px rgba(23,104,255,0.06);">
+<div class="glass-card exh-checklist-card" style="margin-bottom: 24px; padding: 20px 24px; border-radius: 16px; background: #ffffff; border: 1.5px solid #e0e7ff; box-shadow: 0 4px 18px rgba(23,104,255,0.06);">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
     <div>
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -1869,7 +1966,7 @@ window.addEventListener('click', function(e) {
     {% endif %}
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+  <div class="exh-checklist-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
     <!-- Step 1: University Details & Profile -->
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
       <div>
