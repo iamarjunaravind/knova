@@ -1,4 +1,5 @@
 {% extends base_template|default:'dashboard/base.html' %}
+{% load static %}
 
 {% block title %}{% if role == 'student' %}My Expo Hub | Dashboard{% elif role == 'university' or role == 'exhibitor' or role == 'university_exhibitor' %}Exhibitor Hub | KNOVA{% else %}Dashboard Overview | KNOVA{% endif %}{% endblock %}
 
