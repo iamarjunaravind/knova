@@ -1756,11 +1756,12 @@ window.addEventListener('click', function(e) {
     .exh-section-hdr > span {
       display: none !important;
     }
-    .exh-stats-grid {
-      grid-template-columns: repeat(2, 1fr) !important;
+    div.stats-grid.exh-stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 8px !important;
     }
-    .exh-stats-grid .stat-card {
+    div.stats-grid.exh-stats-grid .stat-card {
+      min-width: 0 !important;
       padding: 10px !important;
       border-radius: 10px !important;
       border: 1px solid #e2e8f0 !important;
